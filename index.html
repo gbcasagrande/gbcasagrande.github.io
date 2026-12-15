@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PDFácil – Ferramentas de PDF grátis</title>
-<meta name="claude:search" content="Site de ferramentas de PDF parecido com o iLovePDF: juntar PDFs arrastando para definir a prioridade e baixar um PDF único, dividir, organizar, remover e girar páginas, imagem para PDF e numerar páginas. Tudo roda no navegador, em português, com visual claro e botões vermelhos.">
+<meta name="claude:search" content="Site de ferramentas de PDF parecido com o iLovePDF: juntar PDFs arrastando para definir a prioridade e baixar um PDF único, dividir, organizar, remover e girar páginas, imagem para PDF, numerar páginas, criar QR Code, código de barras e link do WhatsApp. Tudo roda no navegador, em português, com visual claro e botões vermelhos.">
 <style>
 :root{--bg:#f5f6fa;--card:#fff;--ink:#1d2130;--mut:#667085;--line:#e4e7ef;--brand:#d92b26;--brand2:#b9201c;--soft:#fdecea;--ok:#12805c;--sh:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06)}
 @media(prefers-color-scheme:dark){:root{--bg:#12141b;--card:#1b1e28;--ink:#eceef4;--mut:#9aa1b4;--line:#2b3040;--brand:#e5322d;--brand2:#f0554f;--soft:#3a1f20;--ok:#3ccf9b;--sh:none}}
@@ -32,7 +32,7 @@ a{color:inherit}
     <span>PDF<b>ácil</b></span>
   </a>
   <nav>
-    <a href="#juntar">Juntar</a><a href="#dividir">Dividir</a><a href="#organizar">Organizar</a><a href="#girar">Girar</a><a href="#imagens">Imagem para PDF</a><a href="#numerar">Numerar</a>
+    <a href="#juntar">Juntar</a><a href="#dividir">Dividir</a><a href="#organizar">Organizar</a><a href="#imagens">Imagem para PDF</a><a href="#outras">Outras ferramentas</a>
   </nav>
 </header>
 
@@ -56,6 +56,10 @@ a{color:inherit}
 .hero{text-align:center;padding:38px 0 18px}
 .hero h1{margin:0 0 10px;font-size:clamp(28px,6vw,44px);line-height:1.12;letter-spacing:-1px}
 .hero p{margin:0 auto;max-width:620px;color:var(--mut);font-size:clamp(16px,2.6vw,19px)}
+.gt{font-size:20px;letter-spacing:-.3px;margin:26px 0 0}
+.gt+.tgrid{padding-top:12px}
+.btn.dis{opacity:.55;pointer-events:none}
+.bcbox svg{width:100%;height:auto;max-height:230px;display:block}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;padding:22px 0 8px}
 .tcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;box-shadow:var(--sh);display:block;position:relative;transition:transform .15s,border-color .15s}
 .tcard:hover{transform:translateY(-3px);border-color:var(--brand)}
@@ -76,7 +80,10 @@ a{color:inherit}
     <h1>Todas as ferramentas de PDF<br>em um só lugar</h1>
     <p>Una, divida, organize e converta seus PDFs de graça. Tudo acontece no seu aparelho: nenhum arquivo é enviado para a internet.</p>
   </section>
-  <section class="tgrid" id="tgrid" aria-label="Ferramentas"></section>
+  <h2 class="gt">Ferramentas de PDF</h2>
+  <section class="tgrid" id="tgrid" aria-label="Ferramentas de PDF"></section>
+  <h2 class="gt" id="g2">Outras ferramentas</h2>
+  <section class="tgrid" id="tgrid2" aria-label="Outras ferramentas"></section>
   <section class="feat">
     <div><b><i class="fi" data-ic="lock"></i>100% privado</b><span>Os arquivos são processados no seu navegador e nunca saem do seu dispositivo.</span></div>
     <div><b><i class="fi" data-ic="bolt"></i>Rápido e sem cadastro</b><span>Abra, escolha os arquivos e baixe o resultado em segundos.</span></div>
@@ -148,6 +155,22 @@ body.is-dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 </main>
 
 <style>
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:2px;-webkit-overflow-scrolling:touch}
+.chip{appearance:none;flex:none;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14.5px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:99px;cursor:pointer}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+textarea.inp{resize:vertical;min-height:84px;font:inherit}
+.colorin{width:46px;height:40px;padding:2px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;flex:none}
+.swatches{display:flex;gap:8px;flex:1}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}
+.qrgrid{display:grid;gap:14px;min-width:0}
+.qrleft{display:contents}
+.qrleft>.qp1{order:1;margin-top:0!important}.qrprev{order:2}.qrleft>.qp2{order:3;margin-top:0!important}
+@media(min-width:760px){.qrleft{display:block}.qrleft>.qp2{margin-top:14px!important}.qrgrid{grid-template-columns:minmax(0,1fr) 300px;align-items:start}.qrprev{position:sticky;top:76px}}
+.qrbox{background:#fff;border-radius:14px;padding:12px;display:grid;place-items:center;min-height:260px;border:1px solid var(--line)}
+.qrbox canvas{width:100%;max-width:276px;height:auto;display:block;image-rendering:pixelated}
+.qrempty{color:#98a2b3;text-align:center;padding:20px}
+.qrempty p{margin:8px 0 0;font-size:14.5px}
+.qrstat{margin:10px 0 0;color:var(--mut);font-size:13.5px}.qrstat:empty{display:none}
 .pgrid{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
 .pcard{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:6px;box-shadow:var(--sh);position:relative;transition:opacity .15s}
 .pcard.del{opacity:.4}
@@ -179,6 +202,8 @@ body.is-dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <script>
 'use strict';
 /* ---------- utilidades ---------- */
@@ -219,6 +244,11 @@ const ICONS = {
   numerar: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M10 9l-.8 6M14.8 9l-.8 6M7.8 11h8.4M7.5 13.5h8.4" />',
   comprimir: '<path d="M12 3v6m0 0l-3-3m3 3l3-3M12 21v-6m0 0l-3 3m3-3l3 3M4 12h16"/>',
   proteger: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  qrcode: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4M17 17h.01"/>',
+  barcode: '<path d="M4 5v14M7 5v14M11 5v14M14 5v14M17.5 5v14M20.5 5v14"/><path d="M4 5v14M11 5v14" stroke-width="3"/>',
+  whats: '<path d="M3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.8c-.3 2.8 2.9 6 5.8 6.2l1.2-1.4-1.9-1-.9.7c-.8-.4-1.6-1.2-2-2l.7-.9-1-1.9z"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
   up: '<path d="M6 15l6-6 6 6"/>', down: '<path d="M6 9l6 6 6-6"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', download: '<path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/>',
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
@@ -730,6 +760,233 @@ function mountNumber(root) {
   });
 }
 
+/* ---------- WhatsApp: utilidades ---------- */
+const DDI = [['55', 'Brasil (+55)'], ['351', 'Portugal (+351)'], ['1', 'EUA / Canadá (+1)'], ['54', 'Argentina (+54)'], ['598', 'Uruguai (+598)'], ['595', 'Paraguai (+595)'], ['56', 'Chile (+56)'], ['57', 'Colômbia (+57)'], ['52', 'México (+52)'], ['34', 'Espanha (+34)'], ['44', 'Reino Unido (+44)']];
+function waDigits(ddi, num) {
+  let n = String(num || '').replace(/\D/g, '').replace(/^0+/, '');
+  if (!n) return '';
+  if (n.startsWith(ddi) && n.length >= 12) n = n.slice(ddi.length);
+  return ddi + n;
+}
+function waLink(ddi, num, msg) {
+  const d = waDigits(ddi, num); if (!d) return '';
+  const m = String(msg || '').trim();
+  return 'https://wa.me/' + d + (m ? '?text=' + encodeURIComponent(m) : '');
+}
+let qrSeed = null;
+
+/* ---------- Gerador de link do WhatsApp ---------- */
+function mountWhats(root) {
+  const ddi = h('select', { class: 'sel', style: 'width:100%', 'aria-label': 'País' }, DDI.map(([v, t]) => h('option', { value: v }, t)));
+  const num = h('input', { class: 'inp', type: 'tel', inputmode: 'tel', placeholder: '(11) 91234-5678', autocomplete: 'off', 'aria-label': 'Número com DDD' });
+  const msg = h('textarea', { class: 'inp', rows: 3, maxlength: 900, placeholder: 'Olá! Vim pelo seu site e gostaria de mais informações.' });
+  const out = h('input', { class: 'inp', type: 'text', readonly: true, placeholder: 'O link aparece aqui', 'aria-label': 'Link gerado' });
+  const status = h('p', { class: 'qrstat' });
+  const copyBtn = h('button', { class: 'btn big', type: 'button' }, ico('copy', 20), 'Copiar link');
+  const openBtn = h('a', { class: 'btn ghost big', target: '_blank', rel: 'noopener noreferrer' }, ico('external', 20), 'Abrir no WhatsApp');
+  const qrBtn = h('button', { class: 'btn ghost big', type: 'button' }, ico('qrcode', 20), 'Criar QR Code deste link');
+  let link = '';
+  function update() {
+    link = waLink(ddi.value, num.value, msg.value);
+    const len = waDigits(ddi.value, num.value).length;
+    out.value = link;
+    const bad = link && (len < 8 || len > 15);
+    status.textContent = bad ? 'Confira o número: ele parece curto ou longo demais.' : '';
+    const on = !!link;
+    copyBtn.disabled = qrBtn.disabled = !on;
+    openBtn.classList.toggle('dis', !on);
+    if (on) { openBtn.setAttribute('href', link); openBtn.removeAttribute('aria-disabled'); } else { openBtn.removeAttribute('href'); openBtn.setAttribute('aria-disabled', 'true'); }
+  }
+  [ddi, num, msg].forEach(x => { x.addEventListener('input', update); x.addEventListener('change', update); });
+  out.addEventListener('focus', () => out.select());
+  copyBtn.addEventListener('click', async () => {
+    if (!link) return;
+    try { await navigator.clipboard.writeText(link); toast('Link copiado', 'ok'); return; } catch (e) { /* tenta o método antigo */ }
+    try { out.focus(); out.select(); if (document.execCommand('copy')) { toast('Link copiado', 'ok'); return; } } catch (e) { /* ignora */ }
+    toast('Toque no campo, selecione o link e copie.', 'err');
+  });
+  qrBtn.addEventListener('click', () => { if (!link) return; qrSeed = { d: ddi.value, n: num.value, m: msg.value }; go('qrcode'); });
+  openBtn.addEventListener('click', e => { if (!link) e.preventDefault(); });
+  root.append(h('div', { class: 'panel', style: 'margin-top:0' },
+    h('label', { class: 'fl', style: 'margin-top:0' }, 'País'), ddi,
+    h('label', { class: 'fl' }, 'Número com DDD'), num,
+    h('label', { class: 'fl' }, 'Mensagem pronta (opcional)'), msg),
+    h('div', { class: 'panel' }, h('label', { class: 'fl', style: 'margin-top:0' }, 'Seu link do WhatsApp'), out, status,
+      h('div', { class: 'stack', style: 'margin-top:12px' }, copyBtn, openBtn, qrBtn)),
+    privNote());
+  update();
+}
+
+/* ---------- Criador de código de barras ---------- */
+function mountBarcode(root) {
+  const FM = {
+    CODE128: { t: 'Code 128', hint: 'Aceita letras, números e símbolos. É o mais versátil (pedidos, etiquetas, estoque).', ph: 'PEDIDO-2026' },
+    EAN13: { t: 'EAN-13', hint: 'Produtos: informe 12 ou 13 números. O último dígito é calculado se faltar.', ph: '789123456789' },
+    EAN8: { t: 'EAN-8', hint: 'Produtos pequenos: informe 7 ou 8 números.', ph: '1234567' },
+    UPC: { t: 'UPC-A', hint: 'Produtos dos EUA: informe 11 ou 12 números.', ph: '12345678901' },
+    CODE39: { t: 'Code 39', hint: 'Aceita letras maiúsculas, números e os símbolos - . espaço $ / + %.', ph: 'ABC-123' }
+  };
+  const fmt = h('select', { class: 'sel', style: 'width:100%', 'aria-label': 'Tipo de código' }, Object.entries(FM).map(([k, f]) => h('option', { value: k }, f.t)));
+  const inp = h('input', { class: 'inp', type: 'text', maxlength: 60, autocomplete: 'off', autocapitalize: 'off', 'aria-label': 'Valor do código' });
+  const hint = h('p', { class: 'hint2', style: 'margin:6px 2px 0' });
+  const show = h('input', { type: 'checkbox', id: 'bct', checked: true });
+  const fg = h('input', { type: 'color', value: '#000000', class: 'colorin', 'aria-label': 'Cor das barras' });
+  const bg = h('input', { type: 'color', value: '#ffffff', class: 'colorin', 'aria-label': 'Cor de fundo' });
+  const hgt = h('select', { class: 'sel', style: 'width:100%', 'aria-label': 'Altura' }, [['60', 'Baixa'], ['100', 'Média'], ['150', 'Alta']].map(([v, t], i) => h('option', { value: v, selected: i === 1 }, t)));
+  const scl = h('select', { class: 'sel', style: 'width:100%', 'aria-label': 'Tamanho' }, [['2', 'Pequeno'], ['3', 'Médio'], ['4', 'Grande']].map(([v, t], i) => h('option', { value: v, selected: i === 1 }, t)));
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Pré-visualização do código de barras');
+  const empty = h('div', { class: 'qrempty' }, h('span', { html: icon('barcode', 44) }), h('p', {}, 'Digite o valor para gerar o código de barras.'));
+  const status = h('p', { class: 'qrstat' });
+  const pngBtn = h('button', { class: 'btn big', type: 'button' }, ico('download', 20), 'Baixar PNG');
+  const svgBtn = h('button', { class: 'btn ghost big', type: 'button' }, ico('download', 20), 'Baixar SVG');
+  let ok = false;
+  const opts = k => ({ format: fmt.value, width: +scl.value * k, height: +hgt.value * k, displayValue: show.checked, lineColor: fg.value, background: bg.value, margin: 14 * k, fontSize: 18 * k, textMargin: 4 * k, font: 'sans-serif' });
+  function run(target, k) {
+    let good = true;
+    JsBarcode(target, inp.value.trim(), Object.assign(opts(k), { valid: g => { good = g; } }));
+    return good;
+  }
+  function draw() {
+    const v = inp.value.trim(); const f = FM[fmt.value];
+    hint.textContent = f.hint; inp.placeholder = 'Ex.: ' + f.ph;
+    ok = false; svg.hidden = true; empty.hidden = false; pngBtn.disabled = svgBtn.disabled = true; status.textContent = '';
+    if (!v) return;
+    if (!window.JsBarcode) { status.textContent = 'A biblioteca de códigos de barras não carregou. Verifique a conexão e recarregue.'; return; }
+    try {
+      svg.replaceChildren();
+      if (!run(svg, 1)) { status.textContent = 'Esse valor não é válido para ' + f.t + '. ' + f.hint; return; }
+    } catch (e) { status.textContent = 'Esse valor não é válido para ' + f.t + '. ' + f.hint; return; }
+    if (!svg.getAttribute('viewBox')) svg.setAttribute('viewBox', '0 0 ' + parseFloat(svg.getAttribute('width')) + ' ' + parseFloat(svg.getAttribute('height')));
+    svg.hidden = false; empty.hidden = true; ok = true; pngBtn.disabled = svgBtn.disabled = false;
+    if (contrastOk(fg.value, bg.value) === false) status.textContent = 'Atenção: o contraste está baixo e o código pode não ser lido. Use barras escuras em fundo claro.';
+  }
+  function contrastOk(a, b) {
+    const L = hex => { const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(x => x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+    const x = L(a), y = L(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05) >= 3 && x <= y;
+  }
+  pngBtn.addEventListener('click', () => {
+    if (!ok) return; const c = document.createElement('canvas');
+    try { if (!run(c, 2)) throw new Error('inválido'); } catch (e) { toast('Não foi possível gerar a imagem.', 'err'); return; }
+    c.toBlob(b => { if (b) saveFile('codigo-de-barras.png', b); else toast('Não foi possível gerar a imagem.', 'err'); }, 'image/png');
+  });
+  svgBtn.addEventListener('click', () => {
+    if (!ok) return; const clone = svg.cloneNode(true); clone.removeAttribute('hidden'); clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    saveFile('codigo-de-barras.svg', new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml' }));
+  });
+  [fmt, inp, show, fg, bg, hgt, scl].forEach(x => { x.addEventListener('input', draw); x.addEventListener('change', draw); });
+  root.append(h('div', { class: 'qrgrid' },
+    h('div', { class: 'qrleft' },
+      h('div', { class: 'panel qp1', style: 'margin-top:0' }, h('label', { class: 'fl', style: 'margin-top:0' }, 'Tipo de código'), fmt, h('label', { class: 'fl' }, 'Valor'), inp, hint),
+      h('div', { class: 'panel qp2' },
+        h('div', { class: 'row2' }, h('div', {}, h('label', { class: 'fl', style: 'margin-top:0' }, 'Cor das barras'), fg), h('div', {}, h('label', { class: 'fl', style: 'margin-top:0' }, 'Cor de fundo'), bg)),
+        h('div', { class: 'row2' }, h('div', {}, h('label', { class: 'fl' }, 'Altura'), hgt), h('div', {}, h('label', { class: 'fl' }, 'Tamanho'), scl)),
+        h('label', { class: 'chk', for: 'bct' }, show, 'Mostrar o número embaixo das barras'))),
+    h('div', { class: 'qrprev' },
+      h('div', { class: 'panel', style: 'margin-top:0;text-align:center' }, h('div', { class: 'qrbox bcbox' }, svg, empty), status),
+      h('div', { class: 'stack', style: 'margin-top:12px' }, pngBtn, svgBtn))), privNote());
+  draw();
+}
+
+/* ---------- Criar QR Code ---------- */
+function mountQR(root) {
+  const TYPES = [
+    { k: 'texto', t: 'Link ou texto', fields: [{ id: 'v', label: 'Link ou texto', ph: 'https://seusite.com.br', area: true }], build: v => v.v.trim() },
+    { k: 'whats', t: 'WhatsApp', fields: [{ id: 'd', label: 'País', select: DDI }, { id: 'n', label: 'Número com DDD', ph: '(11) 91234-5678', type: 'tel' }, { id: 'm', label: 'Mensagem (opcional)', ph: 'Olá! Vim pelo QR Code.', area: true }],
+      build: v => waLink(v.d, v.n, v.m) },
+    { k: 'wifi', t: 'Wi-Fi', fields: [{ id: 's', label: 'Nome da rede (SSID)', ph: 'MinhaRede' }, { id: 'p', label: 'Senha', ph: '' }, { id: 't', label: 'Segurança', select: [['WPA', 'WPA / WPA2 / WPA3'], ['WEP', 'WEP'], ['nopass', 'Sem senha']] }],
+      build: v => { if (!v.s.trim()) return ''; const e = x => x.replace(/([\\;,:"])/g, '\\$1'); return 'WIFI:T:' + v.t + ';S:' + e(v.s) + ';' + (v.t === 'nopass' ? '' : 'P:' + e(v.p) + ';') + ';'; } },
+    { k: 'email', t: 'E-mail', fields: [{ id: 'a', label: 'Para', ph: 'nome@email.com', type: 'email' }, { id: 'j', label: 'Assunto (opcional)', ph: '' }, { id: 'c', label: 'Mensagem (opcional)', ph: '', area: true }],
+      build: v => { if (!v.a.trim()) return ''; const q = []; if (v.j.trim()) q.push('subject=' + encodeURIComponent(v.j.trim())); if (v.c.trim()) q.push('body=' + encodeURIComponent(v.c.trim())); return 'mailto:' + v.a.trim() + (q.length ? '?' + q.join('&') : ''); } }
+  ];
+  let cur = 0; const vals = {};
+  TYPES.forEach(t => t.fields.forEach(f => { vals[f.id] = f.select ? f.select[0][0] : ''; }));
+  if (qrSeed) { cur = 1; Object.assign(vals, qrSeed); qrSeed = null; }
+
+  const chips = h('div', { class: 'chips', role: 'tablist' });
+  const fieldsBox = h('div', {});
+  const fg = h('input', { type: 'color', value: '#000000', 'aria-label': 'Cor do QR Code', class: 'colorin' });
+  const bg = h('input', { type: 'color', value: '#ffffff', 'aria-label': 'Cor de fundo', class: 'colorin' });
+  const SW = ['#000000', '#d92b26', '#1d4ed8', '#12805c'];
+  const swBox = h('div', { class: 'swatches' }, SW.map(c => h('button', { type: 'button', class: 'sw', style: 'background:' + c, 'aria-label': 'Cor ' + c, onclick: () => { fg.value = c; draw(); } })));
+  const size = h('select', { class: 'sel', style: 'width:100%', 'aria-label': 'Tamanho do arquivo' }, [['512', 'Médio (512 px)'], ['1024', 'Grande (1024 px)'], ['2048', 'Muito grande (2048 px)']].map(([v, t]) => h('option', { value: v }, t)));
+  const ecl = h('select', { class: 'sel', style: 'width:100%', 'aria-label': 'Correção de erros' }, [['M', 'Padrão'], ['L', 'Baixa (QR mais simples)'], ['Q', 'Alta'], ['H', 'Máxima']].map(([v, t]) => h('option', { value: v }, t)));
+  const margin = h('input', { type: 'checkbox', id: 'qrm', checked: true });
+  const cv = h('canvas', { width: 280, height: 280, 'aria-label': 'Pré-visualização do QR Code' });
+  const empty = h('div', { class: 'qrempty' }, h('span', { html: icon('qrcode', 44) }), h('p', {}, 'Preencha os campos para gerar o QR Code.'));
+  const status = h('p', { class: 'qrstat' });
+  const pngBtn = h('button', { class: 'btn big', type: 'button' }, ico('download', 20), 'Baixar PNG');
+  const svgBtn = h('button', { class: 'btn ghost big', type: 'button' }, ico('download', 20), 'Baixar SVG');
+  let qr = null;
+
+  function buildTabs() {
+    chips.replaceChildren(...TYPES.map((t, i) => h('button', { type: 'button', role: 'tab', class: 'chip' + (i === cur ? ' on' : ''), 'aria-selected': i === cur ? 'true' : 'false', onclick: () => { cur = i; buildTabs(); buildFields(); draw(); } }, t.t)));
+  }
+  function buildFields() {
+    fieldsBox.replaceChildren(...TYPES[cur].fields.map(f => {
+      let el;
+      if (f.select) el = h('select', { class: 'sel', style: 'width:100%', onchange: e => { vals[f.id] = e.target.value; draw(); } }, f.select.map(([v, t]) => h('option', { value: v, selected: vals[f.id] === v }, t)));
+      else {
+        el = h(f.area ? 'textarea' : 'input', { class: 'inp', type: f.area ? null : (f.type || 'text'), placeholder: f.ph || '', rows: f.area ? 3 : null, maxlength: 900, autocomplete: 'off', inputmode: f.type === 'tel' ? 'tel' : null });
+        el.value = vals[f.id]; el.addEventListener('input', () => { vals[f.id] = el.value; draw(); });
+      }
+      return h('div', {}, h('label', { class: 'fl' }, f.label), el);
+    }));
+  }
+  function lum(hex) { const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }
+  function contrast(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+  function generate() {
+    const text = TYPES[cur].build(vals);
+    if (!text) return { qr: null };
+    if (!window.qrcode) return { qr: null, err: 'A biblioteca de QR Code não carregou. Verifique a conexão e recarregue.' };
+    try {
+      if (qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs['UTF-8']) qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+      const q = qrcode(0, ecl.value); q.addData(text, 'Byte'); q.make(); return { qr: q };
+    } catch (e) { return { qr: null, err: 'O conteúdo é grande demais para um QR Code. Reduza o texto.' }; }
+  }
+  const quiet = () => (margin.checked ? 4 : 0);
+  function paint(canvas, q, S) {
+    const n = q.getModuleCount(), m = quiet(), cell = Math.max(1, Math.floor(S / (n + 2 * m)));
+    const px = cell * (n + 2 * m); canvas.width = px; canvas.height = px;
+    const g = canvas.getContext('2d'); g.fillStyle = bg.value; g.fillRect(0, 0, px, px); g.fillStyle = fg.value;
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) g.fillRect((c + m) * cell, (r + m) * cell, cell, cell);
+  }
+  function svgText(q) {
+    const n = q.getModuleCount(), m = quiet(), t = n + 2 * m; let d = '';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + (c + m) + ' ' + (r + m) + 'h1v1h-1z';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + t + ' ' + t + '" width="' + t * 10 + '" height="' + t * 10 + '" shape-rendering="crispEdges"><rect width="' + t + '" height="' + t + '" fill="' + bg.value + '"/><path d="' + d + '" fill="' + fg.value + '"/></svg>';
+  }
+  function draw() {
+    const out = generate(); qr = out.qr;
+    cv.hidden = !qr; empty.hidden = !!qr; pngBtn.disabled = svgBtn.disabled = !qr;
+    status.textContent = out.err || '';
+    if (!qr) return;
+    paint(cv, qr, 560);
+    if (contrast(fg.value, bg.value) < 3 || lum(fg.value) > lum(bg.value)) status.textContent = 'Atenção: o contraste está baixo e o QR Code pode não ser lido. Use um fundo claro e uma cor escura.';
+  }
+  pngBtn.addEventListener('click', () => {
+    if (!qr) return; const c = document.createElement('canvas'); paint(c, qr, +size.value);
+    c.toBlob(b => { if (b) saveFile('qrcode.png', b); else toast('Não foi possível gerar a imagem.', 'err'); }, 'image/png');
+  });
+  svgBtn.addEventListener('click', () => { if (qr) saveFile('qrcode.svg', new Blob([svgText(qr)], { type: 'image/svg+xml' })); });
+  [fg, bg, margin, ecl].forEach(x => x.addEventListener('input', draw)); ecl.addEventListener('change', draw); margin.addEventListener('change', draw);
+
+  buildTabs(); buildFields();
+  root.append(h('div', { class: 'qrgrid' },
+    h('div', { class: 'qrleft' },
+      h('div', { class: 'panel qp1', style: 'margin-top:0' }, h('label', { class: 'fl', style: 'margin-top:0' }, 'O que o QR Code vai abrir?'), chips, fieldsBox),
+      h('div', { class: 'panel qp2' },
+        h('label', { class: 'fl', style: 'margin-top:0' }, 'Cor do QR Code'),
+        h('div', { class: 'bar' }, swBox, fg),
+        h('div', { class: 'row2' }, h('div', {}, h('label', { class: 'fl' }, 'Cor de fundo'), bg), h('div', {}, h('label', { class: 'fl' }, 'Correção de erros'), ecl)),
+        h('label', { class: 'fl' }, 'Tamanho do arquivo'), size,
+        h('label', { class: 'chk', for: 'qrm' }, margin, 'Margem em volta (recomendado)'))),
+    h('div', { class: 'qrprev' },
+      h('div', { class: 'panel', style: 'margin-top:0;text-align:center' }, h('div', { class: 'qrbox' }, cv, empty), status),
+      h('div', { class: 'stack', style: 'margin-top:12px' }, pngBtn, svgBtn))), privNote());
+  draw();
+}
+
 /* ---------- catálogo e rotas ---------- */
 const TOOLS = {
   juntar: { title: 'Juntar PDF', desc: 'Una vários PDFs em um só. Arraste para definir a prioridade (ordem), salve e baixe o PDF único.', short: 'Combine PDFs na ordem de prioridade que você escolher, arrastando.', mount: mountMerge, star: true },
@@ -738,26 +995,33 @@ const TOOLS = {
   remover: { title: 'Remover páginas', desc: 'Escolha as páginas que deseja excluir do PDF.', short: 'Exclua páginas indesejadas tocando nelas ou digitando os números.', mount: r => mountPages(r, 'remover') },
   girar: { title: 'Girar PDF', desc: 'Gire todas as páginas ou só as que precisar.', short: 'Corrija páginas de cabeça para baixo ou deitadas.', mount: r => mountPages(r, 'girar') },
   imagens: { title: 'Imagem para PDF', desc: 'Converta JPG, PNG e outras imagens em um PDF. Arraste para definir a ordem das páginas.', short: 'Transforme fotos e imagens em um PDF, na ordem que quiser.', mount: mountImages },
+  barras: { group: 'outras', ic: 'barcode', title: 'Código de barras', desc: 'Gere códigos de barras Code 128, EAN-13, EAN-8, UPC-A e Code 39 e baixe em PNG ou SVG.', short: 'Crie códigos de barras para produtos, etiquetas e pedidos.', mount: mountBarcode },
+  whatsapp: { group: 'outras', ic: 'whats', title: 'Link do WhatsApp', desc: 'Crie um link direto para conversar no WhatsApp, com mensagem pronta, e compartilhe em qualquer lugar.', short: 'Gere um link wa.me com número e mensagem pronta.', mount: mountWhats },
+  qrcode: { group: 'outras', title: 'Criar QR Code', desc: 'Gere um QR Code de link, WhatsApp, Wi-Fi ou e-mail em segundos e baixe em PNG ou SVG.', short: 'Crie QR Codes de links, WhatsApp, Wi-Fi e e-mail e baixe a imagem.', mount: mountQR },
   numerar: { title: 'Numerar páginas', desc: 'Adicione números de página ao PDF, escolhendo posição e formato.', short: 'Insira números de página com posição e formato personalizados.', mount: mountNumber }
 };
-const grid = $('#tgrid');
-Object.entries(TOOLS).forEach(([k, t]) => grid.append(h('a', { class: 'tcard' + (t.star ? ' star' : ''), href: '#' + k },
-  t.star ? h('span', { class: 'tag' }, 'ORDEM POR PRIORIDADE') : null, h('div', { class: 'ic', html: icon(k) }), h('h3', {}, t.title), h('p', {}, t.short))));
+const grid = $('#tgrid'), grid2 = $('#tgrid2');
+Object.entries(TOOLS).forEach(([k, t]) => (t.group === 'outras' ? grid2 : grid).append(h('a', { class: 'tcard' + (t.star ? ' star' : ''), href: '#' + k },
+  t.star ? h('span', { class: 'tag' }, 'ORDEM POR PRIORIDADE') : null, h('div', { class: 'ic', html: icon(t.ic || k) }), h('h3', {}, t.title), h('p', {}, t.short))));
 [['comprimir', 'Comprimir PDF', 'Reduzir o tamanho do arquivo.'], ['proteger', 'Proteger com senha', 'Criptografar o PDF.']].forEach(([k, t, d]) =>
   grid.append(h('div', { class: 'tcard soon' }, h('span', { class: 'tag' }, 'EM BREVE'), h('div', { class: 'ic', html: icon(k) }), h('h3', {}, t), h('p', {}, d))));
 
 let cur = null;
 function route(k) {
   if (typeof k !== 'string') k = location.hash.slice(1);
+  const toOutras = k === 'outras';
   if (!TOOLS[k]) k = '';
-  if (k === cur) return; cur = k;
-  const t = TOOLS[k];
-  $('#home').hidden = !!t; $('#toolview').hidden = !t;
-  if (t) {
-    $('#t-title').textContent = t.title; $('#t-desc').textContent = t.desc; document.title = t.title + ' · PDFácil';
-    const root = $('#tool'); root.replaceChildren(); t.mount(root);
-  } else document.title = 'PDFácil – Ferramentas de PDF grátis';
-  window.scrollTo(0, 0);
+  if (k !== cur) {
+    cur = k;
+    const t = TOOLS[k];
+    $('#home').hidden = !!t; $('#toolview').hidden = !t;
+    if (t) {
+      $('#t-title').textContent = t.title; $('#t-desc').textContent = t.desc; document.title = t.title + ' · PDFácil';
+      const root = $('#tool'); root.replaceChildren(); t.mount(root);
+    } else document.title = 'PDFácil – Ferramentas de PDF grátis';
+    if (!toOutras) window.scrollTo(0, 0);
+  }
+  if (toOutras) setTimeout(() => { const g = $('#g2'); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40);
 }
 function go(k) { try { if (location.hash.slice(1) !== k) location.hash = k; } catch (e) {} route(k); }
 document.addEventListener('click', e => {
