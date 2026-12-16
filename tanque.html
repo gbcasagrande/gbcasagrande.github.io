@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Líquidos</title>
+<meta name="claude:search" content="Calculadora que converte a altura do líquido medida em um tanque cilíndrico horizontal em litros, percentual cheio, espaço disponível e consumo. A capacidade total do tanque pode ser alterada e há uma explicação passo a passo do cálculo. Visual claro com detalhes em vermelho e modo escuro.">
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--ink:#1d2130;--mut:#667085;--line:#e4e7ef;--brand:#d92b26;--brand2:#b9201c;--soft:#fdecea;--ok:#12805c;--okbg:#e6f5ef;--warn:#b45309;--warnbg:#fef3e2;--sh:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06)}
+@media(prefers-color-scheme:dark){:root{--bg:#12141b;--card:#1b1e28;--ink:#eceef4;--mut:#9aa1b4;--line:#2b3040;--brand:#e5322d;--brand2:#f0554f;--soft:#3a1f20;--ok:#3ccf9b;--okbg:#14352b;--warn:#f5b041;--warnbg:#3a2c12;--sh:none}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:12px 18px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:-.4px}
+.logo b{color:var(--brand)}
+</style>
+<header class="top">
+  <div class="logo">
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#d92b26"/><path d="M16 6c3.5 4.6 7 8 7 12a7 7 0 0 1-14 0c0-4 3.5-7.400 7-12z" fill="#fff"/><path d="M12.500 19a3.500 3.500 0 0 0 3.500 3.500" stroke="#d92b26" stroke-width="1.700" stroke-linecap="round" fill="none"/></svg>
+    <span>Calculadora de <b>Líquidos</b></span>
+  </div>
+</header>
+
+<style>
+.wrap{max-width:560px;margin:0 auto;padding:22px 18px 8px}
+h1{margin:6px 0 4px;font-size:clamp(26px,6vw,34px);letter-spacing:-.8px;text-align:center}
+.sub{margin:0 auto 18px;text-align:center;color:var(--mut);max-width:440px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--sh);margin-top:14px;min-width:0}
+label.fl{display:flex;align-items:center;gap:7px;font-weight:700;font-size:14px;margin:0 0 6px}
+label.fl svg{color:var(--brand);flex:none}
+.inp{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;min-width:0}
+.inp:focus{outline:2px solid var(--brand);outline-offset:1px}
+.inp.bad{border-color:var(--brand)}
+.field+.field{margin-top:14px}
+.err{margin:6px 2px 0;color:var(--brand);font-size:13.5px;font-weight:600}
+.hint{margin:6px 2px 0;color:var(--mut);font-size:13.5px}
+.row{display:flex;gap:8px}
+.btn{appearance:none;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 14px/1 inherit;font-family:inherit;padding:0 14px;border-radius:12px;cursor:pointer;flex:none;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--soft);border-color:var(--brand)}
+.cap{margin-top:14px}
+.cap summary{cursor:pointer;font-weight:700;display:flex;align-items:center;gap:8px;list-style:none;padding:2px 0}
+.cap summary::-webkit-details-marker{display:none}
+.cap summary svg{color:var(--brand);flex:none}
+.cap summary .chev{margin-left:auto;color:var(--mut);transition:transform .2s}
+.cap[open] summary .chev{transform:rotate(180deg)}
+.cap .body{margin-top:12px}
+</style>
+<main class="wrap">
+  <h1>Calculadora de Líquidos</h1>
+  <p class="sub">Informe a altura do líquido no tanque e veja o volume, o percentual e o espaço disponível.</p>
+
+  <section class="card" aria-label="Dados do tanque">
+    <div class="field">
+      <label class="fl" for="altura"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v18M8 6h4M8 10h3M8 14h4M8 18h3"/></svg>Altura do líquido (cm)</label>
+      <input class="inp" type="number" id="altura" inputmode="decimal" step="any" min="0" placeholder="Ex.: 80">
+      <div class="err" id="altura-err" hidden></div>
+    </div>
+    <div class="field">
+      <label class="fl" for="anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7 6 10.500a6 6 0 0 1-12 0C6 10 9 7 12 3z"/></svg>Volume anterior em litros (opcional)</label>
+      <input class="inp" type="number" id="anterior" inputmode="decimal" step="any" min="0" placeholder="Ex.: 4000">
+      <div class="err" id="anterior-err" hidden></div>
+    </div>
+
+    <details class="cap" id="cap">
+      <summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.200l2-1.500-2-3.400-2.300.9a7 7 0 0 0-2-1.200L14.200 3h-4l-.4 2.600a7 7 0 0 0-2 1.200l-2.300-.9-2 3.400 2 1.500A7 7 0 0 0 5 12c0 .4 0 .8.1 1.200l-2 1.500 2 3.400 2.300-.9a7 7 0 0 0 2 1.200l.4 2.600h4l.4-2.600a7 7 0 0 0 2-1.200l2.300.9 2-3.400-2-1.500c.1-.4.1-.8.1-1.200z"/></svg>Capacidade total do tanque<span id="cap-now" class="hint" style="margin:0 0 0 auto;white-space:nowrap"></span><svg class="chev" style="margin-left:0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="body">
+        <label class="fl" for="capacidade">Capacidade total (litros)</label>
+        <div class="row">
+          <input class="inp" type="number" id="capacidade" inputmode="decimal" step="any" min="1" value="6000">
+          <button type="button" class="btn" id="cap-reset" title="Voltar para 6.000 litros">Restaurar</button>
+        </div>
+        <div class="err" id="cap-err" hidden></div>
+        <p class="hint">Padrão: 6.000 litros. O valor fica salvo neste aparelho para os próximos usos.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="resultado" aria-live="polite"></section>
+</main>
+
+<style>
+.rbox{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;box-shadow:var(--sh)}
+.rbox .ic{width:40px;height:40px;border-radius:11px;background:var(--soft);color:var(--brand);display:grid;place-items:center;flex:none}
+.rbox .k{color:var(--mut);font-size:13.5px;line-height:1.2}
+.rbox .v{font-size:21px;font-weight:800;letter-spacing:-.4px;line-height:1.2}
+.rbox.main{border-color:var(--ok)}
+.rbox.main .ic{background:var(--okbg);color:var(--ok)}
+.gauge{margin-top:10px}
+.glabels{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:6px}
+.track{position:relative;height:22px;border-radius:99px;background:var(--line);overflow:hidden}
+.fill{position:absolute;top:0;left:0;bottom:0;background:var(--ok);transition:width .4s ease}
+.use{position:absolute;top:0;bottom:0;background:var(--brand);transition:left .4s ease,width .4s ease;opacity:.9}
+.leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--mut)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.alert{margin-top:10px;border-radius:14px;padding:13px 16px;font-weight:700;display:flex;gap:10px;align-items:center}
+.alert svg{flex:none}
+.alert.warn{background:var(--warnbg);color:var(--warn)}
+.alert.urg{background:var(--soft);color:var(--brand)}
+.alert.crit{background:var(--brand);color:#fff}
+</style>
+
+<style>
+.how{margin-top:16px}
+.how summary{cursor:pointer;font-weight:800;font-size:17px;display:flex;align-items:center;gap:8px;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary svg{color:var(--brand);flex:none}
+.how .chev{margin-left:auto;color:var(--mut);transition:transform .2s}
+.how[open] .chev{transform:rotate(180deg)}
+.how .body{margin-top:12px;color:var(--ink)}
+.how ol{margin:8px 0 0;padding-left:20px}
+.how li{margin:0 0 8px}
+.how p{margin:8px 0}
+.how code,.f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 7px}
+.f{display:block;margin:6px 0;padding:10px 12px;white-space:normal;word-break:break-word;line-height:1.5}
+.ex{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:14.5px}
+.ex b{display:block;margin-bottom:4px}
+.ex div{margin:2px 0}
+.note{color:var(--mut);font-size:14px}
+</style>
+<main class="wrap" style="padding-top:0">
+  <details class="card how" id="how">
+    <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>Como o cálculo é feito<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="body">
+      <p>O tanque é tratado como um <b>cilindro deitado</b> (horizontal) com <b>160 cm de diâmetro</b> (raio de 80 cm). Quando você mede a altura do líquido com a régua, o líquido ocupa uma "fatia" do círculo da ponta do tanque. O cálculo descobre que fatia é essa:</p>
+      <ol>
+        <li><b>Altura (h):</b> a medida que você informa, em cm. Ela vai de 0 até 160 cm.</li>
+        <li><b>Área da fatia cheia</b> do círculo, com raio <i>r</i> = 80 cm:
+          <span class="f">A = r² · arccos((r − h) / r) − (r − h) · √(2·r·h − h²)</span></li>
+        <li><b>Fração do tanque cheia:</b> divide-se pela área do círculo inteiro.
+          <span class="f">fração = A / (π · r²)</span></li>
+        <li><b>Volume em litros:</b> multiplica-se a fração pela capacidade total.
+          <span class="f">litros = fração × capacidade total</span></li>
+        <li><b>Percentual</b> = litros ÷ capacidade × 100. <b>Espaço disponível</b> = capacidade − litros.</li>
+        <li><b>Consumo</b> (se informar o volume anterior) = volume anterior − litros atuais.</li>
+      </ol>
+      <p class="note">O comprimento do tanque não muda a fração: ele só define a capacidade total, por isso basta ajustar a capacidade. O formato considerado é o do tanque de 300 cm de comprimento e 80 cm de raio, com cerca de 6.000 litros. Se o seu tanque tiver outro diâmetro, os resultados serão aproximados.</p>
+      <p><b>Avisos de nível:</b> abaixo de 78 cm aparece "comprar em breve"; abaixo de 50 cm, "compra urgente"; abaixo de 30 cm, "armazenamento crítico".</p>
+      <div class="ex" id="ex"></div>
+    </div>
+  </details>
+</main>
+
+<style>
+.foot{padding:22px 18px 26px;text-align:center;color:var(--mut);font-size:14px;display:grid;gap:8px;justify-items:center;margin-top:10px}
+.soc{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.soc a{display:inline-flex;padding:6px;text-decoration:none;color:var(--mut);transition:color .15s}
+.soc a:hover{color:var(--brand)}
+</style>
+<footer class="foot">
+  <div class="soc">
+    <span>Desenvolvido por <b style="color:var(--ink)">@gbcasagrande</b></span>
+    <a href="https://www.linkedin.com/in/gbcasagrande" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de @gbcasagrande"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 10.500V17M8 7.300v.1M12 17v-3.800a2.300 2.300 0 0 1 4.600 0V17M12 10.500V17"/></svg></a>
+    <a href="https://www.instagram.com/gbcasagrande" target="_blank" rel="noopener noreferrer" aria-label="Instagram de @gbcasagrande"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.300 6.700v.1"/></svg></a>
+  </div>
+  <div>© 2026</div>
+</footer>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const R = 80, DEF_CAP = 6000;
+const fmt = n => n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmt0 = n => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+const svg = p => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+const IC = {
+  drop: svg('<path d="M12 3c3 4 6 7 6 10.500a6 6 0 0 1-12 0C6 10 9 7 12 3z"/>'),
+  pct: svg('<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.500"/><circle cx="17" cy="17" r="2.500"/>'),
+  use: svg('<path d="M12 4v13m0 0l-4-4m4 4l4-4M5 21h14"/>'),
+  fill: svg('<path d="M12 20V7m0 0l-4 4m4-4l4 4M5 3h14"/>'),
+  space: svg('<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M5 10h14"/>'),
+  warn: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg>'
+};
+let capacidade = DEF_CAP;
+try { const s = parseFloat(localStorage.getItem('liq-cap')); if (s > 0) capacidade = s; } catch (e) { /* sem armazenamento */ }
+$('capacidade').value = capacidade;
+
+function setErr(id, inputEl, msg) { const e = $(id); e.hidden = !msg; e.textContent = msg || ''; if (inputEl) inputEl.classList.toggle('bad', !!msg); }
+function volumeFracao(h) {
+  const a = R * R * Math.acos((R - h) / R) - (R - h) * Math.sqrt(Math.max(0, 2 * R * h - h * h));
+  return a / (Math.PI * R * R);
+}
+function calcular() {
+  const alt = $('altura'), ant = $('anterior'), cap = $('capacidade');
+  const altura = parseFloat(alt.value), anterior = parseFloat(ant.value), c = parseFloat(cap.value);
+  $('cap-now').textContent = ' ' + fmt0(isNaN(c) || c <= 0 ? capacidade : c) + ' L';
+  let erro = false;
+  setErr('cap-err', cap, ''); setErr('altura-err', alt, ''); setErr('anterior-err', ant, '');
+  if (isNaN(c) || c <= 0) { setErr('cap-err', cap, 'Informe uma capacidade maior que zero.'); erro = true; $('cap').open = true; }
+  else { capacidade = c; try { localStorage.setItem('liq-cap', String(c)); } catch (e) { /* ok */ } }
+  if (alt.value === '') { $('resultado').innerHTML = ''; atualizarExemplo(null); return; }
+  if (isNaN(altura) || altura <= 0) { setErr('altura-err', alt, 'Informe uma altura válida, maior que zero.'); erro = true; }
+  else if (altura > 2 * R) { setErr('altura-err', alt, 'A altura não pode ser maior que o diâmetro do tanque (160 cm).'); erro = true; }
+  const temAnt = ant.value !== '';
+  if (temAnt && (isNaN(anterior) || anterior < 0)) { setErr('anterior-err', ant, 'Informe um número válido ou deixe em branco.'); erro = true; }
+  if (erro) { $('resultado').innerHTML = ''; atualizarExemplo(null); return; }
+
+  const fracao = volumeFracao(altura), litros = fracao * capacidade, pct = fracao * 100, livre = capacidade - litros;
+  let html = '<div class="rbox main"><div class="ic">' + IC.drop + '</div><div><div class="k">Volume atual</div><div class="v">' + fmt(litros) + ' litros</div></div></div>';
+  html += '<div class="rbox"><div class="ic">' + IC.pct + '</div><div><div class="k">Percentual do tanque</div><div class="v">' + fmt(pct) + '%</div></div></div>';
+  let cons = 0, usePct = 0;
+  if (temAnt) {
+    cons = anterior - litros; usePct = Math.max(0, Math.min(100 - pct, (cons / capacidade) * 100));
+  }
+  html += '<div class="gauge"><div class="glabels"><span>Vazio</span><span>' + fmt0(capacidade) + ' L</span></div><div class="track"><div class="fill" style="width:' + pct.toFixed(2) + '%"></div>' + (temAnt ? '<div class="use" style="left:' + pct.toFixed(2) + '%;width:' + usePct.toFixed(2) + '%"></div>' : '') + '</div><div class="leg"><span><i style="background:var(--ok)"></i>Atual</span>' + (temAnt ? '<span><i style="background:var(--brand)"></i>Consumido</span>' : '') + '</div></div>';
+  if (temAnt) {
+    html += cons >= 0
+      ? '<div class="rbox"><div class="ic">' + IC.use + '</div><div><div class="k">Consumo desde o volume anterior</div><div class="v">' + fmt(cons) + ' litros</div></div></div>'
+      : '<div class="rbox"><div class="ic">' + IC.fill + '</div><div><div class="k">Entrada de líquido (nível subiu)</div><div class="v">+' + fmt(-cons) + ' litros</div></div></div>';
+  }
+  html += '<div class="rbox"><div class="ic">' + IC.space + '</div><div><div class="k">Espaço disponível</div><div class="v">' + fmt(livre) + ' litros</div></div></div>';
+  if (altura < 30) html += '<div class="alert crit">' + IC.warn + 'Armazenamento crítico. Efetuar compra imediata!</div>';
+  else if (altura < 50) html += '<div class="alert urg">' + IC.warn + 'Efetuar compra urgente</div>';
+  else if (altura < 78) html += '<div class="alert warn">' + IC.warn + 'Efetuar compra de líquido em breve</div>';
+  $('resultado').innerHTML = html;
+  atualizarExemplo({ altura, fracao, litros, pct, livre, cons: temAnt ? cons : null });
+}
+function atualizarExemplo(d) {
+  const ex = $('ex');
+  if (!d) { ex.innerHTML = '<b>Exemplo com os seus valores</b><div>Digite a altura do líquido para ver o passo a passo aqui.</div>'; return; }
+  const f4 = n => n.toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+  ex.innerHTML = '<b>Exemplo com os seus valores</b>' +
+    '<div>1) Altura: h = ' + fmt0(d.altura) + ' cm</div>' +
+    '<div>2) Fração cheia do círculo: ' + f4(d.fracao) + '</div>' +
+    '<div>3) Litros: ' + f4(d.fracao) + ' × ' + fmt0(capacidade) + ' = <b style="display:inline">' + fmt(d.litros) + ' L</b></div>' +
+    '<div>4) Percentual: ' + fmt(d.pct) + '% · Espaço: ' + fmt(d.livre) + ' L</div>' +
+    (d.cons !== null ? '<div>5) Consumo: ' + fmt0(parseFloat($('anterior').value)) + ' − ' + fmt(d.litros) + ' = ' + fmt(d.cons) + ' L</div>' : '');
+}
+['altura', 'anterior', 'capacidade'].forEach(id => $(id).addEventListener('input', calcular));
+$('cap-reset').addEventListener('click', () => { $('capacidade').value = DEF_CAP; calcular(); });
+calcular();
+</script>
+</body>
+</html>
