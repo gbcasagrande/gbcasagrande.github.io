@@ -171,6 +171,43 @@ textarea.inp{resize:vertical;min-height:84px;font:inherit}
 .qrempty{color:#98a2b3;text-align:center;padding:20px}
 .qrempty p{margin:8px 0 0;font-size:14.5px}
 .qrstat{margin:10px 0 0;color:var(--mut);font-size:13.5px}.qrstat:empty{display:none}
+.tq-l{display:flex;align-items:center;gap:7px;margin-top:0}
+.tq-l svg,.tq-det summary>svg:first-child,.tq-how summary>svg:first-child{color:var(--brand);flex:none}
+.tq-err{margin:6px 2px 0;color:var(--brand);font-size:13.5px;font-weight:600}
+.tq-bad{border-color:var(--brand)!important}
+.tq-det{margin-top:14px}
+.tq-det summary,.tq-how summary{cursor:pointer;font-weight:700;display:flex;align-items:center;gap:8px;list-style:none}
+.tq-how summary{font-weight:800;font-size:17px}
+.tq-det summary::-webkit-details-marker,.tq-how summary::-webkit-details-marker{display:none}
+.tq-now{margin-left:auto;color:var(--mut);font-size:13.5px;white-space:nowrap}
+.tq-how summary .tq-chev{margin-left:auto}
+.tq-chev{display:inline-flex;color:var(--mut);transition:transform .2s}
+.tq-det[open] .tq-chev,.tq-how[open] .tq-chev{transform:rotate(180deg)}
+.tq-box{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;box-shadow:var(--sh)}
+.tq-ic{width:40px;height:40px;border-radius:11px;background:var(--soft);color:var(--brand);display:grid;place-items:center;flex:none}
+.tq-k{color:var(--mut);font-size:13.5px;line-height:1.2}
+.tq-v{font-size:21px;font-weight:800;letter-spacing:-.4px;line-height:1.2}
+.tq-box.main{border-color:var(--ok)}.tq-box.main .tq-ic{background:rgba(18,128,92,.12);color:var(--ok)}
+.tq-gauge{margin-top:10px}
+.tq-gl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:6px}
+.tq-track{position:relative;height:22px;border-radius:99px;background:var(--line);overflow:hidden}
+.tq-fill{position:absolute;top:0;left:0;bottom:0;background:var(--ok);transition:width .4s ease}
+.tq-use{position:absolute;top:0;bottom:0;background:var(--brand);opacity:.9;transition:left .4s ease,width .4s ease}
+.tq-leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--mut)}
+.tq-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tq-alert{margin-top:10px;border-radius:14px;padding:13px 16px;font-weight:700;display:flex;gap:10px;align-items:center}
+.tq-alert svg{flex:none}
+.tq-alert.warn{background:rgba(245,158,11,.16);color:#b45309}
+.tq-alert.urg{background:var(--soft);color:var(--brand)}
+.tq-alert.crit{background:var(--brand);color:#fff}
+@media(prefers-color-scheme:dark){.tq-alert.warn{color:#f5b041}}
+.tq-how{margin-top:16px}
+.tq-body{margin-top:12px}
+.tq-body p{margin:8px 0}.tq-body ol{margin:8px 0 0;padding-left:20px}.tq-body li{margin:0 0 8px}
+.tq-f{display:block;margin:6px 0;padding:10px 12px;font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:8px;word-break:break-word}
+.tq-note{color:var(--mut);font-size:14px}
+.tq-ex{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:14.5px}
+.tq-ex b{display:block;margin-bottom:4px}.tq-ex div{margin:2px 0}
 .pgrid{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
 .pcard{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:6px;box-shadow:var(--sh);position:relative;transition:opacity .15s}
 .pcard.del{opacity:.4}
@@ -249,6 +286,14 @@ const ICONS = {
   whats: '<path d="M3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.8c-.3 2.8 2.9 6 5.8 6.2l1.2-1.4-1.9-1-.9.7c-.8-.4-1.6-1.2-2-2l.7-.9-1-1.9z"/>',
   copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
   external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  tank: '<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 7v10M16 7v10"/>',
+  drop: '<path d="M12 3c3 4 6 7 6 10.5a6 6 0 0 1-12 0C6 10 9 7 12 3z"/>',
+  pct: '<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+  space: '<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M5 10h14"/>',
+  ruler: '<path d="M8 3v18M8 6h4M8 10h3M8 14h4M8 18h3"/>',
+  cog: '<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2l.4 2.6h4l.4-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
+  warn: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/>',
   up: '<path d="M6 15l6-6 6 6"/>', down: '<path d="M6 9l6 6 6-6"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', download: '<path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/>',
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
@@ -987,6 +1032,89 @@ function mountQR(root) {
   draw();
 }
 
+/* ---------- Calculadora de líquidos (tanque cilíndrico horizontal) ---------- */
+function mountTanque(root) {
+  const R = 80, DEF = 6000;
+  let capacidade = DEF;
+  try { const sv = parseFloat(localStorage.getItem('liq-cap')); if (sv > 0) capacidade = sv; } catch (e) { /* sem armazenamento */ }
+  const f2 = n => n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const f4 = n => n.toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+  const fx = n => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+  root.innerHTML = `
+    <div class="panel" style="margin-top:0">
+      <div><label class="fl tq-l" for="tq-alt">${icon('ruler', 18)}Altura do líquido (cm)</label>
+        <input class="inp" id="tq-alt" type="number" inputmode="decimal" step="any" min="0" placeholder="Ex.: 80"><div class="tq-err" id="tq-alt-e" hidden></div></div>
+      <div style="margin-top:14px"><label class="fl tq-l" for="tq-ant" style="margin-top:0">${icon('drop', 18)}Volume anterior em litros (opcional)</label>
+        <input class="inp" id="tq-ant" type="number" inputmode="decimal" step="any" min="0" placeholder="Ex.: 4000"><div class="tq-err" id="tq-ant-e" hidden></div></div>
+      <details class="tq-det" id="tq-cap">
+        <summary>${icon('cog', 18)}<span>Capacidade total do tanque</span><span class="tq-now" id="tq-now"></span><span class="tq-chev">${icon('down', 18)}</span></summary>
+        <div style="margin-top:12px"><label class="fl" for="tq-c" style="margin-top:0">Capacidade total (litros)</label>
+          <div class="bar" style="flex-wrap:nowrap"><input class="inp" id="tq-c" type="number" inputmode="decimal" step="any" min="1"><button type="button" class="btn ghost" id="tq-reset" style="flex:none;padding:0 16px;height:auto">Restaurar</button></div>
+          <div class="tq-err" id="tq-c-e" hidden></div>
+          <p class="hint2" style="margin-bottom:0">Padrão: 6.000 litros. O valor fica salvo neste aparelho.</p></div>
+      </details>
+    </div>
+    <div id="tq-res" aria-live="polite"></div>
+    <details class="panel tq-how" id="tq-how">
+      <summary>${icon('info', 20)}<span>Como o cálculo é feito</span><span class="tq-chev">${icon('down', 18)}</span></summary>
+      <div class="tq-body">
+        <p>O tanque é tratado como um <b>cilindro deitado</b> (horizontal) com <b>160 cm de diâmetro</b> (raio de 80 cm). A altura do líquido medida com a régua define uma "fatia" do círculo da ponta do tanque. O cálculo descobre que fatia é essa:</p>
+        <ol>
+          <li><b>Altura (h):</b> a medida que você informa, de 0 a 160 cm.</li>
+          <li><b>Área da fatia cheia</b> do círculo, com raio <i>r</i> = 80 cm:<span class="tq-f">A = r² · arccos((r − h) / r) − (r − h) · √(2·r·h − h²)</span></li>
+          <li><b>Fração cheia do tanque:</b> divide-se pela área do círculo inteiro.<span class="tq-f">fração = A / (π · r²)</span></li>
+          <li><b>Volume em litros:</b> fração vezes a capacidade total.<span class="tq-f">litros = fração × capacidade total</span></li>
+          <li><b>Percentual</b> = litros ÷ capacidade × 100. <b>Espaço disponível</b> = capacidade − litros.</li>
+          <li><b>Consumo</b> (se informar o volume anterior) = volume anterior − litros atuais.</li>
+        </ol>
+        <p class="tq-note">O comprimento do tanque não muda a fração: ele só define a capacidade total, por isso basta ajustar a capacidade. O formato considerado é o de um tanque de 300 cm de comprimento e 80 cm de raio, com cerca de 6.000 litros. Se o seu tanque tiver outro diâmetro, os resultados serão aproximados.</p>
+        <p><b>Avisos de nível:</b> abaixo de 78 cm, "comprar em breve"; abaixo de 50 cm, "compra urgente"; abaixo de 30 cm, "armazenamento crítico".</p>
+        <div class="tq-ex" id="tq-ex"></div>
+      </div>
+    </details>`;
+  const $q = id => root.querySelector('#' + id);
+  $q('tq-c').value = capacidade;
+  const setErr = (id, el, msg) => { const e = $q(id); e.hidden = !msg; e.textContent = msg || ''; if (el) el.classList.toggle('tq-bad', !!msg); };
+  const frac = h => (R * R * Math.acos((R - h) / R) - (R - h) * Math.sqrt(Math.max(0, 2 * R * h - h * h))) / (Math.PI * R * R);
+  const box = (ic, k, v, cls) => '<div class="tq-box ' + (cls || '') + '"><div class="tq-ic">' + icon(ic, 22) + '</div><div><div class="tq-k">' + k + '</div><div class="tq-v">' + v + '</div></div></div>';
+  function example(d) {
+    const ex = $q('tq-ex');
+    if (!d) { ex.innerHTML = '<b>Exemplo com os seus valores</b><div>Digite a altura do líquido para ver o passo a passo aqui.</div>'; return; }
+    ex.innerHTML = '<b>Exemplo com os seus valores</b><div>1) Altura: h = ' + fx(d.alt) + ' cm</div><div>2) Fração cheia do círculo: ' + f4(d.fr) + '</div><div>3) Litros: ' + f4(d.fr) + ' × ' + fx(capacidade) + ' = <strong>' + f2(d.litros) + ' L</strong></div><div>4) Percentual: ' + f2(d.pct) + '% · Espaço: ' + f2(d.livre) + ' L</div>' + (d.cons !== null ? '<div>5) Consumo: ' + fx(d.ant) + ' − ' + f2(d.litros) + ' = ' + f2(d.cons) + ' L</div>' : '');
+  }
+  function calc() {
+    const aIn = $q('tq-alt'), nIn = $q('tq-ant'), cIn = $q('tq-c');
+    const alt = parseFloat(aIn.value), ant = parseFloat(nIn.value), c = parseFloat(cIn.value);
+    $q('tq-now').textContent = fx(isNaN(c) || c <= 0 ? capacidade : c) + ' L';
+    setErr('tq-c-e', cIn, ''); setErr('tq-alt-e', aIn, ''); setErr('tq-ant-e', nIn, '');
+    let erro = false;
+    if (isNaN(c) || c <= 0) { setErr('tq-c-e', cIn, 'Informe uma capacidade maior que zero.'); erro = true; $q('tq-cap').open = true; }
+    else { capacidade = c; try { localStorage.setItem('liq-cap', String(c)); } catch (e) { /* ok */ } }
+    if (aIn.value === '') { $q('tq-res').innerHTML = ''; example(null); return; }
+    if (isNaN(alt) || alt <= 0) { setErr('tq-alt-e', aIn, 'Informe uma altura válida, maior que zero.'); erro = true; }
+    else if (alt > 2 * R) { setErr('tq-alt-e', aIn, 'A altura não pode ser maior que o diâmetro do tanque (160 cm).'); erro = true; }
+    const temAnt = nIn.value !== '';
+    if (temAnt && (isNaN(ant) || ant < 0)) { setErr('tq-ant-e', nIn, 'Informe um número válido ou deixe em branco.'); erro = true; }
+    if (erro) { $q('tq-res').innerHTML = ''; example(null); return; }
+    const fr = frac(alt), litros = fr * capacidade, pct = fr * 100, livre = capacidade - litros;
+    const cons = temAnt ? ant - litros : null;
+    const usePct = temAnt ? Math.max(0, Math.min(100 - pct, (cons / capacidade) * 100)) : 0;
+    let html = box('drop', 'Volume atual', f2(litros) + ' litros', 'main') + box('pct', 'Percentual do tanque', f2(pct) + '%');
+    html += '<div class="tq-gauge"><div class="tq-gl"><span>Vazio</span><span>' + fx(capacidade) + ' L</span></div><div class="tq-track"><div class="tq-fill" style="width:' + pct.toFixed(2) + '%"></div>' + (temAnt ? '<div class="tq-use" style="left:' + pct.toFixed(2) + '%;width:' + usePct.toFixed(2) + '%"></div>' : '') + '</div><div class="tq-leg"><span><i style="background:var(--ok)"></i>Atual</span>' + (temAnt ? '<span><i style="background:var(--brand)"></i>Consumido</span>' : '') + '</div></div>';
+    if (temAnt) html += cons >= 0 ? box('download', 'Consumo desde o volume anterior', f2(cons) + ' litros') : box('up', 'Entrada de líquido (nível subiu)', '+' + f2(-cons) + ' litros');
+    html += box('space', 'Espaço disponível', f2(livre) + ' litros');
+    if (alt < 30) html += '<div class="tq-alert crit">' + icon('warn', 22) + 'Armazenamento crítico. Efetuar compra imediata!</div>';
+    else if (alt < 50) html += '<div class="tq-alert urg">' + icon('warn', 22) + 'Efetuar compra urgente</div>';
+    else if (alt < 78) html += '<div class="tq-alert warn">' + icon('warn', 22) + 'Efetuar compra de líquido em breve</div>';
+    $q('tq-res').innerHTML = html;
+    example({ alt, fr, litros, pct, livre, cons, ant });
+  }
+  ['tq-alt', 'tq-ant', 'tq-c'].forEach(id => $q(id).addEventListener('input', calc));
+  $q('tq-reset').addEventListener('click', () => { $q('tq-c').value = DEF; calc(); });
+  root.append(h('p', { class: 'priv' }, ico('lock', 14), ' Os cálculos são feitos no seu aparelho.'));
+  calc();
+}
+
 /* ---------- catálogo e rotas ---------- */
 const TOOLS = {
   juntar: { title: 'Juntar PDF', desc: 'Una vários PDFs em um só. Arraste para definir a prioridade (ordem), salve e baixe o PDF único.', short: 'Combine PDFs na ordem de prioridade que você escolher, arrastando.', mount: mountMerge, star: true },
@@ -997,6 +1125,7 @@ const TOOLS = {
   imagens: { title: 'Imagem para PDF', desc: 'Converta JPG, PNG e outras imagens em um PDF. Arraste para definir a ordem das páginas.', short: 'Transforme fotos e imagens em um PDF, na ordem que quiser.', mount: mountImages },
   barras: { group: 'outras', ic: 'barcode', title: 'Código de barras', desc: 'Gere códigos de barras Code 128, EAN-13, EAN-8, UPC-A e Code 39 e baixe em PNG ou SVG.', short: 'Crie códigos de barras para produtos, etiquetas e pedidos.', mount: mountBarcode },
   whatsapp: { group: 'outras', ic: 'whats', title: 'Link do WhatsApp', desc: 'Crie um link direto para conversar no WhatsApp, com mensagem pronta, e compartilhe em qualquer lugar.', short: 'Gere um link wa.me com número e mensagem pronta.', mount: mountWhats },
+  tanque: { group: 'outras', ic: 'tank', title: 'Calculadora de líquidos', desc: 'Informe a altura do líquido e veja o volume em litros, o percentual e o espaço livre de um tanque cilíndrico horizontal.', short: 'Converta a altura do líquido no tanque em litros, percentual e espaço livre.', mount: mountTanque },
   qrcode: { group: 'outras', title: 'Criar QR Code', desc: 'Gere um QR Code de link, WhatsApp, Wi-Fi ou e-mail em segundos e baixe em PNG ou SVG.', short: 'Crie QR Codes de links, WhatsApp, Wi-Fi e e-mail e baixe a imagem.', mount: mountQR },
   numerar: { title: 'Numerar páginas', desc: 'Adicione números de página ao PDF, escolhendo posição e formato.', short: 'Insira números de página com posição e formato personalizados.', mount: mountNumber }
 };
