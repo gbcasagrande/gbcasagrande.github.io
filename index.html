@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PDFácil – Ferramentas de PDF grátis</title>
-<meta name="claude:search" content="Site de ferramentas de PDF parecido com o iLovePDF: juntar PDFs arrastando para definir a prioridade e baixar um PDF único, dividir, organizar, remover e girar páginas, imagem para PDF, numerar páginas, criar QR Code, código de barras e link do WhatsApp. Tudo roda no navegador, em português, com visual claro e botões vermelhos.">
+<meta name="claude:search" content="Site de ferramentas de PDF parecido com o iLovePDF: juntar PDFs arrastando para definir a prioridade e baixar um PDF único, dividir, organizar, remover e girar páginas, imagem para PDF, PDF para imagem, Word e Excel, marca d'água, numerar páginas, criar QR Code, código de barras e link do WhatsApp. Tudo roda no navegador, em português, com visual claro e botões vermelhos.">
 <style>
 :root{--bg:#f5f6fa;--card:#fff;--ink:#1d2130;--mut:#667085;--line:#e4e7ef;--brand:#d92b26;--brand2:#b9201c;--soft:#fdecea;--ok:#12805c;--sh:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06)}
 @media(prefers-color-scheme:dark){:root{--bg:#12141b;--card:#1b1e28;--ink:#eceef4;--mut:#9aa1b4;--line:#2b3040;--brand:#e5322d;--brand2:#f0554f;--soft:#3a1f20;--ok:#3ccf9b;--sh:none}}
@@ -32,7 +32,7 @@ a{color:inherit}
     <span>PDF<b>ácil</b></span>
   </a>
   <nav>
-    <a href="#juntar">Juntar</a><a href="#dividir">Dividir</a><a href="#organizar">Organizar</a><a href="#imagens">Imagem para PDF</a><a href="#outras">Outras ferramentas</a>
+    <a href="#juntar">Juntar</a><a href="#dividir">Dividir</a><a href="#organizar">Organizar</a><a href="#converter">Converter</a><a href="#outras">Outras ferramentas</a>
   </nav>
 </header>
 
@@ -82,6 +82,8 @@ a{color:inherit}
   </section>
   <h2 class="gt">Ferramentas de PDF</h2>
   <section class="tgrid" id="tgrid" aria-label="Ferramentas de PDF"></section>
+  <h2 class="gt" id="gc">Converter</h2>
+  <section class="tgrid" id="tgridc" aria-label="Conversores"></section>
   <h2 class="gt" id="g2">Outras ferramentas</h2>
   <section class="tgrid" id="tgrid2" aria-label="Outras ferramentas"></section>
   <section class="feat">
@@ -164,8 +166,8 @@ textarea.inp{resize:vertical;min-height:84px;font:inherit}
 .sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}
 .qrgrid{display:grid;gap:14px;min-width:0}
 .qrleft{display:contents}
-.qrleft>.qp1{order:1;margin-top:0!important}.qrprev{order:2}.qrleft>.qp2{order:3;margin-top:0!important}
-@media(min-width:760px){.qrleft{display:block}.qrleft>.qp2{margin-top:14px!important}.qrgrid{grid-template-columns:minmax(0,1fr) 300px;align-items:start}.qrprev{position:sticky;top:76px}}
+.qrleft>.qp1{order:1;margin-top:0!important}.qrprev{order:2}.qrleft>.qp2{order:3;margin-top:0!important}.qrleft>.qp3{order:4;margin-top:0!important}
+@media(min-width:760px){.qrleft{display:block}.qrleft>.qp2{margin-top:14px!important}.qrleft>.qp3{margin-top:14px!important}.qrgrid{grid-template-columns:minmax(0,1fr) 300px;align-items:start}.qrprev{position:sticky;top:76px}}
 .qrbox{background:#fff;border-radius:14px;padding:12px;display:grid;place-items:center;min-height:260px;border:1px solid var(--line)}
 .qrbox canvas{width:100%;max-width:276px;height:auto;display:block;image-rendering:pixelated}
 .qrempty{color:#98a2b3;text-align:center;padding:20px}
@@ -208,6 +210,9 @@ textarea.inp{resize:vertical;min-height:84px;font:inherit}
 .tq-note{color:var(--mut);font-size:14px}
 .tq-ex{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:14.5px}
 .tq-ex b{display:block;margin-bottom:4px}.tq-ex div{margin:2px 0}
+.pcard.pick{cursor:pointer}.pcard.pick:not(.on){opacity:.45}.pcard.on{border-color:var(--brand)}
+.pnum{display:inline-flex;align-items:center;gap:3px}
+.note2{margin:10px 0;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:14px;color:var(--ink)}
 .pgrid{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
 .pcard{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:6px;box-shadow:var(--sh);position:relative;transition:opacity .15s}
 .pcard.del{opacity:.4}
@@ -293,6 +298,9 @@ const ICONS = {
   cog: '<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2l.4 2.6h4l.4-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
   warn: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/>',
+  pdfimg: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="10" cy="13" r="1.3"/><path d="M17.5 18.5L14.5 15 9 20"/>',
+  word: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 11.5l1.5 6 2-5 2 5 1.5-6"/>',
+  excel: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12h7M8.5 15h7M8.5 18h7M11.5 11v8"/>',
   up: '<path d="M6 15l6-6 6 6"/>', down: '<path d="M6 9l6 6 6-6"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', download: '<path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/>',
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
@@ -430,13 +438,13 @@ function resultBox() {
     box,
     hide() { box.hidden = true; box.replaceChildren(); },
     show(o) {
-      box.replaceChildren(
+      box.replaceChildren(...[
         h('div', { class: 'rtitle' }, ico('check', 22), o.title),
         h('div', { class: 'rmeta' }, o.meta || ''),
         o.order ? h('ol', { class: 'order' }, o.order.map(n => h('li', {}, n))) : null,
         h('div', { class: 'stack' },
           h('button', { class: 'btn big', type: 'button', onclick: o.onDownload }, ico('download', 20), o.button),
-          o.onEdit ? h('button', { class: 'btn ghost', type: 'button', onclick: o.onEdit }, o.editLabel || 'Voltar e editar') : null));
+          o.onEdit ? h('button', { class: 'btn ghost', type: 'button', onclick: o.onEdit }, o.editLabel || 'Voltar e editar') : null)].filter(Boolean));
       box.hidden = false; box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
   };
@@ -1114,6 +1122,336 @@ function mountTanque(root) {
   calc();
 }
 
+/* ---------- extração de texto (Word / Excel) ---------- */
+async function extractPage(it, n) {
+  const doc = await pdfjsDoc(it); const page = await doc.getPage(n);
+  const vp = page.getViewport({ scale: 1 }); const tc = await page.getTextContent();
+  const its = [];
+  for (const i of tc.items) {
+    if (typeof i.str !== 'string' || i.str.trim() === '') continue;
+    const t = i.transform; const size = Math.hypot(t[0], t[1]) || Math.abs(t[3]) || i.height || 10;
+    its.push({ s: i.str, x: t[4], y: t[5], w: i.width || 0, size });
+  }
+  its.sort((a, b) => (b.y - a.y) || (a.x - b.x));
+  const raw = [];
+  for (const i of its) {
+    const L = raw[raw.length - 1];
+    if (L && Math.abs(L.y - i.y) <= Math.max(2, Math.min(L.size, i.size) * 0.4)) { L.items.push(i); L.size = Math.max(L.size, i.size); }
+    else raw.push({ y: i.y, size: i.size, items: [i] });
+  }
+  const lines = raw.map(L => {
+    L.items.sort((a, b) => a.x - b.x);
+    const cells = [];
+    for (const i of L.items) {
+      const c = cells[cells.length - 1]; const gap = c ? i.x - c.x1 : 0;
+      if (c && gap < Math.max(c.size, i.size) * 1.0) {
+        c.text += (gap > Math.max(c.size, i.size) * 0.12 && !c.text.endsWith(' ') && !i.s.startsWith(' ') ? ' ' : '') + i.s;
+        c.x1 = Math.max(c.x1, i.x + i.w); c.size = Math.max(c.size, i.size);
+      } else cells.push({ text: i.s, x0: i.x, x1: i.x + i.w, size: i.size });
+    }
+    cells.forEach(c => { c.text = c.text.replace(/\s+/g, ' ').trim(); });
+    return { y: L.y, size: L.size, cells: cells.filter(c => c.text), x0: cells[0].x0, x1: cells[cells.length - 1].x1 };
+  }).filter(l => l.cells.length);
+  return { w: vp.width, h: vp.height, lines };
+}
+const xmlEsc = s => String(s).replace(/[^\u0009\u000A\u000D\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/* grade de linhas e colunas (Excel) */
+function buildGrid(lines) {
+  const multi = lines.filter(l => l.cells.length >= 2);
+  const cells = multi.flatMap(l => l.cells).sort((a, b) => a.x0 - b.x0);
+  const cols = [];
+  for (const c of cells) { const last = cols[cols.length - 1]; if (last && c.x0 <= last.b + 1) last.b = Math.max(last.b, c.x1); else cols.push({ a: c.x0, b: c.x1 }); }
+  if (!cols.length) cols.push({ a: -1e9, b: 1e9 });
+  const near = c => { let best = 0, bd = Infinity; cols.forEach((k, i) => { const d = c.x0 < k.a ? k.a - c.x0 : c.x0 > k.b ? c.x0 - k.b : 0; if (d < bd) { bd = d; best = i; } }); return best; };
+  const sets = lines.map(l => new Set(l.cells.map(near)));
+  const groups = [[0]]; const gOf = [0];
+  for (let j = 1; j < cols.length; j++) {
+    const g = groups[groups.length - 1];
+    const clash = sets.some(st => st.has(j) && g.some(k => st.has(k)));
+    if (!clash) { g.push(j); gOf[j] = groups.length - 1; } else { groups.push([j]); gOf[j] = groups.length - 1; }
+  }
+  return lines.map(l => { const row = Array(groups.length).fill(''); l.cells.forEach(c => { const i = gOf[near(c)]; row[i] = row[i] ? row[i] + ' ' + c.text : c.text; }); return row; });
+}
+function parseNum(s) {
+  const t = s.replace(/^R\$\s?/, '').trim();
+  if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) return parseFloat(t.replace(/\./g, '').replace(',', '.'));
+  if (/^-?\d+,\d+$/.test(t)) return parseFloat(t.replace(',', '.'));
+  if (/^-?\d+\.\d+$/.test(t)) return parseFloat(t);
+  if (/^-?(0|[1-9]\d{0,8})$/.test(t)) return parseInt(t, 10);
+  return null;
+}
+const colName = i => { let s = ''; i++; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+function sheetXml(rows) {
+  const n = rows.reduce((m, r) => Math.max(m, r.length), 1);
+  const wid = Array(n).fill(8); rows.forEach(r => r.forEach((v, i) => { wid[i] = Math.max(wid[i], Math.min(60, String(v).length + 2)); }));
+  let x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>' + wid.map((w, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>').join('') + '</cols><sheetData>';
+  rows.forEach((r, ri) => {
+    x += '<row r="' + (ri + 1) + '">';
+    r.forEach((v, ci) => {
+      if (v === '') return; const ref = colName(ci) + (ri + 1); const num = parseNum(v);
+      x += num !== null ? '<c r="' + ref + '"><v>' + num + '</v></c>' : '<c r="' + ref + '" t="inlineStr"><is><t xml:space="preserve">' + xmlEsc(v) + '</t></is></c>';
+    });
+    x += '</row>';
+  });
+  return x + '</sheetData></worksheet>';
+}
+async function xlsxBlob(sheets) {
+  const zip = new JSZip();
+  zip.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' + sheets.map((_, i) => '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('') + '</Types>');
+  zip.file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+  zip.file('xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' + sheets.map((s, i) => '<sheet name="' + xmlEsc(s.name.replace(/[\[\]:*?\/\\]/g, ' ').slice(0, 31)) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>').join('') + '</sheets></workbook>');
+  zip.file('xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + sheets.map((_, i) => '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>').join('') + '</Relationships>');
+  sheets.forEach((s, i) => zip.file('xl/worksheets/sheet' + (i + 1) + '.xml', sheetXml(s.rows)));
+  return zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', compression: 'DEFLATE' });
+}
+
+/* parágrafos e arquivo .docx (Word) */
+function pagesToParas(page) {
+  const { lines, w } = page; const out = [];
+  if (!lines.length) return out;
+  const maxW = Math.max(...lines.map(l => l.x1 - l.x0)); let cur = null;
+  lines.forEach((l, i) => {
+    const text = l.cells.map(c => c.text).join('\t'); const prev = lines[i - 1];
+    const bullet = /^([•▪●◦–\-*]|\d+[.)]|[a-zA-Z][.)])\s/.test(text);
+    const brk = !cur || (l.cells.length > 1) || (prev.cells.length > 1) || bullet || (prev.y - l.y) > l.size * 1.75 || Math.abs(l.size - prev.size) > prev.size * 0.15 || (prev.x1 - prev.x0) < maxW * 0.6;
+    if (brk) { cur = { text, size: l.size, x0: l.x0, x1: l.x1, n: 1 }; out.push(cur); }
+    else { cur.text += (cur.text.endsWith('-') ? '' : ' ') + text; cur.size = Math.max(cur.size, l.size); cur.x1 = Math.max(cur.x1, l.x1); cur.n++; }
+  });
+  out.forEach(p => { p.center = p.n === 1 && p.x0 > w * 0.15 && Math.abs((p.x0 + p.x1) / 2 - w / 2) < w * 0.04; });
+  return out;
+}
+async function docxBlob(pages) {
+  const sizes = {}; pages.forEach(pg => pg.paras.forEach(p => { const k = Math.round(p.size); sizes[k] = (sizes[k] || 0) + p.text.length; }));
+  const body = +Object.entries(sizes).sort((a, b) => b[1] - a[1]).map(e => e[0])[0] || 11;
+  let x = ''; let first = true;
+  pages.forEach((pg, pi) => {
+    if (!pg.paras.length && pi > 0) { x += '<w:p><w:pPr><w:pageBreakBefore/></w:pPr></w:p>'; return; }
+    pg.paras.forEach((p, i) => {
+      const big = p.size >= body * 1.25; const half = Math.max(16, Math.min(56, Math.round(p.size * 2)));
+      const runs = p.text.split('\t').map((t, k) => (k ? '<w:r><w:tab/></w:r>' : '') + '<w:r><w:rPr>' + (big ? '<w:b/>' : '') + '<w:sz w:val="' + half + '"/></w:rPr><w:t xml:space="preserve">' + xmlEsc(t) + '</w:t></w:r>').join('');
+      x += '<w:p><w:pPr>' + (i === 0 && pi > 0 ? '<w:pageBreakBefore/>' : '') + (p.center ? '<w:jc w:val="center"/>' : '') + '</w:pPr>' + runs + '</w:p>';
+    }); first = false;
+  });
+  if (!x) x = '<w:p/>';
+  const f = pages[0] || { w: 595, h: 842 };
+  const sect = '<w:sectPr><w:pgSz w="' + Math.round(f.w * 20) + '" h="' + Math.round(f.h * 20) + '"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>';
+  const zip = new JSZip(); const NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+  zip.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>');
+  zip.file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  zip.file('word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
+  zip.file('word/styles.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ' + NS + '><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="' + Math.round(body * 2) + '"/><w:lang w:val="pt-BR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>');
+  zip.file('word/document.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ' + NS + '><w:body>' + x + sect + '</w:body></w:document>');
+  return zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', compression: 'DEFLATE' });
+}
+
+/* PDF para Word / Excel */
+function mountConvertText(root, kind) {
+  const isXlsx = kind === 'xlsx';
+  singlePdfShell(root, it => {
+    const nameIn = h('input', { class: 'inp', type: 'text', value: safeName(it.name, 'documento'), maxlength: 80 });
+    const perSheet = h('input', { type: 'checkbox', id: 'cvs', checked: true });
+    const btn = h('button', { class: 'btn big', type: 'button' }, ico('download', 20), isXlsx ? 'Converter para Excel' : 'Converter para Word');
+    const res = resultBox();
+    const thumb = h('div', { class: 'fthumb', style: 'width:64px;height:84px' }); thumb.innerHTML = icon('file', 22);
+    pdfThumbUrl(it).then(u => thumb.replaceChildren(h('img', { src: u, alt: '' }))).catch(() => {});
+    root.append(loadedBar(it, () => reset(root, r => mountConvertText(r, kind))),
+      h('div', { class: 'panel' },
+        h('div', { style: 'display:flex;gap:14px;align-items:flex-start' }, thumb, h('div', { style: 'flex:1;min-width:0' },
+          h('div', { class: 'note2', style: 'margin:0' }, isXlsx
+            ? 'O site lê o texto do PDF e organiza em linhas e colunas. Funciona melhor com tabelas de PDFs digitais. PDFs escaneados (imagens) não têm texto e não são convertidos.'
+            : 'O site lê o texto do PDF e monta um documento editável. Imagens, tabelas e formatação complexa não são mantidas. PDFs escaneados (imagens) não têm texto e não são convertidos.'))),
+        isXlsx ? h('label', { class: 'chk', for: 'cvs' }, perSheet, 'Uma aba para cada página') : null,
+        h('label', { class: 'fl' }, 'Nome do arquivo final'), nameIn, h('div', { style: 'margin-top:14px' }, btn)), res.box);
+    btn.addEventListener('click', async () => {
+      btn.disabled = true; res.hide(); await tick();
+      try {
+        if (!window.JSZip) throw new Error('Biblioteca ZIP não carregou. Recarregue a página.');
+        if (!window.pdfjsLib) throw new Error('Leitor de PDF não carregou. Verifique a conexão e recarregue.');
+        const pages = [];
+        for (let n = 1; n <= it.pages; n++) { btn.textContent = 'Lendo página ' + n + ' de ' + it.pages + '…'; pages.push(await extractPage(it, n)); await tick(); }
+        const chars = pages.reduce((s, p) => s + p.lines.reduce((a, l) => a + l.cells.reduce((b, c) => b + c.text.length, 0), 0), 0);
+        if (!chars) throw new Error('Este PDF não tem texto selecionável (parece escaneado). Não é possível converter sem reconhecimento de texto (OCR).');
+        btn.textContent = 'Gerando arquivo…'; await tick();
+        const base = safeName(nameIn.value, 'documento'); let blob, ext, title, meta;
+        if (isXlsx) {
+          const sheets = perSheet.checked ? pages.map((p, i) => ({ name: 'Página ' + (i + 1), rows: buildGrid(p.lines) })) : [{ name: 'PDF', rows: pages.flatMap(p => buildGrid(p.lines)) }];
+          blob = await xlsxBlob(sheets); ext = '.xlsx'; title = 'Planilha pronta'; meta = plural(sheets.length, 'aba', 'abas');
+        } else {
+          pages.forEach(p => { p.paras = pagesToParas(p); });
+          blob = await docxBlob(pages); ext = '.docx'; title = 'Documento pronto'; meta = plural(it.pages, 'página', 'páginas');
+        }
+        res.show({ title, meta: meta + ' · ' + fmtSize(blob.size), button: isXlsx ? 'Baixar Excel (.xlsx)' : 'Baixar Word (.docx)', onDownload: () => saveFile(base + ext, blob) });
+      } catch (e) { console.error(e); toast(e.message || 'Erro na conversão.', 'err'); }
+      finally { btn.disabled = false; btn.replaceChildren(ico('download', 20), isXlsx ? 'Converter para Excel' : 'Converter para Word'); }
+    });
+  }, 'Selecionar arquivo PDF');
+}
+
+/* PDF para imagem */
+function mountPdfImage(root) {
+  singlePdfShell(root, it => {
+    const sel = new Set(Array.from({ length: it.pages }, (_, i) => i));
+    const grid = h('ul', { class: 'pgrid' }); const cards = [];
+    const fmt = h('select', { class: 'sel', style: 'width:100%', 'aria-label': 'Formato' }, h('option', { value: 'png' }, 'PNG (melhor qualidade)'), h('option', { value: 'jpg' }, 'JPG (arquivo menor)'));
+    const dpi = h('select', { class: 'sel', style: 'width:100%', 'aria-label': 'Resolução' }, [['100', 'Rápida (100 DPI)'], ['150', 'Padrão (150 DPI)'], ['220', 'Alta (220 DPI)'], ['300', 'Máxima (300 DPI)']].map(([v, t]) => h('option', { value: v, selected: v === '150' }, t)));
+    const btn = h('button', { class: 'btn big', type: 'button' }); const res = resultBox(); const info = h('div', { class: 'hint2' });
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); const i = +e.target.dataset.i; const cv = e.target.querySelector('canvas'); queueThumb(() => renderPage(it, i + 1, cv, 150)).catch(() => {}); } }), { rootMargin: '300px' }) : null;
+    function refresh() {
+      cards.forEach((c, i) => { c.classList.toggle('on', sel.has(i)); c.querySelector('.pnum').replaceChildren(sel.has(i) ? ico('check', 13) : String(i + 1), sel.has(i) ? ' ' + (i + 1) : ''); });
+      info.textContent = plural(sel.size, 'página selecionada', 'páginas selecionadas') + ' de ' + it.pages + '. Toque nas páginas para marcar ou desmarcar.';
+      resetBtn(); res.hide();
+    }
+    function resetBtn() { btn.disabled = !sel.size; btn.replaceChildren(ico('download', 20), sel.size ? 'Converter ' + plural(sel.size, 'página', 'páginas') : 'Selecione uma página'); }
+    for (let i = 0; i < it.pages; i++) {
+      const cv = h('canvas', { width: 90, height: 120 });
+      const c = h('li', { class: 'pcard pick on', 'data-i': i, onclick: () => { sel.has(i) ? sel.delete(i) : sel.add(i); refresh(); } }, h('div', { class: 'ptop' }, h('span', { class: 'pnum' }, String(i + 1))), h('div', { class: 'pth' }, cv));
+      cards.push(c); grid.append(c); if (io) io.observe(c); else queueThumb(() => renderPage(it, i + 1, cv, 150)).catch(() => {});
+    }
+    root.append(loadedBar(it, () => reset(root, mountPdfImage)),
+      h('div', { class: 'panel' }, h('div', { class: 'row2' }, h('div', {}, h('label', { class: 'fl', style: 'margin-top:0' }, 'Formato'), fmt), h('div', {}, h('label', { class: 'fl', style: 'margin-top:0' }, 'Resolução'), dpi))),
+      h('div', { class: 'bar', style: 'margin-top:12px' },
+        h('button', { class: 'btn sm ghost', type: 'button', onclick: () => { for (let i = 0; i < it.pages; i++) sel.add(i); refresh(); } }, 'Selecionar todas'),
+        h('button', { class: 'btn sm ghost', type: 'button', onclick: () => { sel.clear(); refresh(); } }, 'Limpar seleção')),
+      info, grid, h('div', { class: 'panel' }, btn), res.box);
+    btn.addEventListener('click', async () => {
+      if (!sel.size) return; btn.disabled = true; res.hide(); await tick();
+      try {
+        const doc = await pdfjsDoc(it); const mime = fmt.value === 'jpg' ? 'image/jpeg' : 'image/png'; const ext = fmt.value === 'jpg' ? '.jpg' : '.png';
+        const idxs = [...sel].sort((a, b) => a - b); const base = safeName(it.name, 'documento'); const pad = String(it.pages).length; const files = [];
+        for (const [k, i] of idxs.entries()) {
+          btn.textContent = 'Convertendo ' + (k + 1) + ' de ' + idxs.length + '…'; await tick();
+          const page = await doc.getPage(i + 1); const v0 = page.getViewport({ scale: 1 });
+          const sc = Math.min(+dpi.value / 72, 8000 / Math.max(v0.width, v0.height)); const vp = page.getViewport({ scale: sc });
+          const c = document.createElement('canvas'); c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+          const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+          await page.render({ canvasContext: g, viewport: vp }).promise;
+          const blob = await new Promise(r => c.toBlob(r, mime, .92)); if (!blob) throw new Error('Não foi possível gerar a imagem da página ' + (i + 1) + '.');
+          files.push({ name: base + '-pagina-' + String(i + 1).padStart(pad, '0') + ext, blob }); c.width = c.height = 1;
+        }
+        if (files.length === 1) res.show({ title: 'Imagem pronta', meta: fmtSize(files[0].blob.size), button: 'Baixar imagem', onDownload: () => saveFile(files[0].name, files[0].blob) });
+        else {
+          if (!window.JSZip) throw new Error('Biblioteca ZIP não carregou. Recarregue a página.');
+          const zip = new JSZip(); files.forEach(f => zip.file(f.name, f.blob)); const zb = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
+          res.show({ title: plural(files.length, 'imagem criada', 'imagens criadas'), meta: 'ZIP · ' + fmtSize(zb.size), button: 'Baixar ZIP', onDownload: () => saveFile(base + '-imagens.zip', zb) });
+        }
+      } catch (e) { console.error(e); toast(e.message || 'Erro ao converter.', 'err'); }
+      finally { resetBtn(); }
+    });
+    refresh();
+  }, 'Selecionar arquivo PDF');
+}
+
+/* Marca d'água */
+function wmPlaces(W, H, tw, th, mode) {
+  if (mode === 'diag') return [{ cx: W / 2, cy: H / 2, ang: 45 }];
+  if (mode === 'center') return [{ cx: W / 2, cy: H / 2, ang: 0 }];
+  const sx = tw * 1.5, sy = th * 4.5, a = 30 * Math.PI / 180, out = [];
+  const N = Math.min(40, Math.ceil(Math.hypot(W, H) / Math.min(sx, sy)) + 1);
+  for (let j = -N; j <= N; j++) for (let i = -N; i <= N; i++) {
+    const u = i * sx + (j % 2 ? sx / 2 : 0), v = j * sy;
+    const cx = W / 2 + u * Math.cos(a) - v * Math.sin(a), cy = H / 2 + u * Math.sin(a) + v * Math.cos(a);
+    if (cx > -tw && cx < W + tw && cy > -tw && cy < H + tw) out.push({ cx, cy, ang: 30 });
+  }
+  return out.slice(0, 500);
+}
+function mountWatermark(root) {
+  singlePdfShell(root, async it => {
+    let kind = 'text', wmImg = null, bg = null, pw = 595, ph = 842;
+    const kindBtns = h('div', { class: 'chips' });
+    const text = h('input', { class: 'inp', type: 'text', value: 'CONFIDENCIAL', maxlength: 60, 'aria-label': 'Texto da marca d\'água' });
+    const file = h('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp,image/*', hidden: true });
+    const fileBtn = h('button', { class: 'btn ghost', type: 'button', onclick: () => file.click() }, ico('plus', 18), 'Escolher imagem');
+    const fileName = h('span', { class: 'hint2', style: 'margin:0 0 0 8px' }, 'Nenhuma imagem escolhida');
+    const mode = h('select', { class: 'sel', style: 'width:100%', 'aria-label': 'Posição' }, [['diag', 'Diagonal no centro'], ['center', 'Horizontal no centro'], ['tile', 'Repetir na página']].map(([v, t]) => h('option', { value: v }, t)));
+    const size = h('input', { type: 'range', min: 10, max: 100, value: 65, 'aria-label': 'Tamanho', style: 'width:100%' });
+    const op = h('input', { type: 'range', min: 5, max: 100, value: 25, 'aria-label': 'Opacidade', style: 'width:100%' });
+    const color = h('input', { type: 'color', value: '#888888', class: 'colorin', 'aria-label': 'Cor' });
+    const swatches = h('div', { class: 'swatches' }, ['#888888', '#d92b26', '#1d4ed8', '#000000'].map(c => h('button', { type: 'button', class: 'sw', style: 'background:' + c, 'aria-label': 'Cor ' + c, onclick: () => { color.value = c; draw(); } })));
+    const range = h('input', { class: 'inp', type: 'text', placeholder: 'Ex.: 1-3, 5', 'aria-label': 'Páginas', disabled: true });
+    const allP = h('input', { type: 'radio', name: 'wmp', id: 'wmall', checked: true }), someP = h('input', { type: 'radio', name: 'wmp', id: 'wmsome' });
+    const nameIn = h('input', { class: 'inp', type: 'text', value: safeName(it.name, 'documento') + '-marca-dagua', maxlength: 80 });
+    const btn = h('button', { class: 'btn big', type: 'button' }, 'Aplicar marca d\'água'); const res = resultBox();
+    const cv = h('canvas', { width: 280, height: 380, 'aria-label': 'Pré-visualização' });
+    const txtBox = h('div', {}, h('label', { class: 'fl' }, 'Texto'), text);
+    const imgBox = h('div', { hidden: true }, h('label', { class: 'fl' }, 'Imagem (PNG ou JPG)'), h('div', { style: 'display:flex;align-items:center;flex-wrap:wrap' }, fileBtn, fileName), file);
+    const sizeLab = h('label', { class: 'fl' }, 'Tamanho');
+    function tabs() { kindBtns.replaceChildren(...[['text', 'Texto'], ['image', 'Imagem']].map(([k, t]) => h('button', { type: 'button', class: 'chip' + (kind === k ? ' on' : ''), onclick: () => { kind = k; txtBox.hidden = k !== 'text'; imgBox.hidden = k !== 'image'; colorRow.hidden = k !== 'text'; tabs(); draw(); } }, t))); }
+    const colorRow = h('div', {}, h('label', { class: 'fl' }, 'Cor'), h('div', { class: 'bar' }, swatches, color));
+    mode.addEventListener('change', () => { size.value = { diag: 65, center: 70, tile: 30 }[mode.value]; draw(); });
+    [allP, someP].forEach(r => r.addEventListener('change', () => { range.disabled = !someP.checked; if (!range.disabled) range.focus(); res.hide(); }));
+    file.addEventListener('change', async () => {
+      const f = file.files[0]; if (!f) return;
+      try {
+        const bmp = await createImageBitmap(f); const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height; c.getContext('2d').drawImage(bmp, 0, 0);
+        const blob = await new Promise(r => c.toBlob(r, 'image/png')); wmImg = { bmp, bytes: new Uint8Array(await blob.arrayBuffer()), w: bmp.width, h: bmp.height };
+        fileName.textContent = f.name; size.value = 40; draw();
+      } catch (e) { toast('Não consegui ler essa imagem.', 'err'); }
+    });
+    let raf = 0; const draw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); res.hide(); };
+    [text, size, op, color].forEach(x => x.addEventListener('input', draw));
+    const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255);
+    function geom(W, H, measure) { // devolve {places, w, h, fs}
+      if (kind === 'text') { const tw0 = measure(1); const fs = (W * size.value / 100) / Math.max(tw0, .01); const tw = tw0 * fs, th = fs * .72; return { places: wmPlaces(W, H, tw, th, mode.value), tw, th, fs }; }
+      const w = W * size.value / 100, hh = w * wmImg.h / wmImg.w; return { places: wmPlaces(W, H, w, hh, mode.value), tw: w, th: hh };
+    }
+    function paint() {
+      if (!bg) return; const g = cv.getContext('2d'); cv.width = bg.width; cv.height = bg.height; g.drawImage(bg, 0, 0);
+      const s = cv.width / pw; const rad = d => d * Math.PI / 180; const alpha = op.value / 100;
+      g.save(); g.globalAlpha = alpha;
+      if (kind === 'text') {
+        const t = text.value.trim() || ' '; g.font = 'bold 100px Helvetica, Arial, sans-serif'; const m = k => g.measureText(t).width / 100 * k;
+        const G = geom(pw, ph, m); g.font = 'bold ' + (G.fs * s) + 'px Helvetica, Arial, sans-serif'; g.fillStyle = color.value; g.textBaseline = 'alphabetic';
+        G.places.forEach(p => { const x0 = p.cx - G.tw / 2 * Math.cos(rad(p.ang)) + G.th / 2 * Math.sin(rad(p.ang)), y0 = p.cy - G.tw / 2 * Math.sin(rad(p.ang)) - G.th / 2 * Math.cos(rad(p.ang)); g.save(); g.translate(x0 * s, (ph - y0) * s); g.rotate(-rad(p.ang)); g.fillText(t, 0, 0); g.restore(); });
+      } else if (wmImg) {
+        const G = geom(pw, ph); G.places.forEach(p => { const x0 = p.cx - G.tw / 2 * Math.cos(rad(p.ang)) + G.th / 2 * Math.sin(rad(p.ang)), y0 = p.cy - G.tw / 2 * Math.sin(rad(p.ang)) - G.th / 2 * Math.cos(rad(p.ang)); g.save(); g.translate(x0 * s, (ph - y0) * s); g.rotate(-rad(p.ang)); g.drawImage(wmImg.bmp, 0, -G.th * s, G.tw * s, G.th * s); g.restore(); });
+      }
+      g.restore();
+    }
+    root.append(loadedBar(it, () => reset(root, mountWatermark)));
+    root.append(h('div', { class: 'qrgrid' },
+      h('div', { class: 'qrleft' },
+        h('div', { class: 'panel qp1', style: 'margin-top:0' }, h('label', { class: 'fl', style: 'margin-top:0' }, 'Tipo de marca d\'água'), kindBtns, txtBox, imgBox),
+        h('div', { class: 'panel qp2' },
+          h('label', { class: 'fl', style: 'margin-top:0' }, 'Posição'), mode, sizeLab, size, h('label', { class: 'fl' }, 'Opacidade'), op, colorRow,
+          h('label', { class: 'fl' }, 'Páginas'),
+          h('label', { class: 'chk', for: 'wmall', style: 'margin-top:4px' }, allP, 'Todas as páginas'),
+          h('label', { class: 'chk', for: 'wmsome' }, someP, 'Só algumas'), h('div', { style: 'margin-top:8px' }, range),
+          h('label', { class: 'fl' }, 'Nome do arquivo final'), nameIn),
+        h('div', { class: 'qp3' }, h('div', { class: 'stack' }, btn), res.box)),
+      h('div', { class: 'qrprev' }, h('div', { class: 'panel', style: 'margin-top:0;text-align:center' }, h('div', { class: 'qrbox' }, cv), h('p', { class: 'qrstat', style: 'display:block' }, 'Pré-visualização da página 1')))));
+    tabs();
+    try {
+      const doc = await pdfjsDoc(it); const p1 = await doc.getPage(1); const v = p1.getViewport({ scale: 1 }); pw = v.width; ph = v.height;
+      bg = document.createElement('canvas'); await queueThumb(() => renderPage(it, 1, bg, 300)); paint();
+    } catch (e) { cv.parentNode.replaceChildren(h('p', { class: 'hint2' }, 'Não foi possível gerar a pré-visualização, mas a marca d\'água será aplicada normalmente.')); }
+    btn.addEventListener('click', async () => {
+      if (kind === 'text' && !text.value.trim()) { toast('Digite o texto da marca d\'água.', 'err'); return; }
+      if (kind === 'image' && !wmImg) { toast('Escolha uma imagem primeiro.', 'err'); return; }
+      btn.disabled = true; btn.textContent = 'Aplicando…'; res.hide(); await tick();
+      try {
+        const doc = await PDFLib.PDFDocument.load(it.buf); const pages = doc.getPages();
+        const targets = someP.checked ? new Set(parseRanges(range.value, pages.length).flat()) : new Set(pages.map((_, i) => i));
+        const font = kind === 'text' ? await doc.embedFont(PDFLib.StandardFonts.HelveticaBold) : null; const img = kind === 'image' ? await doc.embedPng(wmImg.bytes) : null;
+        const [r, gg, bb] = hex(color.value); const op1 = op.value / 100; const rad = d => d * Math.PI / 180; const t = text.value.trim();
+        for (const i of targets) {
+          const pg = pages[i]; const { width: W, height: H } = pg.getSize();
+          const G = geom(W, H, k => font.widthOfTextAtSize(t, k));
+          for (const p of G.places) {
+            const x = p.cx - G.tw / 2 * Math.cos(rad(p.ang)) + G.th / 2 * Math.sin(rad(p.ang)), y = p.cy - G.tw / 2 * Math.sin(rad(p.ang)) - G.th / 2 * Math.cos(rad(p.ang));
+            if (kind === 'text') pg.drawText(t, { x, y, size: G.fs, font, color: PDFLib.rgb(r, gg, bb), opacity: op1, rotate: PDFLib.degrees(p.ang) });
+            else pg.drawImage(img, { x, y, width: G.tw, height: G.th, opacity: op1, rotate: PDFLib.degrees(p.ang) });
+          }
+        }
+        doc.setProducer('PDFácil'); const bytes = await doc.save();
+        res.show({ title: 'Marca d\'água aplicada', meta: plural(targets.size, 'página marcada', 'páginas marcadas') + ' · ' + fmtSize(bytes.length), button: 'Baixar PDF', onDownload: () => saveFile(safeName(nameIn.value, 'documento') + '.pdf', new Blob([bytes], { type: 'application/pdf' })) });
+      } catch (e) {
+        console.error(e); toast(/encode|WinAnsi/i.test(e.message || '') ? 'O texto tem caracteres que não são aceitos. Use letras, números e acentos comuns.' : (e.message || 'Erro ao aplicar a marca d\'água.'), 'err');
+      } finally { btn.disabled = false; btn.textContent = 'Aplicar marca d\'água'; }
+    });
+  }, 'Selecionar arquivo PDF');
+}
+
 /* ---------- catálogo e rotas ---------- */
 const TOOLS = {
   juntar: { title: 'Juntar PDF', desc: 'Una vários PDFs em um só. Arraste para definir a prioridade (ordem), salve e baixe o PDF único.', short: 'Combine PDFs na ordem de prioridade que você escolher, arrastando.', mount: mountMerge, star: true },
@@ -1121,15 +1459,19 @@ const TOOLS = {
   organizar: { title: 'Organizar páginas', desc: 'Arraste as páginas para mudar a ordem, gire ou exclua e salve um novo PDF.', short: 'Reordene, gire e exclua páginas com miniaturas.', mount: r => mountPages(r, 'organizar') },
   remover: { title: 'Remover páginas', desc: 'Escolha as páginas que deseja excluir do PDF.', short: 'Exclua páginas indesejadas tocando nelas ou digitando os números.', mount: r => mountPages(r, 'remover') },
   girar: { title: 'Girar PDF', desc: 'Gire todas as páginas ou só as que precisar.', short: 'Corrija páginas de cabeça para baixo ou deitadas.', mount: r => mountPages(r, 'girar') },
-  imagens: { title: 'Imagem para PDF', desc: 'Converta JPG, PNG e outras imagens em um PDF. Arraste para definir a ordem das páginas.', short: 'Transforme fotos e imagens em um PDF, na ordem que quiser.', mount: mountImages },
+  imagens: { group: 'converter', title: 'Imagem para PDF', desc: 'Converta JPG, PNG e outras imagens em um PDF. Arraste para definir a ordem das páginas.', short: 'Transforme fotos e imagens em um PDF, na ordem que quiser.', mount: mountImages },
   barras: { group: 'outras', ic: 'barcode', title: 'Código de barras', desc: 'Gere códigos de barras Code 128, EAN-13, EAN-8, UPC-A e Code 39 e baixe em PNG ou SVG.', short: 'Crie códigos de barras para produtos, etiquetas e pedidos.', mount: mountBarcode },
   whatsapp: { group: 'outras', ic: 'whats', title: 'Link do WhatsApp', desc: 'Crie um link direto para conversar no WhatsApp, com mensagem pronta, e compartilhe em qualquer lugar.', short: 'Gere um link wa.me com número e mensagem pronta.', mount: mountWhats },
   tanque: { group: 'outras', ic: 'tank', title: 'Calculadora de líquidos', desc: 'Informe a altura do líquido e veja o volume em litros, o percentual e o espaço livre de um tanque cilíndrico horizontal.', short: 'Converta a altura do líquido no tanque em litros, percentual e espaço livre.', mount: mountTanque },
   qrcode: { group: 'outras', title: 'Criar QR Code', desc: 'Gere um QR Code de link, WhatsApp, Wi-Fi ou e-mail em segundos e baixe em PNG ou SVG.', short: 'Crie QR Codes de links, WhatsApp, Wi-Fi e e-mail e baixe a imagem.', mount: mountQR },
+  marca: { title: 'Marca d\'água', ic: 'drop', desc: 'Coloque um texto ou uma imagem como marca d\'água em todas as páginas do PDF, com pré-visualização.', short: 'Adicione texto ou imagem em todas as páginas, com opacidade ajustável.', mount: mountWatermark },
+  'pdf-para-imagem': { group: 'converter', ic: 'pdfimg', title: 'PDF para imagem', desc: 'Transforme as páginas do PDF em imagens PNG ou JPG. Escolha quais páginas converter.', short: 'Converta páginas do PDF em PNG ou JPG, em ZIP quando forem várias.', mount: mountPdfImage },
+  'pdf-para-word': { group: 'converter', ic: 'word', title: 'PDF para Word', desc: 'Converta o texto de um PDF em um documento do Word (.docx) editável.', short: 'Gere um arquivo .docx editável com o texto do PDF.', mount: r => mountConvertText(r, 'docx') },
+  'pdf-para-excel': { group: 'converter', ic: 'excel', title: 'PDF para Excel', desc: 'Converta tabelas e textos de um PDF em uma planilha do Excel (.xlsx).', short: 'Transforme tabelas do PDF em uma planilha .xlsx.', mount: r => mountConvertText(r, 'xlsx') },
   numerar: { title: 'Numerar páginas', desc: 'Adicione números de página ao PDF, escolhendo posição e formato.', short: 'Insira números de página com posição e formato personalizados.', mount: mountNumber }
 };
-const grid = $('#tgrid'), grid2 = $('#tgrid2');
-Object.entries(TOOLS).forEach(([k, t]) => (t.group === 'outras' ? grid2 : grid).append(h('a', { class: 'tcard' + (t.star ? ' star' : ''), href: '#' + k },
+const grid = $('#tgrid'), grid2 = $('#tgrid2'), gridc = $('#tgridc');
+Object.entries(TOOLS).forEach(([k, t]) => (t.group === 'outras' ? grid2 : t.group === 'converter' ? gridc : grid).append(h('a', { class: 'tcard' + (t.star ? ' star' : ''), href: '#' + k },
   t.star ? h('span', { class: 'tag' }, 'ORDEM POR PRIORIDADE') : null, h('div', { class: 'ic', html: icon(t.ic || k) }), h('h3', {}, t.title), h('p', {}, t.short))));
 [['comprimir', 'Comprimir PDF', 'Reduzir o tamanho do arquivo.'], ['proteger', 'Proteger com senha', 'Criptografar o PDF.']].forEach(([k, t, d]) =>
   grid.append(h('div', { class: 'tcard soon' }, h('span', { class: 'tag' }, 'EM BREVE'), h('div', { class: 'ic', html: icon(k) }), h('h3', {}, t), h('p', {}, d))));
@@ -1137,7 +1479,7 @@ Object.entries(TOOLS).forEach(([k, t]) => (t.group === 'outras' ? grid2 : grid).
 let cur = null;
 function route(k) {
   if (typeof k !== 'string') k = location.hash.slice(1);
-  const toOutras = k === 'outras';
+  const anchor = { outras: 'g2', converter: 'gc' }[k]; const toOutras = !!anchor;
   if (!TOOLS[k]) k = '';
   if (k !== cur) {
     cur = k;
@@ -1149,7 +1491,7 @@ function route(k) {
     } else document.title = 'PDFácil – Ferramentas de PDF grátis';
     if (!toOutras) window.scrollTo(0, 0);
   }
-  if (toOutras) setTimeout(() => { const g = $('#g2'); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40);
+  if (toOutras) setTimeout(() => { const g = $('#' + anchor); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40);
 }
 function go(k) { try { if (location.hash.slice(1) !== k) location.hash = k; } catch (e) {} route(k); }
 document.addEventListener('click', e => {
