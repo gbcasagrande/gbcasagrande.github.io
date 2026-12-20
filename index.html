@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PDFácil – Ferramentas de PDF grátis</title>
+<title>gb Hubs – Ferramentas úteis grátis online</title>
+<meta name="theme-color" content="#d92b26">
+<meta name="description" content="gb Hubs: ferramentas grátis no seu aparelho. Junte, divida, comprima, assine, proteja, converta e numere PDFs sem enviar arquivos para a internet.">
 <meta name="claude:search" content="Site de ferramentas de PDF parecido com o iLovePDF: juntar PDFs arrastando para definir a prioridade e baixar um PDF único, dividir, organizar, remover e girar páginas, imagem para PDF, PDF para imagem, Word e Excel, marca d'água, numerar páginas, criar QR Code, código de barras e link do WhatsApp. Tudo roda no navegador, em português, com visual claro e botões vermelhos.">
 <style>
 :root{--bg:#f5f6fa;--card:#fff;--ink:#1d2130;--mut:#667085;--line:#e4e7ef;--brand:#d92b26;--brand2:#b9201c;--soft:#fdecea;--ok:#12805c;--sh:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06)}
@@ -13,6 +15,33 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-app
 a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.g2c{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input[type=range]{accent-color:var(--brand)}
+.sigpad{width:100%;height:auto;aspect-ratio:640/240;background:#fff;border:1.5px dashed var(--line);border-radius:12px;touch-action:none;cursor:crosshair;display:block}
+.signwrap{position:relative;display:inline-block;max-width:100%}
+.signpg{display:block;max-width:100%;width:420px;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+.sigbox{position:absolute;cursor:grab;outline:2px dashed var(--brand);outline-offset:2px;touch-action:none}
+.sigbox.drag{cursor:grabbing}
+.progress{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:14px}.progress i{display:block;height:100%;width:0;background:var(--brand);transition:width .2s}
+.searchbar{position:relative;max-width:560px;margin:14px auto 0}
+.searchbar svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.searchbar input{width:100%;font:inherit;font-size:16px;padding:13px 14px 13px 44px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);outline:none}
+.searchbar input:focus{border-color:var(--brand)}
+.fav{position:absolute;top:10px;right:10px;border:0;background:transparent;color:var(--mut);padding:7px;border-radius:10px;cursor:pointer;display:grid;place-items:center}
+.fav:hover{background:var(--soft)}.fav.on{color:#f5a300}.fav.on svg{fill:currentColor}
+.tcard.star .tag{right:54px}
+.nores{text-align:center;color:var(--mut);margin:30px 0}
+.instbtn{margin-left:8px}
+</style>
+<link rel="canonical" href="https://gbcasagrande.github.io/">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icon-64.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="gb Hubs"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="gb Hubs – Ferramentas úteis grátis online"><meta property="og:description" content="gb Hubs: ferramentas grátis no seu aparelho. Junte, divida, comprima, assine, proteja, converta e numere PDFs sem enviar arquivos para a internet."><meta property="og:url" content="https://gbcasagrande.github.io/"><meta property="og:image" content="https://gbcasagrande.github.io/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "gb Hubs", "url": "https://gbcasagrande.github.io/", "inLanguage": "pt-BR", "description": "gb Hubs: ferramentas grátis no seu aparelho. Junte, divida, comprima, assine, proteja, converta e numere PDFs sem enviar arquivos para a internet."}</script>
 </head>
 <body>
 
@@ -27,13 +56,14 @@ a{color:inherit}
 @media(min-width:820px){.top nav{display:flex}}
 </style>
 <header class="top">
-  <a class="logo" href="#inicio" aria-label="PDFácil – início">
+  <a class="logo" href="#inicio" aria-label="gb Hubs – início">
     <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#d92b26"/><path d="M10 7h8l5 5v13a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" fill="#fff"/><path d="M18 7v5h5" fill="#f5b7b4"/><path d="M12.5 19h7M12.5 22h5" stroke="#d92b26" stroke-width="1.6" stroke-linecap="round"/></svg>
-    <span>PDF<b>ácil</b></span>
+    <span>gb <b>Hubs</b></span>
   </a>
   <nav>
-    <a href="#juntar">Juntar</a><a href="#dividir">Dividir</a><a href="#organizar">Organizar</a><a href="#converter">Converter</a><a href="#outras">Outras ferramentas</a>
+    <a href="#documentos">Documentos</a><a href="#juntar">Juntar</a><a href="#dividir">Dividir</a><a href="#organizar">Organizar</a><a href="#comprimir">Comprimir</a><a href="#assinar">Assinar</a><a href="#converter">Converter</a><a href="#outras">Outras ferramentas</a>
   </nav>
+  <button type="button" id="inst" class="btn sm" hidden style="margin-left:auto">Instalar app</button>
 </header>
 
 <style>
@@ -77,15 +107,23 @@ a{color:inherit}
 </style>
 <main class="wrap" id="home">
   <section class="hero">
-    <h1>Todas as ferramentas de PDF<br>em um só lugar</h1>
-    <p>Una, divida, organize e converta seus PDFs de graça. Tudo acontece no seu aparelho: nenhum arquivo é enviado para a internet.</p>
+    <h1>Ferramentas úteis<br>em um só lugar</h1>
+    <p>Ferramentas de PDF, QR Code, código de barras e muito mais, de graça. Tudo acontece no seu aparelho: nenhum arquivo é enviado para a internet.</p>
   </section>
-  <h2 class="gt">Ferramentas de PDF</h2>
+  <div class="searchbar" role="search"><span data-ic="search"></span><input id="q" type="search" placeholder="Buscar ferramenta…" aria-label="Buscar ferramenta" autocomplete="off"></div>
+  <h2 class="gt" id="gfav" hidden>Favoritas</h2>
+  <section class="tgrid" id="tgridf" hidden aria-label="Favoritas"></section>
+  <h2 class="gt" id="grec" hidden>Usadas recentemente</h2>
+  <section class="tgrid" id="tgridr" hidden aria-label="Usadas recentemente"></section>
+  <h2 class="gt" id="gd">Documentos profissionais</h2>
+  <section class="tgrid" id="tgridd" aria-label="Documentos profissionais"></section>
+  <h2 class="gt" id="g1">Ferramentas de PDF</h2>
   <section class="tgrid" id="tgrid" aria-label="Ferramentas de PDF"></section>
   <h2 class="gt" id="gc">Converter</h2>
   <section class="tgrid" id="tgridc" aria-label="Conversores"></section>
   <h2 class="gt" id="g2">Outras ferramentas</h2>
   <section class="tgrid" id="tgrid2" aria-label="Outras ferramentas"></section>
+  <p class="nores" id="nores" hidden>Nenhuma ferramenta encontrada. Tente outra palavra.</p>
   <section class="feat">
     <div><b><i class="fi" data-ic="lock"></i>100% privado</b><span>Os arquivos são processados no seu navegador e nunca saem do seu dispositivo.</span></div>
     <div><b><i class="fi" data-ic="bolt"></i>Rápido e sem cadastro</b><span>Abra, escolha os arquivos e baixe o resultado em segundos.</span></div>
@@ -283,6 +321,13 @@ const ICONS = {
   girar: '<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/>',
   imagens: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/>',
   numerar: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M10 9l-.8 6M14.8 9l-.8 6M7.8 11h8.4M7.5 13.5h8.4" />',
+  orcamento: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M14 12.2c-.6-.5-3.2-.7-3.2.9 0 1.7 3.2 1 3.2 2.7 0 1.5-2.6 1.4-3.3.7"/>',
+  recibo: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  contrato: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8 12h8M8 15h4"/><path d="M13 19l5-5 1.5 1.5-5 5H13z"/>',
+  assinar: '<path d="M3 21h5L20 9l-5-5L3 16z"/><path d="M13 6l5 5"/>',
+  ocr: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 9h8M8 12h8M8 15h5"/>',
+  star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8L3.5 9.7l5.9-.8z"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
   comprimir: '<path d="M12 3v6m0 0l-3-3m3 3l3-3M12 21v-6m0 0l-3 3m3-3l3 3M4 12h16"/>',
   proteger: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   qrcode: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4M17 17h.01"/>',
@@ -582,7 +627,7 @@ function mountMerge(root) {
         try { src = await PDFLib.PDFDocument.load(it.buf); } catch (e) { throw new Error('Não consegui abrir "' + it.name + '".'); }
         const pgs = await out.copyPages(src, src.getPageIndices()); pgs.forEach(p => out.addPage(p)); n += pgs.length; await tick();
       }
-      out.setTitle('PDF unido'); out.setProducer('PDFácil');
+      out.setTitle('PDF unido'); out.setProducer('gb Hubs');
       return { bytes: await out.save(), pages: n };
     }
   });
@@ -624,7 +669,7 @@ function mountImages(root) {
         const page = out.addPage([pw, ph]); page.drawImage(img, { x: (pw - w) / 2, y: (ph - hh) / 2, width: w, height: hh });
         await tick();
       }
-      out.setProducer('PDFácil');
+      out.setProducer('gb Hubs');
       return { bytes: await out.save(), pages: items.length };
     }
   });
@@ -719,7 +764,7 @@ function mountPages(root, mode) {
         const src = await PDFLib.PDFDocument.load(it.buf); const out = await PDFLib.PDFDocument.create();
         const copied = await out.copyPages(src, keep.map(p => p.idx));
         copied.forEach((pg, i) => { const r = keep[i].rot; if (r) pg.setRotation(PDFLib.degrees((pg.getRotation().angle + r) % 360)); out.addPage(pg); });
-        out.setProducer('PDFácil'); const bytes = await out.save();
+        out.setProducer('gb Hubs'); const bytes = await out.save();
         saveBtn.classList.add('ok'); saveBtn.replaceChildren(ico('check', 20), 'Alterações salvas');
         res.show({ title: 'PDF pronto', meta: plural(keep.length, 'página', 'páginas') + ' · ' + fmtSize(bytes.length), button: 'Baixar PDF', onDownload: () => saveFile(safeName(nameIn.value, 'documento') + '.pdf', new Blob([bytes], { type: 'application/pdf' })), onEdit: () => { dirty(); grid.scrollIntoView({ behavior: 'smooth' }); } });
       } catch (e) { console.error(e); toast(e.message || 'Erro ao salvar.', 'err'); saveBtn.textContent = 'Salvar alterações'; }
@@ -750,7 +795,7 @@ function mountSplit(root) {
     root.append(loadedBar(it, () => reset(root, mountSplit)),
       h('div', { class: 'panel' }, h('div', { style: 'display:flex;gap:14px;align-items:flex-start' }, thumbImg, h('div', { style: 'flex:1;min-width:0' }, h('label', { class: 'fl', style: 'margin-top:0' }, 'Como dividir'), mode)),
         rangeBox, nBox, h('label', { class: 'fl' }, 'Nome base dos arquivos'), nameIn, h('div', { style: 'margin-top:14px' }, btn)), res.box);
-    async function sub(src, idxs) { const out = await PDFLib.PDFDocument.create(); (await out.copyPages(src, idxs)).forEach(p => out.addPage(p)); out.setProducer('PDFácil'); return out.save(); }
+    async function sub(src, idxs) { const out = await PDFLib.PDFDocument.create(); (await out.copyPages(src, idxs)).forEach(p => out.addPage(p)); out.setProducer('gb Hubs'); return out.save(); }
     btn.addEventListener('click', async () => {
       btn.disabled = true; btn.textContent = 'Processando…'; await tick();
       try {
@@ -804,7 +849,7 @@ function mountNumber(root) {
           const x = hz === 'l' ? 28 : hz === 'r' ? width - 28 - tw : (width - tw) / 2; const y = v === 'b' ? 24 : height - 24 - fs;
           pg.drawText(txt, { x, y, size: fs, font, color: PDFLib.rgb(.15, .15, .15) });
         });
-        doc.setProducer('PDFácil'); const bytes = await doc.save();
+        doc.setProducer('gb Hubs'); const bytes = await doc.save();
         res.show({ title: 'Páginas numeradas', meta: plural(total, 'página', 'páginas') + ' · ' + fmtSize(bytes.length), button: 'Baixar PDF', onDownload: () => saveFile(safeName(nameIn.value, 'documento') + '.pdf', new Blob([bytes], { type: 'application/pdf' })) });
       } catch (e) { toast(e.message || 'Erro ao numerar.', 'err'); }
       finally { btn.disabled = false; btn.textContent = 'Numerar páginas'; }
@@ -1443,13 +1488,685 @@ function mountWatermark(root) {
             else pg.drawImage(img, { x, y, width: G.tw, height: G.th, opacity: op1, rotate: PDFLib.degrees(p.ang) });
           }
         }
-        doc.setProducer('PDFácil'); const bytes = await doc.save();
+        doc.setProducer('gb Hubs'); const bytes = await doc.save();
         res.show({ title: 'Marca d\'água aplicada', meta: plural(targets.size, 'página marcada', 'páginas marcadas') + ' · ' + fmtSize(bytes.length), button: 'Baixar PDF', onDownload: () => saveFile(safeName(nameIn.value, 'documento') + '.pdf', new Blob([bytes], { type: 'application/pdf' })) });
       } catch (e) {
         console.error(e); toast(/encode|WinAnsi/i.test(e.message || '') ? 'O texto tem caracteres que não são aceitos. Use letras, números e acentos comuns.' : (e.message || 'Erro ao aplicar a marca d\'água.'), 'err');
       } finally { btn.disabled = false; btn.textContent = 'Aplicar marca d\'água'; }
     });
   }, 'Selecionar arquivo PDF');
+}
+
+/* ---------- Comprimir PDF ---------- */
+const canvasBlob = (c, type, q) => new Promise(r => c.toBlob(r, type, q));
+function mountCompress(root) {
+  singlePdfShell(root, it => {
+    const LV = {
+      leve: { t: 'Leve', d: 'Mantém texto selecionável. Reduz pouco.' },
+      med: { t: 'Média', d: 'Páginas viram imagem (130 DPI). Bom equilíbrio.', dpi: 130, q: .72 },
+      forte: { t: 'Forte', d: 'Páginas viram imagem (90 DPI). Menor tamanho.', dpi: 90, q: .5 }
+    };
+    let lv = 'med';
+    const chips = h('div', { class: 'chips' }), desc = h('p', { class: 'hint2', style: 'margin:8px 2px 0' });
+    const nameIn = h('input', { class: 'inp', type: 'text', value: safeName(it.name, 'documento') + '-comprimido', maxlength: 80 });
+    const btn = h('button', { class: 'btn big', type: 'button' }, 'Comprimir PDF'); const res = resultBox();
+    function tabs() {
+      chips.replaceChildren(...Object.entries(LV).map(([k, v]) => h('button', { type: 'button', class: 'chip' + (lv === k ? ' on' : ''), onclick: () => { lv = k; tabs(); res.hide(); } }, v.t)));
+      desc.textContent = LV[lv].d;
+    }
+    tabs();
+    root.append(loadedBar(it, () => reset(root, mountCompress)),
+      h('div', { class: 'panel' }, h('label', { class: 'fl', style: 'margin-top:0' }, 'Nível de compressão'), chips, desc,
+        h('p', { class: 'hint2' }, 'Nos níveis Média e Forte o texto deixa de ser selecionável. Use o Leve se precisar copiar texto.'),
+        h('label', { class: 'fl' }, 'Nome do arquivo final'), nameIn),
+      h('div', { class: 'stack', style: 'margin-top:14px' }, btn), res.box);
+    btn.addEventListener('click', async () => {
+      btn.disabled = true; res.hide(); await tick();
+      try {
+        let bytes;
+        if (lv === 'leve') {
+          btn.textContent = 'Comprimindo…'; await tick();
+          const d = await PDFLib.PDFDocument.load(it.buf); d.setProducer('gb Hubs'); bytes = await d.save({ useObjectStreams: true });
+        } else {
+          const { dpi, q } = LV[lv]; const pj = await pdfjsDoc(it); const out = await PDFLib.PDFDocument.create();
+          for (let n = 1; n <= it.pages; n++) {
+            btn.textContent = 'Comprimindo ' + n + '/' + it.pages + '…'; await tick();
+            const pg = await pj.getPage(n); const v1 = pg.getViewport({ scale: 1 }); const vp = pg.getViewport({ scale: dpi / 72 });
+            const c = document.createElement('canvas'); c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+            const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+            await pg.render({ canvasContext: g, viewport: vp }).promise;
+            const jb = new Uint8Array(await (await canvasBlob(c, 'image/jpeg', q)).arrayBuffer());
+            const im = await out.embedJpg(jb); const p = out.addPage([v1.width, v1.height]); p.drawImage(im, { x: 0, y: 0, width: v1.width, height: v1.height });
+            c.width = c.height = 0;
+          }
+          out.setProducer('gb Hubs'); bytes = await out.save();
+        }
+        const pct = Math.round((1 - bytes.length / it.size) * 100);
+        const meta = pct > 0 ? fmtSize(it.size) + ' → ' + fmtSize(bytes.length) + ' (' + pct + '% menor)' : fmtSize(it.size) + ' → ' + fmtSize(bytes.length) + (lv === 'leve' ? ' (este PDF já está otimizado)' : ' (ficou maior; este PDF é leve ou só tem texto, tente o nível Leve)');
+        res.show({ title: pct > 0 ? 'PDF comprimido' : 'Sem ganho de tamanho', meta, button: 'Baixar PDF', onDownload: () => saveFile(safeName(nameIn.value, 'documento') + '.pdf', new Blob([bytes], { type: 'application/pdf' })) });
+      } catch (e) { console.error(e); toast(e.message || 'Erro ao comprimir.', 'err'); }
+      finally { btn.disabled = false; btn.textContent = 'Comprimir PDF'; }
+    });
+  }, 'Selecionar arquivo PDF');
+}
+
+/* ---------- Assinar PDF ---------- */
+function mountSign(root) {
+  singlePdfShell(root, async it => {
+    let mode = 'draw', sig = null, color = '#111111', page = 1, fx = .7, fy = .85, fw = .3, pw = 1, ph = 1, drawn = false;
+    const chips = h('div', { class: 'chips' });
+    const pad = h('canvas', { width: 640, height: 240, class: 'sigpad', 'aria-label': 'Área para desenhar a assinatura' });
+    const typed = h('input', { class: 'inp', type: 'text', placeholder: 'Digite seu nome', maxlength: 40, 'aria-label': 'Nome para assinatura' });
+    const fontSel = h('select', { class: 'sel', style: 'width:100%', 'aria-label': 'Estilo da letra' }, [['italic 600 {s}px "Segoe Script","Brush Script MT","Snell Roundhand",cursive', 'Manuscrita'], ['italic 500 {s}px Georgia,"Times New Roman",serif', 'Clássica'], ['600 {s}px Helvetica,Arial,sans-serif', 'Simples']].map(([v, t]) => h('option', { value: v }, t)));
+    const swatches = h('div', { class: 'swatches', style: 'flex:none' }, ['#111111', '#1d4ed8', '#d92b26'].map(c => h('button', { type: 'button', class: 'sw', style: 'background:' + c, 'aria-label': 'Cor ' + c, onclick: () => { color = c; makeSig(); } })));
+    const clearBtn = h('button', { class: 'btn sm ghost', type: 'button', onclick: () => { pad.getContext('2d').clearRect(0, 0, 640, 240); drawn = false; makeSig(); } }, 'Limpar');
+    const drawBox = h('div', {}, pad, h('div', { class: 'bar', style: 'margin-top:8px' }, clearBtn, h('span', { class: 'hint2', style: 'margin:0' }, 'Assine com o dedo ou o mouse')));
+    const typeBox = h('div', { hidden: true }, typed, h('label', { class: 'fl' }, 'Estilo'), fontSel);
+    const colorRow = h('div', { class: 'bar', style: 'margin-top:12px' }, h('span', { class: 'hint2', style: 'margin:0' }, 'Cor'), swatches);
+    const cv = h('canvas', { class: 'signpg', 'aria-label': 'Página do PDF' });
+    const img = h('img', { alt: 'Assinatura', draggable: false, style: 'width:100%;display:block;pointer-events:none' });
+    const box = h('div', { class: 'sigbox', hidden: true }, img);
+    const wrap = h('div', { class: 'signwrap' }, cv, box);
+    const pgLab = h('span', { style: 'font-weight:700;min-width:90px;text-align:center' });
+    const prev = h('button', { class: 'btn sm ghost', type: 'button', 'aria-label': 'Página anterior', onclick: () => goPage(page - 1) }, '‹');
+    const next = h('button', { class: 'btn sm ghost', type: 'button', 'aria-label': 'Próxima página', onclick: () => goPage(page + 1) }, '›');
+    const size = h('input', { type: 'range', min: 10, max: 70, value: 30, 'aria-label': 'Tamanho da assinatura', style: 'width:100%' });
+    const scope = h('select', { class: 'sel', style: 'width:100%', 'aria-label': 'Onde aplicar' }, [['one', 'Só esta página'], ['all', 'Todas as páginas'], ['last', 'Só a última página']].map(([v, t]) => h('option', { value: v }, t)));
+    const nameIn = h('input', { class: 'inp', type: 'text', value: safeName(it.name, 'documento') + '-assinado', maxlength: 80 });
+    const btn = h('button', { class: 'btn big', type: 'button' }, 'Assinar PDF'); const res = resultBox();
+
+    function tabs() {
+      chips.replaceChildren(...[['draw', 'Desenhar'], ['type', 'Digitar']].map(([k, t]) => h('button', { type: 'button', class: 'chip' + (mode === k ? ' on' : ''), onclick: () => { mode = k; drawBox.hidden = k !== 'draw'; typeBox.hidden = k !== 'type'; tabs(); makeSig(); } }, t)));
+    }
+    // converte o canvas em PNG transparente recortado
+    function crop(src) {
+      const g = src.getContext('2d'); const W = src.width, H = src.height; const d = g.getImageData(0, 0, W, H).data;
+      let x0 = W, y0 = H, x1 = -1, y1 = -1;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      if (x1 < 0) return null;
+      const m = 6; x0 = Math.max(0, x0 - m); y0 = Math.max(0, y0 - m); x1 = Math.min(W - 1, x1 + m); y1 = Math.min(H - 1, y1 + m);
+      const o = document.createElement('canvas'); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1; o.getContext('2d').drawImage(src, -x0, -y0); return o;
+    }
+    async function makeSig() { try { await makeSig0(); } catch (e) { console.error('makeSig', e); } }
+    async function makeSig0() {
+      let c = null;
+      if (mode === 'draw') {
+        if (drawn) { // recolore o traço
+          const t = document.createElement('canvas'); t.width = 640; t.height = 240; const g = t.getContext('2d'); g.drawImage(pad, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = color; g.fillRect(0, 0, 640, 240); c = crop(t);
+        }
+      } else if (typed.value.trim()) {
+        const t = document.createElement('canvas'); t.width = 1000; t.height = 260; const g = t.getContext('2d'); g.fillStyle = color; g.textBaseline = 'middle';
+        g.font = fontSel.value.replace('{s}', 150); const w = g.measureText(typed.value).width; if (w > 960) g.font = fontSel.value.replace('{s}', Math.floor(150 * 960 / w));
+        g.fillText(typed.value, 20, 130); c = crop(t);
+      }
+      if (!c) { sig = null; box.hidden = true; return; }
+      const blob = await canvasBlob(c, 'image/png'); sig = { bytes: new Uint8Array(await blob.arrayBuffer()), ratio: c.height / c.width };
+      img.src = c.toDataURL('image/png'); box.hidden = false; res.hide(); place();
+    }
+    // desenho no pad
+    (function () {
+      const g = pad.getContext('2d'); let down = false, last = null;
+      const pos = e => { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) * 640 / r.width, (e.clientY - r.top) * 240 / r.height]; };
+      pad.addEventListener('pointerdown', e => { down = true; last = pos(e); pad.setPointerCapture(e.pointerId); g.fillStyle = '#000'; g.beginPath(); g.arc(last[0], last[1], 2.6, 0, 7); g.fill(); e.preventDefault(); });
+      pad.addEventListener('pointermove', e => { if (!down) return; const p = pos(e); g.strokeStyle = '#000'; g.lineWidth = 5; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(last[0], last[1]); g.lineTo(p[0], p[1]); g.stroke(); last = p; });
+      const up = () => { if (!down) return; down = false; drawn = true; makeSig(); };
+      pad.addEventListener('pointerup', up); pad.addEventListener('pointercancel', up);
+    })();
+    typed.addEventListener('input', makeSig); fontSel.addEventListener('change', makeSig);
+    // posição e tamanho da assinatura na página
+    function place() {
+      if (!sig) return; const W = cv.clientWidth, H = cv.clientHeight; if (!W) return;
+      const w = fw * W, hh = w * sig.ratio;
+      box.style.width = w + 'px'; box.style.left = (fx * W - w / 2) + 'px'; box.style.top = (fy * H - hh / 2) + 'px';
+    }
+    size.addEventListener('input', () => { fw = size.value / 100; place(); res.hide(); });
+    (function () {
+      let st = null;
+      box.addEventListener('pointerdown', e => { st = { x: e.clientX, y: e.clientY, fx, fy }; box.setPointerCapture(e.pointerId); box.classList.add('drag'); e.preventDefault(); });
+      box.addEventListener('pointermove', e => {
+        if (!st) return; const W = cv.clientWidth, H = cv.clientHeight;
+        fx = Math.min(1, Math.max(0, st.fx + (e.clientX - st.x) / W)); fy = Math.min(1, Math.max(0, st.fy + (e.clientY - st.y) / H)); place(); res.hide();
+      });
+      const end = () => { st = null; box.classList.remove('drag'); }; box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+    })();
+    async function goPage(n) {
+      if (n < 1 || n > it.pages) return; page = n; pgLab.textContent = 'Página ' + n + ' de ' + it.pages; prev.disabled = n === 1; next.disabled = n === it.pages;
+      try { await queueThumb(() => renderPage(it, n, cv, 420)); const v = (await (await pdfjsDoc(it)).getPage(n)).getViewport({ scale: 1 }); pw = v.width; ph = v.height; } catch (e) { toast('Não consegui mostrar a página.', 'err'); }
+      place();
+    }
+    tabs();
+    root.append(loadedBar(it, () => reset(root, mountSign)),
+      h('div', { class: 'panel' }, h('label', { class: 'fl', style: 'margin-top:0' }, '1. Crie sua assinatura'), chips, drawBox, typeBox, colorRow),
+      h('div', { class: 'panel' }, h('label', { class: 'fl', style: 'margin-top:0' }, '2. Arraste a assinatura para o lugar certo'),
+        h('div', { class: 'bar', style: 'justify-content:center;margin-bottom:10px' }, prev, pgLab, next),
+        h('div', { style: 'text-align:center' }, wrap), h('label', { class: 'fl' }, 'Tamanho'), size,
+        h('label', { class: 'fl' }, 'Aplicar em'), scope, h('label', { class: 'fl' }, 'Nome do arquivo final'), nameIn),
+      h('div', { class: 'stack', style: 'margin-top:14px' }, btn), res.box);
+    window.addEventListener('resize', place);
+    await goPage(1);
+    btn.addEventListener('click', async () => {
+      if (!sig) { toast('Crie sua assinatura primeiro.', 'err'); return; }
+      btn.disabled = true; btn.textContent = 'Assinando…'; res.hide(); await tick();
+      try {
+        const doc = await PDFLib.PDFDocument.load(it.buf); const pages = doc.getPages(); const im = await doc.embedPng(sig.bytes);
+        const targets = scope.value === 'all' ? pages.map((_, i) => i) : scope.value === 'last' ? [pages.length - 1] : [page - 1];
+        for (const i of targets) {
+          const pg = pages[i]; const { width: W, height: H } = pg.getSize(); const w = fw * W, hh = w * sig.ratio;
+          pg.drawImage(im, { x: fx * W - w / 2, y: H - fy * H - hh / 2, width: w, height: hh });
+        }
+        doc.setProducer('gb Hubs'); const bytes = await doc.save();
+        res.show({ title: 'PDF assinado', meta: plural(targets.length, 'página assinada', 'páginas assinadas') + ' · ' + fmtSize(bytes.length), button: 'Baixar PDF', onDownload: () => saveFile(safeName(nameIn.value, 'documento') + '.pdf', new Blob([bytes], { type: 'application/pdf' })) });
+      } catch (e) { console.error(e); toast(e.message || 'Erro ao assinar.', 'err'); }
+      finally { btn.disabled = false; btn.textContent = 'Assinar PDF'; }
+    });
+  }, 'Selecionar arquivo PDF');
+}
+
+/* ---------- OCR (PDF escaneado -> PDF pesquisável ou texto) ---------- */
+function loadTess() {
+  if (window.Tesseract) return Promise.resolve();
+  return new Promise((ok, no) => {
+    const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+    s.onload = ok; s.onerror = () => no(new Error('Não consegui carregar o leitor de texto (OCR). Verifique a conexão.')); document.head.append(s);
+  });
+}
+function mountOcr(root) {
+  singlePdfShell(root, it => {
+    let out = 'pdf';
+    const lang = h('select', { class: 'sel', style: 'width:100%', 'aria-label': 'Idioma do documento' }, [['por', 'Português'], ['eng', 'Inglês'], ['spa', 'Espanhol'], ['por+eng', 'Português + Inglês']].map(([v, t]) => h('option', { value: v }, t)));
+    const chips = h('div', { class: 'chips' });
+    const nameIn = h('input', { class: 'inp', type: 'text', value: safeName(it.name, 'documento') + '-ocr', maxlength: 80 });
+    const btn = h('button', { class: 'btn big', type: 'button' }, 'Reconhecer texto'); const res = resultBox();
+    const bar = h('div', { class: 'progress', hidden: true }, h('i')); const st = h('p', { class: 'hint2', hidden: true });
+    function tabs() { chips.replaceChildren(...[['pdf', 'PDF pesquisável'], ['txt', 'Texto (.txt)']].map(([k, t]) => h('button', { type: 'button', class: 'chip' + (out === k ? ' on' : ''), onclick: () => { out = k; tabs(); res.hide(); } }, t))); }
+    tabs();
+    root.append(loadedBar(it, () => reset(root, mountOcr)),
+      h('div', { class: 'panel' }, h('label', { class: 'fl', style: 'margin-top:0' }, 'Idioma do documento'), lang, h('label', { class: 'fl' }, 'Resultado'), chips,
+        h('p', { class: 'hint2' }, 'O PDF pesquisável mantém a aparência original e permite selecionar e buscar o texto. Depois você pode usar o PDF para Word ou Excel.'),
+        it.pages > 20 ? h('p', { class: 'note2' }, 'Este PDF tem ' + it.pages + ' páginas. O reconhecimento é feito no seu aparelho e pode demorar vários minutos.') : null,
+        h('label', { class: 'fl' }, 'Nome do arquivo final'), nameIn),
+      h('div', { class: 'stack', style: 'margin-top:14px' }, btn), bar, st, res.box);
+    const setP = (f, t) => { bar.hidden = false; st.hidden = false; bar.firstChild.style.width = Math.round(f * 100) + '%'; st.textContent = t; };
+    btn.addEventListener('click', async () => {
+      btn.disabled = true; res.hide(); let worker = null; let cur = 0;
+      try {
+        setP(0, 'Carregando o leitor de texto…'); await loadTess();
+        worker = await Tesseract.createWorker(lang.value, 1, { logger: m => { if (m.status === 'recognizing text') setP((cur - 1 + m.progress) / it.pages, 'Lendo página ' + cur + ' de ' + it.pages + '…'); } });
+        const pj = await pdfjsDoc(it); const doc = out === 'pdf' ? await PDFLib.PDFDocument.create() : null; const font = doc ? await doc.embedFont(PDFLib.StandardFonts.Helvetica) : null;
+        const cs = font ? new Set(font.getCharacterSet()) : null; let txt = [];
+        for (cur = 1; cur <= it.pages; cur++) {
+          setP((cur - 1) / it.pages, 'Preparando página ' + cur + ' de ' + it.pages + '…'); await tick();
+          const pg = await pj.getPage(cur); const v1 = pg.getViewport({ scale: 1 }); const S = 200 / 72; const vp = pg.getViewport({ scale: S });
+          const c = document.createElement('canvas'); c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+          const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); await pg.render({ canvasContext: g, viewport: vp }).promise;
+          const { data } = await worker.recognize(c); txt.push(data.text || '');
+          if (doc) {
+            const jb = new Uint8Array(await (await canvasBlob(c, 'image/jpeg', .8)).arrayBuffer()); const im = await doc.embedJpg(jb);
+            const p = doc.addPage([v1.width, v1.height]); p.drawImage(im, { x: 0, y: 0, width: v1.width, height: v1.height });
+            for (const w of (data.words || [])) {
+              const t = [...w.text].filter(ch => cs.has(ch.codePointAt(0))).join(''); if (!t.trim()) continue;
+              const bw = (w.bbox.x1 - w.bbox.x0) / S, bh = (w.bbox.y1 - w.bbox.y0) / S; const w1 = font.widthOfTextAtSize(t, 1); if (!w1 || bw <= 0) continue;
+              const fs = Math.min(bw / w1, bh * 2);
+              p.drawText(t, { x: w.bbox.x0 / S, y: v1.height - w.bbox.y1 / S + bh * .2, size: fs, font, opacity: 0 });
+            }
+          }
+          c.width = c.height = 0;
+        }
+        let blob, ext, meta;
+        if (doc) { doc.setProducer('gb Hubs'); const bytes = await doc.save(); blob = new Blob([bytes], { type: 'application/pdf' }); ext = '.pdf'; meta = plural(it.pages, 'página', 'páginas') + ' · ' + fmtSize(bytes.length); }
+        else { const s = txt.map((t, i) => (it.pages > 1 ? '--- Página ' + (i + 1) + ' ---\n' : '') + t.trim()).join('\n\n'); blob = new Blob([s], { type: 'text/plain;charset=utf-8' }); ext = '.txt'; meta = plural(it.pages, 'página lida', 'páginas lidas') + ' · ' + fmtSize(blob.size); }
+        bar.hidden = true; st.hidden = true;
+        res.show({ title: 'Texto reconhecido', meta, button: out === 'pdf' ? 'Baixar PDF pesquisável' : 'Baixar texto', onDownload: () => saveFile(safeName(nameIn.value, 'documento') + ext, blob) });
+      } catch (e) { console.error(e); bar.hidden = true; st.hidden = true; toast(e.message || 'Erro no reconhecimento de texto.', 'err'); }
+      finally { btn.disabled = false; if (worker) try { await worker.terminate(); } catch (e) {} }
+    });
+  }, 'Selecionar PDF escaneado');
+}
+
+/* ---------- Proteger PDF com senha (criptografia padrão AES-128) ---------- */
+function md5(msg) {
+  const K = new Int32Array(64), S = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21];
+  for (let i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) | 0;
+  const n = msg.length, len = ((n + 8) >> 6) + 1 << 6, b = new Uint8Array(len); b.set(msg); b[n] = 0x80;
+  const dv = new DataView(b.buffer); dv.setUint32(len - 8, (n * 8) >>> 0, true); dv.setUint32(len - 4, Math.floor(n / 536870912), true);
+  let a0 = 0x67452301, b0 = 0xefcdab89 | 0, c0 = 0x98badcfe | 0, d0 = 0x10325476;
+  for (let o = 0; o < len; o += 64) {
+    const M = new Int32Array(16); for (let i = 0; i < 16; i++) M[i] = dv.getInt32(o + i * 4, true);
+    let A = a0, B = b0, C = c0, D = d0;
+    for (let i = 0; i < 64; i++) {
+      let F, g;
+      if (i < 16) { F = (B & C) | (~B & D); g = i; } else if (i < 32) { F = (D & B) | (~D & C); g = (5 * i + 1) & 15; }
+      else if (i < 48) { F = B ^ C ^ D; g = (3 * i + 5) & 15; } else { F = C ^ (B | ~D); g = (7 * i) & 15; }
+      F = (F + A + K[i] + M[g]) | 0; A = D; D = C; C = B; const s = S[(i >> 4) * 4 + (i & 3)]; B = (B + ((F << s) | (F >>> (32 - s)))) | 0;
+    }
+    a0 = (a0 + A) | 0; b0 = (b0 + B) | 0; c0 = (c0 + C) | 0; d0 = (d0 + D) | 0;
+  }
+  const out = new Uint8Array(16), ov = new DataView(out.buffer); [a0, b0, c0, d0].forEach((v, i) => ov.setInt32(i * 4, v, true)); return out;
+}
+function rc4(key, data) {
+  const s = new Uint8Array(256); for (let i = 0; i < 256; i++) s[i] = i;
+  for (let i = 0, j = 0; i < 256; i++) { j = (j + s[i] + key[i % key.length]) & 255; [s[i], s[j]] = [s[j], s[i]]; }
+  const o = new Uint8Array(data.length); for (let k = 0, i = 0, j = 0; k < data.length; k++) { i = (i + 1) & 255; j = (j + s[i]) & 255; [s[i], s[j]] = [s[j], s[i]]; o[k] = data[k] ^ s[(s[i] + s[j]) & 255]; } return o;
+}
+const PW_PAD = Uint8Array.from([0x28, 0xBF, 0x4E, 0x5E, 0x4E, 0x75, 0x8A, 0x41, 0x64, 0x00, 0x4E, 0x56, 0xFF, 0xFA, 0x01, 0x08, 0x2E, 0x2E, 0x00, 0xB6, 0xD0, 0x68, 0x3E, 0x80, 0x2F, 0x0C, 0xA9, 0xFE, 0x64, 0x53, 0x69, 0x7A]);
+const catBytes = (...a) => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let p = 0; a.forEach(x => { o.set(x, p); p += x.length; }); return o; };
+const padPw = pw => { const b = new TextEncoder().encode(pw).slice(0, 32); return catBytes(b, PW_PAD.slice(0, 32 - b.length)); };
+async function encryptPdf(buf, password) {
+  const L = PDFLib, doc = await L.PDFDocument.load(buf), ctx = doc.context;
+  const id0 = crypto.getRandomValues(new Uint8Array(16)); const P = -4;
+  const upad = padPw(password), opad = padPw(password + '\u0000' + [...crypto.getRandomValues(new Uint8Array(6))].join(''));
+  // O (algoritmo 3)
+  let ok = md5(opad); for (let i = 0; i < 50; i++) ok = md5(ok.slice(0, 16));
+  let O = rc4(ok.slice(0, 16), upad); for (let i = 1; i <= 19; i++) O = rc4(ok.slice(0, 16).map(b => b ^ i), O);
+  // chave de criptografia (algoritmo 2)
+  const pb = new Uint8Array(4); new DataView(pb.buffer).setInt32(0, P, true);
+  let key = md5(catBytes(upad, O, pb, id0)); for (let i = 0; i < 50; i++) key = md5(key.slice(0, 16)); key = key.slice(0, 16);
+  // U (algoritmo 5)
+  let U = rc4(key, md5(catBytes(PW_PAD, id0))); for (let i = 1; i <= 19; i++) U = rc4(key.map(b => b ^ i), U);
+  U = catBytes(U, new Uint8Array(16));
+  const hex = u => [...u].map(b => b.toString(16).padStart(2, '0')).join('');
+  const enc = ctx.obj({ Filter: 'Standard', V: 4, R: 4, Length: 128, CF: { StdCF: { AuthEvent: 'DocOpen', CFM: 'AESV2', Length: 16 } }, StmF: 'StdCF', StrF: 'StdCF', O: L.PDFHexString.of(hex(O)), U: L.PDFHexString.of(hex(U)), P });
+  const encRef = ctx.register(enc);
+  const aes = async (ref, bytes) => {
+    const k = md5(catBytes(key, Uint8Array.from([ref.objectNumber & 255, (ref.objectNumber >> 8) & 255, (ref.objectNumber >> 16) & 255, ref.generationNumber & 255, (ref.generationNumber >> 8) & 255]), new TextEncoder().encode('sAlT')));
+    const iv = crypto.getRandomValues(new Uint8Array(16)); const ck = await crypto.subtle.importKey('raw', k, 'AES-CBC', false, ['encrypt']);
+    return catBytes(iv, new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-CBC', iv }, ck, bytes)));
+  };
+  const walk = async (ref, o) => {
+    if (o instanceof L.PDFDict || o instanceof L.PDFArray) {
+      const items = o instanceof L.PDFDict ? o.entries() : o.asArray().map((v, i) => [i, v]);
+      for (const [k, v] of items) {
+        if (v instanceof L.PDFString || v instanceof L.PDFHexString) { const nv = L.PDFHexString.of(hex(await aes(ref, v.asBytes()))); o instanceof L.PDFDict ? o.set(k, nv) : o.set(k, nv); }
+        else if (v instanceof L.PDFDict || v instanceof L.PDFArray) await walk(ref, v);
+      }
+    }
+  };
+  for (const [ref, o] of ctx.enumerateIndirectObjects()) {
+    if (ref === encRef) continue;
+    if (o instanceof L.PDFRawStream || o instanceof L.PDFContentStream) {
+      await walk(ref, o.dict);
+      const raw = o instanceof L.PDFRawStream ? o.contents : o.getContents(); const dict = o.dict;
+      ctx.assign(ref, L.PDFRawStream.of(dict, await aes(ref, raw)));
+    } else await walk(ref, o);
+  }
+  ctx.trailerInfo.Encrypt = encRef;
+  ctx.trailerInfo.ID = ctx.obj([L.PDFHexString.of(hex(id0)), L.PDFHexString.of(hex(id0))]);
+  return doc.save({ useObjectStreams: false });
+}
+function mountProtect(root) {
+  singlePdfShell(root, it => {
+    const pw = h('input', { class: 'inp', type: 'password', placeholder: 'Senha', autocomplete: 'new-password', maxlength: 64, 'aria-label': 'Senha' });
+    const pw2 = h('input', { class: 'inp', type: 'password', placeholder: 'Repita a senha', autocomplete: 'new-password', maxlength: 64, 'aria-label': 'Repita a senha' });
+    const show = h('input', { type: 'checkbox', id: 'pwshow' }); show.addEventListener('change', () => { pw.type = pw2.type = show.checked ? 'text' : 'password'; });
+    const nameIn = h('input', { class: 'inp', type: 'text', value: safeName(it.name, 'documento') + '-protegido', maxlength: 80 });
+    const btn = h('button', { class: 'btn big', type: 'button' }, 'Proteger PDF'); const res = resultBox();
+    root.append(loadedBar(it, () => reset(root, mountProtect)),
+      h('div', { class: 'panel' }, h('label', { class: 'fl', style: 'margin-top:0' }, 'Senha para abrir o PDF'), pw, h('div', { style: 'margin-top:8px' }, pw2),
+        h('label', { class: 'chk', for: 'pwshow', style: 'margin-top:10px' }, show, 'Mostrar senha'),
+        h('p', { class: 'note2' }, 'Guarde a senha: se você esquecer, não há como recuperar o arquivo. A proteção usa criptografia AES de 128 bits.'),
+        h('label', { class: 'fl' }, 'Nome do arquivo final'), nameIn),
+      h('div', { class: 'stack', style: 'margin-top:14px' }, btn), res.box);
+    [pw, pw2].forEach(x => x.addEventListener('input', () => res.hide()));
+    btn.addEventListener('click', async () => {
+      if (pw.value.length < 4) { toast('Use uma senha com pelo menos 4 caracteres.', 'err'); return; }
+      if (pw.value !== pw2.value) { toast('As senhas não são iguais.', 'err'); return; }
+      if (!(window.crypto && crypto.subtle)) { toast('Este navegador não permite criptografia aqui. Abra em um navegador atualizado.', 'err'); return; }
+      btn.disabled = true; btn.textContent = 'Protegendo…'; res.hide(); await tick();
+      try {
+        const bytes = await encryptPdf(it.buf, pw.value);
+        res.show({ title: 'PDF protegido', meta: 'Pede senha ao abrir · ' + fmtSize(bytes.length), button: 'Baixar PDF', onDownload: () => saveFile(safeName(nameIn.value, 'documento') + '.pdf', new Blob([bytes], { type: 'application/pdf' })) });
+      } catch (e) { console.error(e); toast(e.message || 'Erro ao proteger o PDF.', 'err'); }
+      finally { btn.disabled = false; btn.textContent = 'Proteger PDF'; }
+    });
+  }, 'Selecionar arquivo PDF');
+}
+
+/* ---------- Documentos: orçamento / proposta, recibo e contrato ---------- */
+const pad2 = n => String(n).padStart(2, '0');
+const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
+const addDaysISO = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); const t = new Date(y, m - 1, d + n); return t.getFullYear() + '-' + pad2(t.getMonth() + 1) + '-' + pad2(t.getDate()); };
+const fmtDate = iso => { const p = (iso || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ''; };
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const longDate = iso => { const p = (iso || '').split('-').map(Number); return p.length === 3 ? p[2] + ' de ' + MESES[p[1] - 1] + ' de ' + p[0] : ''; };
+const BRL = n => 'R$ ' + (Number(n) || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\u00a0/g, ' ');
+const fmtQ = n => (Number(n) || 0).toLocaleString('pt-BR', { maximumFractionDigits: 3 });
+function money(s) {
+  s = String(s == null ? '' : s).replace(/[^\d,.-]/g, ''); if (!s) return 0;
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.'); else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  const v = parseFloat(s); return isFinite(v) ? v : 0;
+}
+function extenso(valor) {
+  const tot = Math.round((Number(valor) || 0) * 100), r = Math.floor(tot / 100), c = tot % 100;
+  const U = ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze', 'treze', 'quatorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove'];
+  const D = ['', '', 'vinte', 'trinta', 'quarenta', 'cinquenta', 'sessenta', 'setenta', 'oitenta', 'noventa'];
+  const C = ['', 'cento', 'duzentos', 'trezentos', 'quatrocentos', 'quinhentos', 'seiscentos', 'setecentos', 'oitocentos', 'novecentos'];
+  const b999 = n => {
+    if (!n) return ''; if (n === 100) return 'cem';
+    const cc = Math.floor(n / 100), rest = n % 100, p = []; if (cc) p.push(C[cc]);
+    if (rest) { if (rest < 20) p.push(U[rest]); else { const d = Math.floor(rest / 10), u = rest % 10; p.push(D[d] + (u ? ' e ' + U[u] : '')); } }
+    return p.join(' e ');
+  };
+  const grande = n => {
+    const parts = [['bilhão', 'bilhões', 1e9], ['milhão', 'milhões', 1e6], ['mil', 'mil', 1e3]]; const out = []; let rem = n, lastVal = 0;
+    for (const [s, p, d] of parts) { const q = Math.floor(rem / d); rem %= d; if (q) { out.push(s === 'mil' && q === 1 ? 'mil' : b999(q) + ' ' + (q === 1 ? s : p)); lastVal = q; } }
+    if (rem) { out.push(b999(rem)); lastVal = rem; }
+    if (out.length === 1) return out[0];
+    const last = out.pop(); const big = n >= 1e6; const sep = (lastVal < 100 || lastVal % 100 === 0) ? ' e ' : (big ? ', ' : ' ');
+    return out.join(big ? ', ' : ' ') + sep + last;
+  };
+  const parts = [];
+  if (r) parts.push((r === 1 ? 'um real' : grande(r) + ((r % 1e6 === 0 || r % 1e9 === 0) ? ' de reais' : ' reais')));
+  if (c) parts.push(c === 1 ? 'um centavo' : (c < 20 ? U[c] : D[Math.floor(c / 10)] + (c % 10 ? ' e ' + U[c % 10] : '')) + ' centavos');
+  return parts.length ? parts.join(' e ') : 'zero real';
+}
+function crc16(str) {
+  let crc = 0xFFFF; for (let i = 0; i < str.length; i++) { crc ^= str.charCodeAt(i) << 8; for (let j = 0; j < 8; j++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF; }
+  return crc.toString(16).toUpperCase().padStart(4, '0');
+}
+function pixPayload({ key, name, city, value, txid }) {
+  const f = (id, v) => id + String(v.length).padStart(2, '0') + v;
+  const asc = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9 ]/g, '').trim().toUpperCase();
+  let k = String(key || '').trim(); if (/^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(k) || /^\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}$/.test(k)) k = k.replace(/\D/g, '');
+  const mai = f('00', 'br.gov.bcb.pix') + f('01', k);
+  const p = f('00', '01') + f('26', mai) + f('52', '0000') + f('53', '986') + (value > 0 ? f('54', value.toFixed(2)) : '') + f('58', 'BR') + f('59', (asc(name) || 'RECEBEDOR').slice(0, 25)) + f('60', (asc(city) || 'BRASIL').slice(0, 15)) + f('62', f('05', (asc(txid || '').replace(/ /g, '') || '***').slice(0, 25))) + '6304';
+  return p + crc16(p);
+}
+
+/* dados de quem emite (salvos no aparelho) */
+const EMIT_KEY = 'gh-emit';
+function emitPanel() {
+  const saved = store.get(EMIT_KEY, {}); const st = Object.assign({ accent: '#d92b26' }, saved);
+  const f = (k, ph, o) => { const i = h('input', Object.assign({ class: 'inp', type: 'text', placeholder: ph, value: st[k] || '', maxlength: 120, autocomplete: 'off' }, o || {})); i.addEventListener('input', () => { st[k] = i.value; store.set(EMIT_KEY, st); }); return i; };
+  const nome = f('nome', 'Seu nome ou nome da empresa'), doc = f('doc', 'CPF ou CNPJ'), tel = f('tel', 'WhatsApp / telefone', { inputmode: 'tel' }), email = f('email', 'E-mail', { inputmode: 'email' }),
+    end = f('end', 'Endereço (opcional)'), cidade = f('cidade', 'Cidade/UF (ex.: São Paulo/SP)'), pix = f('pix', 'Chave Pix (opcional)');
+  const fx = (l, el, hint) => h('div', {}, h('label', { class: 'fl' }, l), el, hint ? h('div', { class: 'hint2', style: 'margin:4px 2px 0' }, hint) : null);
+  const logoPrev = h('img', { alt: 'Logo', style: 'max-height:56px;max-width:140px;display:block;margin-top:8px', hidden: !st.logo, src: st.logo || '' });
+  const file = h('input', { type: 'file', accept: 'image/*', hidden: true });
+  const logoBtn = h('button', { class: 'btn sm ghost', type: 'button', onclick: () => file.click() }, 'Escolher logo'), logoRm = h('button', { class: 'btn sm ghost', type: 'button', hidden: !st.logo, onclick: () => { delete st.logo; store.set(EMIT_KEY, st); logoPrev.hidden = true; logoRm.hidden = true; } }, 'Remover');
+  file.addEventListener('change', async () => {
+    const fl = file.files[0]; if (!fl) return;
+    try {
+      const bmp = await createImageBitmap(fl); const s = Math.min(1, 320 / Math.max(bmp.width, bmp.height)); const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      st.logo = c.toDataURL('image/png'); store.set(EMIT_KEY, st); logoPrev.src = st.logo; logoPrev.hidden = false; logoRm.hidden = false;
+    } catch (e) { toast('Não consegui ler essa imagem.', 'err'); }
+  });
+  const swatches = h('div', { class: 'swatches', style: 'flex:none' }, ['#d92b26', '#1d4ed8', '#0f766e', '#7c3aed', '#111827'].map(c => h('button', { type: 'button', class: 'sw', style: 'background:' + c, 'aria-label': 'Cor ' + c, onclick: () => { st.accent = c; store.set(EMIT_KEY, st); } })));
+  const det = h('details', { class: 'tq-det', open: !st.nome },
+    h('summary', {}, 'Seus dados e logo ', h('span', { class: 'hint2', style: 'margin:0 0 0 6px' }, '(ficam salvos só neste aparelho)')),
+    h('div', { style: 'padding-top:4px' }, fx('Nome ou empresa', nome), h('div', { class: 'g2c' }, fx('CPF / CNPJ', doc), fx('Telefone', tel)), fx('E-mail', email), fx('Endereço', end), fx('Cidade/UF', cidade),
+      fx('Chave Pix', pix, 'Se for telefone, use o formato +55DDDNÚMERO. Usada para gerar o QR Code de pagamento.'),
+      h('label', { class: 'fl' }, 'Logo (opcional)'), h('div', { class: 'bar' }, logoBtn, logoRm), file, logoPrev,
+      h('label', { class: 'fl' }, 'Cor dos documentos'), swatches));
+  return { el: h('div', { class: 'panel', style: 'margin-top:0' }, det), get: () => Object.assign({}, st), check() { if (!(st.nome || '').trim()) { det.open = true; nome.focus(); toast('Preencha seu nome ou empresa.', 'err'); return false; } return true; } };
+}
+
+/* motor de PDF: A4, texto com quebra de linha, tabelas e paginação */
+async function docKit(accentHex) {
+  const L = PDFLib; const pdf = await L.PDFDocument.create();
+  const F = await pdf.embedFont(L.StandardFonts.Helvetica), B = await pdf.embedFont(L.StandardFonts.HelveticaBold);
+  const cs = new Set(F.getCharacterSet());
+  const wid = (f, t, s) => { let a = 0; for (const ch of t) a += f.widthOfTextAtSize(ch, s); return a; }; // sem kerning, igual ao que é desenhado
+  const clean = s => [...String(s == null ? '' : s).replace(/\u00a0/g, ' ').replace(/\r/g, '').replace(/\t/g, '  ')].map(ch => ch === '\n' || cs.has(ch.codePointAt(0)) ? ch : '?').join('');
+  const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255);
+  const ac = L.rgb(...hex(/^#[0-9a-f]{6}$/i.test(accentHex) ? accentHex : '#d92b26'));
+  const W = 595.28, H = 841.89, M = 48, CW = W - 2 * M; let page = null, y = 0;
+  const GRAY = L.rgb(.4, .42, .47), INK = L.rgb(.1, .11, .15), SOFT = L.rgb(.96, .965, .975), LINE = L.rgb(.84, .86, .9);
+  const k = {
+    pdf, F, B, W, H, M, CW, wid, ac, GRAY, INK, SOFT, LINE, clean, L,
+    get y() { return y; }, set y(v) { y = v; }, get page() { return page; },
+    add() { page = pdf.addPage([W, H]); y = H - M; return page; },
+    need(h2) { if (y - h2 < M + 18) { k.add(); return true; } return false; },
+    wrap(t, f, s, mw) {
+      const out = [];
+      clean(t).split('\n').forEach(par => {
+        if (!par.trim()) { out.push(''); return; }
+        let line = '';
+        par.split(/\s+/).filter(Boolean).forEach(w => {
+          let cand = line ? line + ' ' + w : w;
+          if (wid(f, cand, s) <= mw) { line = cand; return; }
+          if (line) { out.push(line); line = ''; }
+          while (wid(f, w, s) > mw) { let n = w.length; while (n > 1 && wid(f, w.slice(0, n), s) > mw) n--; out.push(w.slice(0, n)); w = w.slice(n); }
+          line = w;
+        });
+        if (line) out.push(line);
+      });
+      return out;
+    },
+    text(t, o = {}) {
+      const { x = M, size = 10.5, bold = false, color = INK, mw = CW, align = 'left', lh = 1.4, gap = 0 } = o; const f = bold ? B : F; const lines = k.wrap(t, f, size, mw);
+      lines.forEach((ln, i) => {
+        k.need(size * lh);
+        if (ln) {
+          const w = wid(f, ln, size);
+          if (align === 'justify' && i < lines.length - 1 && lines[i + 1] !== '' && ln.includes(' ')) {
+            const ws = ln.split(' '), sum = ws.reduce((a, b) => a + wid(f, b, size), 0), sp = (mw - sum) / (ws.length - 1); let xx = x;
+            ws.forEach(wd => { page.drawText(wd, { x: xx, y: y - size, size, font: f, color }); xx += wid(f, wd, size) + sp; });
+          } else page.drawText(ln, { x: align === 'right' ? x + mw - w : align === 'center' ? x + (mw - w) / 2 : x, y: y - size, size, font: f, color });
+        }
+        y -= size * lh;
+      });
+      y -= gap; return lines.length;
+    },
+    rect(x, top, w, hh, color) { page.drawRectangle({ x, y: top - hh, width: w, height: hh, color }); },
+    hline(yy, x1 = M, x2 = W - M, color = LINE, th = .8) { page.drawLine({ start: { x: x1, y: yy }, end: { x: x2, y: yy }, thickness: th, color }); },
+    rtext(t, xr, yb, size, f, color) { t = clean(t); page.drawText(t, { x: xr - wid(f, t, size), y: yb, size, font: f, color: color || INK }); },
+    async logo(dataUrl, maxW, maxH) {
+      if (!dataUrl) return null;
+      try { const bytes = Uint8Array.from(atob(dataUrl.split(',')[1]), c => c.charCodeAt(0)); const im = await pdf.embedPng(bytes); const s = Math.min(maxW / im.width, maxH / im.height, 1); return { im, w: im.width * s, h: im.height * s }; } catch (e) { return null; }
+    },
+    async finish() {
+      const pgs = pdf.getPages(); pgs.forEach((p, i) => { const t = 'Página ' + (i + 1) + ' de ' + pgs.length; p.drawText(t, { x: W / 2 - wid(F, t, 8) / 2, y: 24, size: 8, font: F, color: GRAY }); });
+      pdf.setProducer('gb Hubs'); return pdf.save();
+    }
+  };
+  return k;
+}
+async function letterhead(k, e, title, sub) {
+  k.add(); k.rect(0, k.H, k.W, 7, k.ac); k.y = k.H - k.M - 4; const top = k.y; const lg = await k.logo(e.logo, 70, 58); let tx = k.M;
+  if (lg) { k.page.drawImage(lg.im, { x: k.M, y: top - lg.h, width: lg.w, height: lg.h }); tx = k.M + lg.w + 12; }
+  let yy = top; const put = (t, size, f, c) => { if (!t) return; k.wrap(t, f, size, 300 - (tx - k.M)).forEach(ln => { k.page.drawText(ln, { x: tx, y: yy - size, size, font: f, color: c }); yy -= size * 1.35; }); };
+  put(e.nome, 13, k.B, k.INK); put(e.doc ? 'CPF/CNPJ: ' + e.doc : '', 9, k.F, k.GRAY); put([e.tel, e.email].filter(Boolean).join('   |   '), 9, k.F, k.GRAY); put(e.end, 9, k.F, k.GRAY); put(e.cidade, 9, k.F, k.GRAY);
+  k.rtext(title, k.W - k.M, top - 20, 20, k.B, k.ac); if (sub) k.rtext(sub, k.W - k.M, top - 36, 10, k.F, k.GRAY);
+  k.y = Math.min(yy, lg ? top - lg.h : yy) - 10; k.hline(k.y); k.y -= 14;
+}
+function labelVal(k, label, val) { if (!String(val || '').trim()) return; k.text(label, { size: 8.5, bold: true, color: k.ac, lh: 1.3 }); k.text(val, { size: 10, gap: 6 }); }
+
+async function buildOrc(d) {
+  const k = await docKit(d.e.accent); const e = d.e; const isProp = d.tipo === 'prop';
+  await letterhead(k, e, isProp ? 'PROPOSTA COMERCIAL' : 'ORÇAMENTO', 'Nº ' + d.num + '  ·  ' + fmtDate(d.data));
+  // cliente + validade
+  const y0 = k.y; k.text('CLIENTE', { size: 8.5, bold: true, color: k.ac, lh: 1.3 }); k.text(d.cli.nome, { size: 12, bold: true, lh: 1.3 });
+  [d.cli.doc ? 'CPF/CNPJ: ' + d.cli.doc : '', [d.cli.tel, d.cli.email].filter(Boolean).join('   |   '), d.cli.end].forEach(t => t && k.text(t, { size: 9.5, color: k.GRAY, lh: 1.35 }));
+  const yEnd = k.y; k.y = y0; k.text('VALIDADE DA PROPOSTA', { x: k.W - k.M - 170, mw: 170, align: 'right', size: 8.5, bold: true, color: k.ac, lh: 1.3 });
+  k.text(fmtDate(d.validade) + (d.dias ? ' (' + d.dias + ' dias)' : ''), { x: k.W - k.M - 170, mw: 170, align: 'right', size: 10.5, bold: true, lh: 1.3 }); k.y = Math.min(k.y, yEnd) - 12;
+  if (isProp) { if (d.apres.trim()) { k.text('APRESENTAÇÃO', { size: 8.5, bold: true, color: k.ac, lh: 1.3 }); k.text(d.apres, { size: 10, align: 'justify', gap: 10 }); } if (d.escopo.trim()) { k.text('ESCOPO DO TRABALHO', { size: 8.5, bold: true, color: k.ac, lh: 1.3 }); k.text(d.escopo, { size: 10, align: 'justify', gap: 10 }); } }
+  // tabela
+  const cw = [k.CW - 50 - 80 - 85, 50, 80, 85]; const xr = [0, 0, 0, 0]; let acc = k.M; cw.forEach((w, i) => { acc += w; xr[i] = acc; });
+  const head = () => { k.need(40); const top = k.y; k.rect(k.M, top, k.CW, 22, k.ac); k.page.drawText('Descrição', { x: k.M + 8, y: top - 15, size: 9, font: k.B, color: k.L.rgb(1, 1, 1) }); [['Qtd', 1], ['Valor unit.', 2], ['Total', 3]].forEach(([t, i]) => k.rtext(t, xr[i] - 8, top - 15, 9, k.B, k.L.rgb(1, 1, 1))); k.y -= 22; };
+  head();
+  d.items.forEach((it, i) => {
+    const dl = k.wrap(it.d, k.F, 9.5, cw[0] - 16); const rh = Math.max(1, dl.length) * 13 + 10;
+    if (k.need(rh)) head();
+    const top = k.y; if (i % 2) k.rect(k.M, top, k.CW, rh, k.SOFT);
+    dl.forEach((ln, j) => k.page.drawText(ln, { x: k.M + 8, y: top - 15 - j * 13, size: 9.5, font: k.F, color: k.INK }));
+    k.rtext(fmtQ(it.q), xr[1] - 8, top - 15, 9.5, k.F); k.rtext(BRL(it.v), xr[2] - 8, top - 15, 9.5, k.F); k.rtext(BRL(it.q * it.v), xr[3] - 8, top - 15, 9.5, k.B); k.y -= rh;
+  });
+  k.hline(k.y); k.y -= 12;
+  // totais
+  const sub = d.items.reduce((a, it) => a + it.q * it.v, 0); const desc = d.descTipo === 'pct' ? sub * Math.min(100, d.desc) / 100 : Math.min(sub, d.desc); const total = Math.max(0, sub - desc);
+  k.need(80); const lx = k.W - k.M - 230;
+  const row = (l, v, c) => { k.page.drawText(l, { x: lx, y: k.y - 11, size: 10, font: k.F, color: k.GRAY }); k.rtext(v, k.W - k.M - 8, k.y - 11, 10, k.F, c); k.y -= 18; };
+  row('Subtotal', BRL(sub)); if (desc > 0) row('Desconto' + (d.descTipo === 'pct' ? ' (' + fmtQ(d.desc) + '%)' : ''), '- ' + BRL(desc));
+  k.rect(lx - 8, k.y, 238, 30, k.ac); k.page.drawText('TOTAL', { x: lx, y: k.y - 20, size: 11, font: k.B, color: k.L.rgb(1, 1, 1) }); k.rtext(BRL(total), k.W - k.M - 8, k.y - 20, 14, k.B, k.L.rgb(1, 1, 1)); k.y -= 46;
+  // condições
+  [['FORMA DE PAGAMENTO', d.pagto], ['PRAZO', d.prazo], ['OBSERVAÇÕES', d.obs]].forEach(([l, v]) => { if ((v || '').trim()) { k.need(40); k.text(l, { size: 8.5, bold: true, color: k.ac, lh: 1.3 }); k.text(v, { size: 10, gap: 8 }); } });
+  // pix
+  if (d.pix && e.pix && window.qrcode && total > 0) {
+    const payload = pixPayload({ key: e.pix, name: e.nome, city: (e.cidade || '').split('/')[0], value: total }); const q = qrcode(0, 'M'); q.addData(payload, 'Byte'); q.make(); const n = q.getModuleCount(); const size = 100, cell = size / n;
+    k.need(size + 32); const top = k.y; k.rect(k.M, top, k.CW, size + 20, k.SOFT); k.rect(k.M + 10, top - 10, size, size, k.L.rgb(1, 1, 1));
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) k.page.drawRectangle({ x: k.M + 10 + c * cell, y: top - 10 - (r + 1) * cell, width: cell + .15, height: cell + .15, color: k.L.rgb(0, 0, 0) });
+    const tx = k.M + size + 26, tw = k.CW - size - 36; const saveY = k.y; k.y = top - 12;
+    k.text('Pague com Pix', { x: tx, mw: tw, size: 12, bold: true, color: k.ac, lh: 1.3 }); k.text('Valor: ' + BRL(total) + '   |   Chave: ' + e.pix, { x: tx, mw: tw, size: 9, lh: 1.35, gap: 4 });
+    k.text('Pix copia e cola:', { x: tx, mw: tw, size: 7.5, bold: true, color: k.GRAY, lh: 1.3 }); k.text(payload, { x: tx, mw: tw, size: 6.5, color: k.GRAY, lh: 1.25 }); k.y = top - size - 30;
+  }
+  // aceite
+  if (d.aceite) { k.need(90); k.y -= 24; const yl = k.y; k.hline(yl, k.M, k.M + 220, k.INK, .8); k.hline(yl, k.W - k.M - 200, k.W - k.M, k.INK, .8); k.page.drawText('De acordo: ' + d.cli.nome.slice(0, 34), { x: k.M, y: yl - 12, size: 8.5, font: k.F, color: k.GRAY }); k.rtext('Data: ____ / ____ / ________', k.W - k.M, yl - 12, 8.5, k.F, k.GRAY); k.y = yl - 24; }
+  return { bytes: await k.finish(), total };
+}
+
+async function buildRecibo(d) {
+  const k = await docKit(d.e.accent); const e = d.e;
+  await letterhead(k, e, 'RECIBO', 'Nº ' + d.num);
+  k.y -= 6; const top = k.y; k.rect(k.M, top, k.CW, 50, k.SOFT); k.page.drawText('VALOR', { x: k.M + 16, y: top - 30, size: 10, font: k.B, color: k.GRAY }); k.rtext(BRL(d.valor), k.W - k.M - 16, top - 32, 22, k.B, k.ac); k.y = top - 70;
+  const quem = d.pag.nome + (d.pag.doc ? ', inscrito(a) no CPF/CNPJ sob o nº ' + d.pag.doc : '');
+  k.text('Recebi de ' + quem + ', a importância de ' + BRL(d.valor) + ' (' + extenso(d.valor) + ')' + (d.ref.trim() ? ', referente a ' + d.ref.trim().replace(/[.;]+$/, '') : '') + '.', { size: 12, lh: 1.7, align: 'justify', gap: 10 });
+  if (d.forma) k.text('Forma de pagamento: ' + d.forma + '.', { size: 11, lh: 1.6, gap: 6 });
+  if (d.obs.trim()) k.text(d.obs, { size: 10.5, lh: 1.5, color: k.GRAY, gap: 6 });
+  k.text('Para maior clareza, firmo o presente recibo, dando plena e geral quitação do valor acima.', { size: 11, lh: 1.6, gap: 22 });
+  k.text((d.cidade ? d.cidade.split('/')[0] + ', ' : '') + longDate(d.data) + '.', { size: 11, align: 'right', gap: 54 });
+  k.need(60); const yl = k.y; k.hline(yl, k.W / 2 - 130, k.W / 2 + 130, k.INK, .8); k.y = yl - 4;
+  k.text(e.nome, { size: 11, bold: true, align: 'center', lh: 1.4 }); if (e.doc) k.text('CPF/CNPJ: ' + e.doc, { size: 9.5, color: k.GRAY, align: 'center', lh: 1.4 });
+  return { bytes: await k.finish() };
+}
+
+async function buildContrato(d) {
+  const k = await docKit(d.e.accent); const e = d.e; k.add(); k.rect(0, k.H, k.W, 7, k.ac); k.y = k.H - k.M - 6;
+  k.text('CONTRATO DE PRESTAÇÃO DE SERVIÇOS', { size: 15, bold: true, align: 'center', color: k.ac, lh: 1.4, gap: 14 });
+  const P = (t, o) => k.text(t, Object.assign({ size: 10.5, lh: 1.55, align: 'justify', gap: 6 }, o || {}));
+  const H2 = t => { k.need(40); k.y -= 4; k.text(t, { size: 10.5, bold: true, lh: 1.5, gap: 2 }); };
+  const party = (p, doc, end, role) => role + ': ' + p + (doc ? ', inscrito(a) no CPF/CNPJ sob o nº ' + doc : '') + (end ? ', com endereço em ' + end : '');
+  k.text('Pelo presente instrumento particular, as partes abaixo qualificadas:', { size: 10.5, lh: 1.55, gap: 6 });
+  P(party(d.cli.nome, d.cli.doc, d.cli.end, 'CONTRATANTE') + '; e'); P(party(e.nome, e.doc, [e.end, e.cidade].filter(Boolean).join(' - '), 'CONTRATADO(A)') + '.');
+  P('têm entre si justo e contratado o que segue, mediante as cláusulas e condições abaixo.', { gap: 10 });
+  let n = 0; const CL = t => { n++; H2('CLÁUSULA ' + n + 'ª – ' + t); };
+  CL('DO OBJETO'); P('O presente contrato tem por objeto a prestação, pelo CONTRATADO(A) ao CONTRATANTE, dos seguintes serviços: ' + d.servicos.trim().replace(/[.;]+$/, '') + '.');
+  CL('DAS OBRIGAÇÕES DO CONTRATADO(A)'); P('O CONTRATADO(A) compromete-se a executar os serviços com zelo, qualidade e dentro do prazo ajustado, prestando as informações sobre o andamento do trabalho sempre que solicitado pelo CONTRATANTE.');
+  CL('DAS OBRIGAÇÕES DO CONTRATANTE'); P('O CONTRATANTE compromete-se a fornecer, em tempo hábil, as informações, materiais e acessos necessários à execução dos serviços, bem como a efetuar os pagamentos nas condições estabelecidas neste contrato.');
+  CL('DO PREÇO E DO PAGAMENTO'); P('Pelos serviços objeto deste contrato, o CONTRATANTE pagará ao CONTRATADO(A) o valor total de ' + BRL(d.valor) + ' (' + extenso(d.valor) + ')' + (d.pagto.trim() ? ', na seguinte forma: ' + d.pagto.trim().replace(/[.;]+$/, '') : '') + '.');
+  if (d.multa > 0 || d.juros > 0) P('Em caso de atraso no pagamento, incidirão ' + [d.multa > 0 ? 'multa de ' + fmtQ(d.multa) + '% sobre o valor em atraso' : '', d.juros > 0 ? 'juros de ' + fmtQ(d.juros) + '% ao mês' : ''].filter(Boolean).join(' e ') + '.');
+  CL('DA VIGÊNCIA'); P('Este contrato terá início em ' + fmtDate(d.inicio) + ' e vigorará ' + (d.duracao.trim() ? 'pelo prazo de ' + d.duracao.trim().replace(/[.;]+$/, '') : 'por prazo indeterminado') + ', podendo ser prorrogado mediante acordo escrito entre as partes.');
+  CL('DA RESCISÃO'); P('Qualquer das partes poderá rescindir este contrato mediante aviso prévio, por escrito, de ' + d.aviso + ' dias.' + (d.multaResc > 0 ? ' O descumprimento de qualquer cláusula por uma das partes sujeitará a parte infratora ao pagamento de multa de ' + fmtQ(d.multaResc) + '% sobre o valor total do contrato, sem prejuízo de eventuais perdas e danos.' : ''));
+  if (d.sigilo) { CL('DA CONFIDENCIALIDADE'); P('As partes comprometem-se a manter sigilo sobre todas as informações confidenciais a que tiverem acesso em razão deste contrato, não as divulgando a terceiros sem autorização prévia e por escrito da outra parte.'); }
+  CL('DAS DISPOSIÇÕES GERAIS'); P('Qualquer alteração deste contrato somente terá validade se feita por escrito e assinada por ambas as partes. A tolerância de uma das partes quanto ao descumprimento de qualquer cláusula não implica renúncia ao direito de exigi-la.');
+  CL('DO FORO'); P('Fica eleito o foro da comarca de ' + (d.foro.trim() || 'domicílio do CONTRATANTE') + ' para dirimir quaisquer dúvidas oriundas deste contrato, com renúncia a qualquer outro, por mais privilegiado que seja.', { gap: 10 });
+  P('E, por estarem justas e contratadas, as partes firmam o presente instrumento em duas vias de igual teor e forma.', { gap: 10 });
+  k.text((d.cidade ? d.cidade.split('/')[0] + ', ' : '') + longDate(d.data) + '.', { size: 10.5, align: 'right', gap: 8 });
+  k.need(d.test ? 190 : 100); k.y -= 34; const yl = k.y, half = (k.CW - 30) / 2;
+  [[k.M, d.cli.nome, d.cli.doc, 'CONTRATANTE'], [k.M + half + 30, e.nome, e.doc, 'CONTRATADO(A)']].forEach(([x, nome, doc, role]) => {
+    k.hline(yl, x, x + half, k.INK, .8); k.page.drawText(nome.slice(0, 44), { x, y: yl - 12, size: 9.5, font: k.B, color: k.INK }); k.page.drawText((doc ? 'CPF/CNPJ: ' + doc + '  ·  ' : '') + role, { x, y: yl - 24, size: 8.5, font: k.F, color: k.GRAY });
+  });
+  k.y = yl - 36;
+  if (d.test) { k.y -= 30; const y2 = k.y; k.page.drawText('Testemunhas:', { x: k.M, y: y2 + 14, size: 9, font: k.B, color: k.GRAY }); [k.M, k.M + half + 30].forEach(x => { k.hline(y2 - 16, x, x + half, k.INK, .8); k.page.drawText('Nome:', { x, y: y2 - 28, size: 8.5, font: k.F, color: k.GRAY }); k.page.drawText('CPF:', { x, y: y2 - 40, size: 8.5, font: k.F, color: k.GRAY }); }); k.y = y2 - 50; }
+  return { bytes: await k.finish() };
+}
+
+/* ---------- telas ---------- */
+const nextNum = kind => String((store.get('gh-seq-' + kind, 0) | 0) + 1).padStart(3, '0');
+const bumpNum = (kind, val) => { const n = parseInt(val, 10); if (n > 0) store.set('gh-seq-' + kind, Math.max(n, store.get('gh-seq-' + kind, 0) | 0)); };
+const fxf = (l, el, hint) => h('div', {}, h('label', { class: 'fl' }, l), el, hint ? h('div', { class: 'hint2', style: 'margin:4px 2px 0' }, hint) : null);
+const tin = o => h('input', Object.assign({ class: 'inp', type: 'text', autocomplete: 'off', maxlength: 160 }, o || {}));
+const tarea = o => h('textarea', Object.assign({ class: 'inp', rows: 3, maxlength: 1500 }, o || {}));
+function clientFields(prefix) {
+  const c = { nome: tin({ placeholder: 'Nome ou empresa' }), doc: tin({ placeholder: 'CPF ou CNPJ (opcional)' }), tel: tin({ placeholder: 'Telefone (opcional)', inputmode: 'tel' }), email: tin({ placeholder: 'E-mail (opcional)', inputmode: 'email' }), end: tin({ placeholder: 'Endereço (opcional)' }) };
+  return { c, get: () => ({ nome: c.nome.value.trim(), doc: c.doc.value.trim(), tel: c.tel.value.trim(), email: c.email.value.trim(), end: c.end.value.trim() }) };
+}
+async function showDoc(box, res, bytes, name, meta, title) {
+  box.replaceChildren();
+  try { const cv = h('canvas', { style: 'width:100%;max-width:340px;border:1px solid var(--line);border-radius:8px;background:#fff;display:block;margin:0 auto' }); await renderPage({ buf: bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) }, 1, cv, 340); box.append(cv); } catch (e) { /* sem pré-visualização */ }
+  res.show({ title, meta, button: 'Baixar PDF', onDownload: () => saveFile(name + '.pdf', new Blob([bytes], { type: 'application/pdf' })) });
+}
+function mountOrcamento(root) {
+  if (!needLibs()) return;
+  const E = emitPanel(); let tipo = 'orc', descTipo = 'pct';
+  const tipoChips = h('div', { class: 'chips' }); const num = tin({ value: nextNum('orc'), inputmode: 'numeric', 'aria-label': 'Número' }), data = tin({ type: 'date', value: todayISO() }), dias = tin({ value: '15', inputmode: 'numeric' });
+  const cli = clientFields(); const apres = tarea({ placeholder: 'Uma breve apresentação da sua empresa e da proposta' }), escopo = tarea({ placeholder: 'O que será feito, etapas e entregas', rows: 4 });
+  const propBox = h('div', { hidden: true }, fxf('Apresentação', apres), fxf('Escopo do trabalho', escopo));
+  const list = h('div', {}); const items = [];
+  const tot = h('div', { class: 'note2', style: 'margin-top:12px;font-weight:700' });
+  const desc = tin({ placeholder: '0', inputmode: 'decimal', style: 'flex:1' }); const descChips = h('div', { class: 'chips', style: 'flex:none' });
+  const pagto = tarea({ rows: 2, value: 'À vista via Pix ou transferência bancária.' }), prazo = tin({ placeholder: 'Ex.: 10 dias úteis após a aprovação' }), obs = tarea({ placeholder: 'Observações (opcional)', rows: 2 });
+  const pixChk = h('input', { type: 'checkbox', id: 'orcpix', checked: true }), aceiteChk = h('input', { type: 'checkbox', id: 'orcace', checked: true });
+  const btn = h('button', { class: 'btn big', type: 'button' }, 'Gerar PDF'); const res = resultBox(); const prev = h('div', {});
+  function calc() { const sub = items.reduce((a, it) => a + money(it.q.value || 0) * money(it.v.value), 0); const dv = money(desc.value); const dd = descTipo === 'pct' ? sub * Math.min(100, dv) / 100 : Math.min(sub, dv); tot.textContent = 'Total: ' + BRL(Math.max(0, sub - dd)); items.forEach(it => { it.t.textContent = BRL(money(it.q.value || 0) * money(it.v.value)); }); res.hide(); prev.replaceChildren(); }
+  function addItem() {
+    const o = { d: tin({ placeholder: 'Descrição do item ou serviço' }), q: tin({ value: '1', inputmode: 'decimal', 'aria-label': 'Quantidade' }), v: tin({ placeholder: '0,00', inputmode: 'decimal', 'aria-label': 'Valor unitário' }), t: h('div', { style: 'font-weight:700;align-self:center;text-align:right' }, 'R$ 0,00') };
+    const row = h('div', { style: 'border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px' }, o.d,
+      h('div', { style: 'display:grid;grid-template-columns:70px 1fr 1fr;gap:8px;margin-top:8px' }, o.q, o.v, o.t),
+      h('button', { class: 'btn sm ghost', type: 'button', style: 'margin-top:8px', onclick: () => { if (items.length < 2) { toast('Mantenha pelo menos um item.'); return; } items.splice(items.indexOf(o), 1); row.remove(); calc(); } }, 'Remover item'));
+    [o.d, o.q, o.v].forEach(i => i.addEventListener('input', calc)); items.push(o); list.append(row);
+  }
+  function tabs() {
+    tipoChips.replaceChildren(...[['orc', 'Orçamento'], ['prop', 'Proposta comercial']].map(([k2, t]) => h('button', { type: 'button', class: 'chip' + (tipo === k2 ? ' on' : ''), onclick: () => { tipo = k2; propBox.hidden = k2 !== 'prop'; tabs(); res.hide(); } }, t)));
+    descChips.replaceChildren(...[['pct', '%'], ['brl', 'R$']].map(([k2, t]) => h('button', { type: 'button', class: 'chip' + (descTipo === k2 ? ' on' : ''), onclick: () => { descTipo = k2; tabs(); calc(); } }, t)));
+  }
+  desc.addEventListener('input', calc); addItem(); tabs(); calc();
+  root.append(E.el,
+    h('div', { class: 'panel' }, h('label', { class: 'fl', style: 'margin-top:0' }, 'Tipo de documento'), tipoChips, h('div', { class: 'g2c' }, fxf('Número', num), fxf('Data', data)), fxf('Validade (dias)', dias)),
+    h('div', { class: 'panel' }, h('label', { class: 'fl', style: 'margin-top:0' }, 'Cliente'), cli.c.nome, h('div', { style: 'margin-top:8px' }, cli.c.doc), h('div', { class: 'g2c', style: 'margin-top:8px' }, cli.c.tel, cli.c.email), h('div', { style: 'margin-top:8px' }, cli.c.end), propBox),
+    h('div', { class: 'panel' }, h('label', { class: 'fl', style: 'margin-top:0' }, 'Itens e serviços'), list, h('button', { class: 'btn ghost', type: 'button', style: 'margin-top:12px;width:100%', onclick: () => { addItem(); calc(); } }, ico('plus', 18), 'Adicionar item'),
+      h('label', { class: 'fl' }, 'Desconto (opcional)'), h('div', { class: 'bar', style: 'flex-wrap:nowrap' }, desc, descChips), tot),
+    h('div', { class: 'panel' }, fxf('Forma de pagamento', pagto), fxf('Prazo', prazo), fxf('Observações', obs),
+      h('label', { class: 'chk', for: 'orcpix' }, pixChk, 'Incluir QR Code Pix (usa a chave dos seus dados)'), h('label', { class: 'chk', for: 'orcace' }, aceiteChk, 'Incluir linha de aceite do cliente')),
+    h('div', { class: 'stack', style: 'margin-top:14px' }, btn), prev, res.box);
+  [num, data, dias, pagto, prazo, obs, apres, escopo, ...Object.values(cli.c)].forEach(i => i.addEventListener('input', () => { res.hide(); prev.replaceChildren(); }));
+  btn.addEventListener('click', async () => {
+    if (!E.check()) return; const cl = cli.get(); if (!cl.nome) { toast('Informe o nome do cliente.', 'err'); cli.c.nome.focus(); return; }
+    const its = items.map(it => ({ d: it.d.value.trim(), q: money(it.q.value) || 1, v: money(it.v.value) })).filter(it => it.d && it.v > 0); if (!its.length) { toast('Adicione pelo menos um item com descrição e valor.', 'err'); return; }
+    btn.disabled = true; btn.textContent = 'Gerando…'; res.hide(); await tick();
+    try {
+      const nd = Math.max(0, parseInt(dias.value, 10) || 0); const e = E.get();
+      const out = await buildOrc({ e, tipo, num: num.value.trim() || '001', data: data.value || todayISO(), dias: nd, validade: addDaysISO(data.value || todayISO(), nd), cli: cl, items: its, desc: money(desc.value), descTipo, pagto: pagto.value, prazo: prazo.value, obs: obs.value, apres: apres.value, escopo: escopo.value, pix: pixChk.checked, aceite: aceiteChk.checked });
+      bumpNum('orc', num.value); if (pixChk.checked && !e.pix) toast('Sem chave Pix nos seus dados: o QR Code não foi incluído.');
+      await showDoc(prev, res, out.bytes, safeName((tipo === 'prop' ? 'proposta-' : 'orcamento-') + num.value + '-' + cl.nome, 'orcamento'), BRL(out.total) + ' · ' + fmtSize(out.bytes.length), tipo === 'prop' ? 'Proposta pronta' : 'Orçamento pronto');
+    } catch (e) { console.error(e); toast(e.message || 'Erro ao gerar o PDF.', 'err'); } finally { btn.disabled = false; btn.textContent = 'Gerar PDF'; }
+  });
+}
+function mountRecibo(root) {
+  if (!needLibs()) return;
+  const E = emitPanel(); const num = tin({ value: nextNum('rec'), inputmode: 'numeric' }), data = tin({ type: 'date', value: todayISO() }), valor = tin({ placeholder: '0,00', inputmode: 'decimal' });
+  const ext = h('div', { class: 'hint2', style: 'margin:6px 2px 0;min-height:20px' }); const cli = clientFields(); const ref = tarea({ rows: 2, placeholder: 'Ex.: serviço de instalação elétrica realizado em 10/12' });
+  const forma = h('select', { class: 'sel', style: 'width:100%' }, ['Pix', 'Dinheiro', 'Transferência bancária', 'Cartão de débito', 'Cartão de crédito', 'Boleto', 'Cheque'].map(t => h('option', { value: t }, t))); const obs = tarea({ rows: 2, placeholder: 'Observações (opcional)' });
+  const btn = h('button', { class: 'btn big', type: 'button' }, 'Gerar recibo'); const res = resultBox(); const prev = h('div', {});
+  valor.addEventListener('input', () => { const v = money(valor.value); ext.textContent = v > 0 ? '(' + extenso(v) + ')' : ''; res.hide(); prev.replaceChildren(); });
+  root.append(E.el,
+    h('div', { class: 'panel' }, h('div', { class: 'g2c' }, fxf('Número', num), fxf('Data', data)), fxf('Valor recebido (R$)', valor), ext),
+    h('div', { class: 'panel' }, h('label', { class: 'fl', style: 'margin-top:0' }, 'Recebido de (pagador)'), cli.c.nome, h('div', { style: 'margin-top:8px' }, cli.c.doc), fxf('Referente a', ref), fxf('Forma de pagamento', forma), fxf('Observações', obs)),
+    h('div', { class: 'stack', style: 'margin-top:14px' }, btn), prev, res.box);
+  btn.addEventListener('click', async () => {
+    if (!E.check()) return; const cl = cli.get(); const v = money(valor.value); if (!cl.nome) { toast('Informe quem pagou.', 'err'); return; } if (!(v > 0)) { toast('Informe o valor recebido.', 'err'); valor.focus(); return; }
+    btn.disabled = true; btn.textContent = 'Gerando…'; await tick();
+    try {
+      const e = E.get(); const out = await buildRecibo({ e, num: num.value.trim() || '001', data: data.value || todayISO(), valor: v, pag: cl, ref: ref.value, forma: forma.value, obs: obs.value, cidade: e.cidade });
+      bumpNum('rec', num.value); await showDoc(prev, res, out.bytes, safeName('recibo-' + num.value + '-' + cl.nome, 'recibo'), BRL(v) + ' · ' + fmtSize(out.bytes.length), 'Recibo pronto');
+    } catch (e) { console.error(e); toast(e.message || 'Erro ao gerar o recibo.', 'err'); } finally { btn.disabled = false; btn.textContent = 'Gerar recibo'; }
+  });
+}
+function mountContrato(root) {
+  if (!needLibs()) return;
+  const E = emitPanel(); const cli = clientFields(); const data = tin({ type: 'date', value: todayISO() }), inicio = tin({ type: 'date', value: todayISO() });
+  const servicos = tarea({ rows: 4, placeholder: 'Descreva os serviços. Ex.: criação e manutenção do site institucional da empresa, incluindo hospedagem por 12 meses' });
+  const valor = tin({ placeholder: '0,00', inputmode: 'decimal' }); const ext = h('div', { class: 'hint2', style: 'margin:6px 2px 0;min-height:20px' });
+  const pagto = tarea({ rows: 2, placeholder: 'Ex.: 50% na assinatura e 50% na entrega, via Pix' }), duracao = tin({ placeholder: 'Ex.: 6 meses (vazio = prazo indeterminado)' });
+  const multa = tin({ value: '2', inputmode: 'decimal' }), juros = tin({ value: '1', inputmode: 'decimal' }), aviso = tin({ value: '15', inputmode: 'numeric' }), multaResc = tin({ value: '10', inputmode: 'decimal' }), foro = tin({ placeholder: 'Ex.: São Paulo/SP' });
+  const sigilo = h('input', { type: 'checkbox', id: 'ctsig' }), test = h('input', { type: 'checkbox', id: 'cttest' });
+  const btn = h('button', { class: 'btn big', type: 'button' }, 'Gerar contrato'); const res = resultBox(); const prev = h('div', {});
+  valor.addEventListener('input', () => { const v = money(valor.value); ext.textContent = v > 0 ? '(' + extenso(v) + ')' : ''; res.hide(); prev.replaceChildren(); });
+  root.append(E.el,
+    h('div', { class: 'panel' }, h('label', { class: 'fl', style: 'margin-top:0' }, 'Contratante (cliente)'), cli.c.nome, h('div', { style: 'margin-top:8px' }, cli.c.doc), h('div', { style: 'margin-top:8px' }, cli.c.end)),
+    h('div', { class: 'panel' }, fxf('Serviços contratados', servicos), fxf('Valor total (R$)', valor), ext, fxf('Forma de pagamento', pagto), h('div', { class: 'g2c' }, fxf('Multa por atraso (%)', multa), fxf('Juros ao mês (%)', juros))),
+    h('div', { class: 'panel' }, h('div', { class: 'g2c' }, fxf('Início', inicio), fxf('Data do contrato', data)), fxf('Duração', duracao), h('div', { class: 'g2c' }, fxf('Aviso prévio (dias)', aviso), fxf('Multa de rescisão (%)', multaResc)), fxf('Foro (cidade/UF)', foro),
+      h('label', { class: 'chk', for: 'ctsig' }, sigilo, 'Incluir cláusula de confidencialidade'), h('label', { class: 'chk', for: 'cttest' }, test, 'Incluir campos para 2 testemunhas')),
+    h('p', { class: 'note2' }, 'Este é um modelo geral de prestação de serviços. Para contratos de valor alto ou situações complexas, vale a revisão de um advogado.'),
+    h('div', { class: 'stack', style: 'margin-top:14px' }, btn), prev, res.box);
+  btn.addEventListener('click', async () => {
+    if (!E.check()) return; const cl = cli.get(); const v = money(valor.value);
+    if (!cl.nome) { toast('Informe o nome do contratante.', 'err'); return; } if (!servicos.value.trim()) { toast('Descreva os serviços.', 'err'); servicos.focus(); return; } if (!(v > 0)) { toast('Informe o valor total.', 'err'); valor.focus(); return; }
+    btn.disabled = true; btn.textContent = 'Gerando…'; await tick();
+    try {
+      const e = E.get(); const out = await buildContrato({ e, cli: cl, data: data.value || todayISO(), inicio: inicio.value || todayISO(), servicos: servicos.value, valor: v, pagto: pagto.value, duracao: duracao.value, multa: money(multa.value), juros: money(juros.value), aviso: Math.max(0, parseInt(aviso.value, 10) || 0), multaResc: money(multaResc.value), foro: foro.value || e.cidade || '', sigilo: sigilo.checked, test: test.checked, cidade: e.cidade });
+      await showDoc(prev, res, out.bytes, safeName('contrato-' + cl.nome, 'contrato'), BRL(v) + ' · ' + fmtSize(out.bytes.length), 'Contrato pronto');
+    } catch (e) { console.error(e); toast(e.message || 'Erro ao gerar o contrato.', 'err'); } finally { btn.disabled = false; btn.textContent = 'Gerar contrato'; }
+  });
 }
 
 /* ---------- catálogo e rotas ---------- */
@@ -1468,27 +2185,62 @@ const TOOLS = {
   'pdf-para-imagem': { group: 'converter', ic: 'pdfimg', title: 'PDF para imagem', desc: 'Transforme as páginas do PDF em imagens PNG ou JPG. Escolha quais páginas converter.', short: 'Converta páginas do PDF em PNG ou JPG, em ZIP quando forem várias.', mount: mountPdfImage },
   'pdf-para-word': { group: 'converter', ic: 'word', title: 'PDF para Word', desc: 'Converta o texto de um PDF em um documento do Word (.docx) editável.', short: 'Gere um arquivo .docx editável com o texto do PDF.', mount: r => mountConvertText(r, 'docx') },
   'pdf-para-excel': { group: 'converter', ic: 'excel', title: 'PDF para Excel', desc: 'Converta tabelas e textos de um PDF em uma planilha do Excel (.xlsx).', short: 'Transforme tabelas do PDF em uma planilha .xlsx.', mount: r => mountConvertText(r, 'xlsx') },
+  orcamento: { group: 'docs', title: 'Orçamento e proposta', desc: 'Monte um orçamento ou uma proposta comercial profissional em PDF, com logo, itens, desconto e QR Code Pix.', short: 'Crie orçamentos e propostas em PDF com logo, itens e Pix.', mount: mountOrcamento },
+  recibo: { group: 'docs', title: 'Recibo', desc: 'Gere um recibo de pagamento em PDF com o valor por extenso, pronto para assinar e enviar.', short: 'Recibo em PDF com valor por extenso e assinatura.', mount: mountRecibo },
+  contrato: { group: 'docs', title: 'Contrato de serviços', desc: 'Gere um contrato de prestação de serviços em PDF com cláusulas, valor, prazo, rescisão e foro.', short: 'Contrato de prestação de serviços pronto para assinar.', mount: mountContrato },
+  comprimir: { title: 'Comprimir PDF', desc: 'Reduza o tamanho do arquivo para enviar por e-mail ou WhatsApp. Escolha o nível de compressão.', short: 'Diminua o tamanho do PDF com três níveis de compressão.', mount: mountCompress },
+  assinar: { title: 'Assinar PDF', desc: 'Desenhe ou digite sua assinatura, arraste para o lugar certo e baixe o PDF assinado.', short: 'Assine com o dedo ou digitando e posicione na página.', mount: mountSign },
+  ocr: { group: 'converter', title: 'OCR – PDF escaneado', desc: 'Reconheça o texto de PDFs escaneados e gere um PDF pesquisável ou um arquivo de texto.', short: 'Transforme PDF escaneado em texto selecionável e pesquisável.', mount: mountOcr },
+  proteger: { title: 'Proteger PDF', desc: 'Coloque uma senha no PDF. Quem não souber a senha não consegue abrir o arquivo.', short: 'Proteja o PDF com senha (criptografia AES de 128 bits).', mount: mountProtect },
   numerar: { title: 'Numerar páginas', desc: 'Adicione números de página ao PDF, escolhendo posição e formato.', short: 'Insira números de página com posição e formato personalizados.', mount: mountNumber }
 };
-const grid = $('#tgrid'), grid2 = $('#tgrid2'), gridc = $('#tgridc');
-Object.entries(TOOLS).forEach(([k, t]) => (t.group === 'outras' ? grid2 : t.group === 'converter' ? gridc : grid).append(h('a', { class: 'tcard' + (t.star ? ' star' : ''), href: '#' + k },
-  t.star ? h('span', { class: 'tag' }, 'ORDEM POR PRIORIDADE') : null, h('div', { class: 'ic', html: icon(t.ic || k) }), h('h3', {}, t.title), h('p', {}, t.short))));
-[['comprimir', 'Comprimir PDF', 'Reduzir o tamanho do arquivo.'], ['proteger', 'Proteger com senha', 'Criptografar o PDF.']].forEach(([k, t, d]) =>
-  grid.append(h('div', { class: 'tcard soon' }, h('span', { class: 'tag' }, 'EM BREVE'), h('div', { class: 'ic', html: icon(k) }), h('h3', {}, t), h('p', {}, d))));
+const grid = $('#tgrid'), grid2 = $('#tgrid2'), gridc = $('#tgridc'), gridf = $('#tgridf'), gridr = $('#tgridr'), gridd = $('#tgridd');
+const store = { get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+let favs = store.get('pf-fav', []).filter(k => TOOLS[k]), recs = store.get('pf-rec', []).filter(k => TOOLS[k]);
+const SYN = { orcamento: 'proposta preco cotacao cliente', recibo: 'comprovante pagamento quitacao', contrato: 'prestacao servicos acordo clausulas', juntar: 'unir mesclar combinar merge', dividir: 'separar cortar split extrair', comprimir: 'reduzir diminuir tamanho compactar', assinar: 'assinatura firmar rubrica', ocr: 'escaneado scanner reconhecer texto digitalizado', marca: 'agua carimbo confidencial', numerar: 'numeracao paginas', 'pdf-para-imagem': 'jpg png converter foto', imagens: 'foto jpg png converter', 'pdf-para-word': 'docx converter', 'pdf-para-excel': 'xlsx planilha tabela converter', qrcode: 'qr codigo', barras: 'codigo ean barcode', whatsapp: 'zap link wa.me', tanque: 'litros volume cilindro', girar: 'rotacionar virar', remover: 'excluir apagar paginas', organizar: 'reordenar ordem paginas' };
+const norm = x => (x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function card(k) {
+  const t = TOOLS[k], on = favs.includes(k);
+  return h('a', { class: 'tcard' + (t.star ? ' star' : ''), href: '#' + k, 'data-k': k },
+    t.star ? h('span', { class: 'tag' }, 'ORDEM POR PRIORIDADE') : null, h('div', { class: 'ic', html: icon(t.ic || k) }), h('h3', {}, t.title), h('p', {}, t.short),
+    h('button', { class: 'fav' + (on ? ' on' : ''), type: 'button', 'aria-pressed': String(on), 'aria-label': (on ? 'Remover dos favoritos: ' : 'Favoritar: ') + t.title,
+      onclick: e => { e.preventDefault(); e.stopPropagation(); favs = on ? favs.filter(x => x !== k) : [k, ...favs]; store.set('pf-fav', favs); renderHome(); }, html: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">' + ICONS.star + '</svg>' }));
+}
+function renderHome() {
+  [grid, grid2, gridc, gridd, gridf, gridr].forEach(g => g.replaceChildren());
+  Object.entries(TOOLS).forEach(([k, t]) => (t.group === 'outras' ? grid2 : t.group === 'converter' ? gridc : t.group === 'docs' ? gridd : grid).append(card(k)));
+  favs.forEach(k => gridf.append(card(k))); recs.forEach(k => gridr.append(card(k)));
+  applyFilter();
+}
+function applyFilter() {
+  const q = norm($('#q').value.trim()), words = q.split(/\s+/).filter(Boolean); let any = false;
+  const match = el => { const k = el.dataset.k, t = TOOLS[k]; const hay = norm(t.title + ' ' + t.short + ' ' + t.desc + ' ' + (SYN[k] || '')); return words.every(w => hay.includes(w)); };
+  [[gridd, '#gd'], [grid, '#g1'], [gridc, '#gc'], [grid2, '#g2']].forEach(([g, hid]) => {
+    let n = 0; [...g.children].forEach(c => { const ok = !words.length || match(c); c.hidden = !ok; if (ok) n++; });
+    g.hidden = !n; $(hid).hidden = !n; if (n) any = true;
+  });
+  const showF = !words.length && favs.length, showR = !words.length && recs.length;
+  gridf.hidden = $('#gfav').hidden = !showF; gridr.hidden = $('#grec').hidden = !showR;
+  $('#nores').hidden = any;
+}
+$('#q').addEventListener('input', applyFilter);
+renderHome();
 
+const metaD = document.querySelector('meta[name=description]'), HOME_DESC = metaD ? metaD.content : '';
+function setMeta(d) { if (metaD) metaD.content = d; }
 let cur = null;
 function route(k) {
   if (typeof k !== 'string') k = location.hash.slice(1);
-  const anchor = { outras: 'g2', converter: 'gc' }[k]; const toOutras = !!anchor;
+  const anchor = { outras: 'g2', converter: 'gc', documentos: 'gd' }[k]; const toOutras = !!anchor;
   if (!TOOLS[k]) k = '';
   if (k !== cur) {
     cur = k;
     const t = TOOLS[k];
     $('#home').hidden = !!t; $('#toolview').hidden = !t;
     if (t) {
-      $('#t-title').textContent = t.title; $('#t-desc').textContent = t.desc; document.title = t.title + ' · PDFácil';
+      $('#t-title').textContent = t.title; $('#t-desc').textContent = t.desc; document.title = t.title + ' · gb Hubs'; setMeta(t.desc); recs = [k, ...recs.filter(x => x !== k)].slice(0, 4); store.set('pf-rec', recs);
       const root = $('#tool'); root.replaceChildren(); t.mount(root);
-    } else document.title = 'PDFácil – Ferramentas de PDF grátis';
+    } else { document.title = 'gb Hubs – Ferramentas úteis grátis'; setMeta(HOME_DESC); renderHome(); }
     if (!toOutras) window.scrollTo(0, 0);
   }
   if (toOutras) setTimeout(() => { const g = $('#' + anchor); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40);
@@ -1500,7 +2252,12 @@ document.addEventListener('click', e => {
   e.preventDefault(); go(a.getAttribute('href').slice(1));
 });
 window.addEventListener('hashchange', () => route());
+let instEv = null; const instBtn = $('#inst');
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instEv = e; instBtn.hidden = false; });
+instBtn.addEventListener('click', async () => { if (!instEv) return; instEv.prompt(); try { await instEv.userChoice; } catch (e) {} instEv = null; instBtn.hidden = true; });
+window.addEventListener('appinstalled', () => { instBtn.hidden = true; });
 route();
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));</script>
 </body>
 </html>

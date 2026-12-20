@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gbcasagrande.github.io/sitemap.xml
