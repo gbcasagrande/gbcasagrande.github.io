@@ -322,6 +322,7 @@ const ICONS = {
   imagens: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/>',
   numerar: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M10 9l-.8 6M14.8 9l-.8 6M7.8 11h8.4M7.5 13.5h8.4" />',
   orcamento: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M14 12.2c-.6-.5-3.2-.7-3.2.9 0 1.7 3.2 1 3.2 2.7 0 1.5-2.6 1.4-3.3.7"/>',
+  curriculo: '<circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/>',
   recibo: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
   contrato: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8 12h8M8 15h4"/><path d="M13 19l5-5 1.5 1.5-5 5H13z"/>',
   assinar: '<path d="M3 21h5L20 9l-5-5L3 16z"/><path d="M13 6l5 5"/>',
@@ -1914,7 +1915,7 @@ async function docKit(accentHex) {
   const k = {
     pdf, F, B, W, H, M, CW, wid, ac, GRAY, INK, SOFT, LINE, clean, L,
     get y() { return y; }, set y(v) { y = v; }, get page() { return page; },
-    add() { page = pdf.addPage([W, H]); y = H - M; return page; },
+    add() { page = pdf.addPage([W, H]); y = H - M; if (k.onAdd) k.onAdd(page); return page; },
     need(h2) { if (y - h2 < M + 18) { k.add(); return true; } return false; },
     wrap(t, f, s, mw) {
       const out = [];
@@ -2169,6 +2170,109 @@ function mountContrato(root) {
   });
 }
 
+/* ---------- Currículo ---------- */
+const CV_KEY = 'gh-cv', CV_PHOTO = 'gh-cv-photo';
+const splitList = s => String(s || '').split(/[\n,;]+/).map(x => x.trim()).filter(Boolean);
+const cleanBullet = l => l.replace(/^\s*[-•*–]\s*/, '').trim();
+function listEditor(fields, addLabel, onChange) {
+  const box = h('div', {}); const rows = [];
+  function add(v) {
+    v = v || {}; const o = {}; const row = h('div', { style: 'border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px' });
+    fields.forEach(f => { o[f.k] = f.area ? tarea({ rows: 3, placeholder: f.ph, value: v[f.k] || '' }) : tin({ placeholder: f.ph, value: v[f.k] || '' }); row.append(h('div', { style: 'margin-top:' + (row.children.length ? 8 : 0) + 'px' }, o[f.k])); o[f.k].addEventListener('input', onChange); });
+    row.append(h('button', { class: 'btn sm ghost', type: 'button', style: 'margin-top:8px', onclick: () => { rows.splice(rows.indexOf(o), 1); row.remove(); onChange(); } }, 'Remover'));
+    rows.push(o); box.append(row);
+  }
+  const btn = h('button', { class: 'btn ghost', type: 'button', style: 'margin-top:12px;width:100%', onclick: () => { add(); onChange(); } }, ico('plus', 18), addLabel);
+  return { el: h('div', {}, box, btn), get: () => rows.map(o => Object.fromEntries(fields.map(f => [f.k, o[f.k].value.trim()]))).filter(o => Object.values(o).some(Boolean)), set: arr => { rows.length = 0; box.replaceChildren(); (arr && arr.length ? arr : [{}]).forEach(add); } };
+}
+async function cvPhoto(dataUrl, k) {
+  if (!dataUrl) return null;
+  try { const bytes = Uint8Array.from(atob(dataUrl.split(',')[1]), c => c.charCodeAt(0)); return await k.pdf.embedPng(bytes); } catch (e) { return null; }
+}
+async function buildCV(d) {
+  const k = await docKit(d.cor); const L = k.L; const W = k.W, H = k.H, M = k.M; const WHITE = L.rgb(1, 1, 1);
+  const photo = await cvPhoto(d.foto, k); const modern = d.modelo === 'moderno', center = d.modelo === 'minimo';
+  const SB = 188; const x0 = modern ? SB + 26 : M; const mw = modern ? W - x0 - 40 : W - 2 * M;
+  if (modern) k.onAdd = pg => { pg.drawRectangle({ x: 0, y: 0, width: SB, height: H, color: k.ac }); };
+  const head = t => { k.need(46); k.y -= 8; k.text(t.toUpperCase(), { x: x0, mw, size: 10.5, bold: true, color: center ? k.INK : k.ac, lh: 1.3 }); k.hline(k.y - 1, x0, x0 + mw, center ? k.LINE : k.ac, center ? .8 : 1.2); k.y -= 7; };
+  const row = (l, r) => { k.need(34); const yy = k.y; const rw = r ? k.wid(k.F, r, 9) : 0; k.wrap(l, k.B, 10.5, mw - rw - 10).forEach((ln, i) => k.page.drawText(ln, { x: x0, y: yy - 11 - i * 14, size: 10.5, font: k.B, color: k.INK })); const n = Math.max(1, k.wrap(l, k.B, 10.5, mw - rw - 10).length); if (r) k.rtext(r, x0 + mw, yy - 11, 9, k.F, k.GRAY); k.y = yy - n * 14 - 1; };
+  const sub = t => t && k.text(t, { x: x0, mw, size: 9.5, color: k.GRAY, lh: 1.4 });
+  const bullets = t => String(t || '').split('\n').map(cleanBullet).filter(Boolean).forEach(b => { const n = k.wrap(b, k.F, 9.8, mw - 12).length; k.need(n * 13.5); const yy = k.y; k.page.drawText('•', { x: x0 + 2, y: yy - 9.8, size: 9.8, font: k.F, color: k.ac }); k.text(b, { x: x0 + 12, mw: mw - 12, size: 9.8, lh: 1.38 }); });
+  k.add();
+  if (modern) {
+    // barra lateral
+    let ys = H - 36; const sx = 20, sw = SB - 38;
+    if (photo) { const sz = 112; k.page.drawImage(photo, { x: (SB - sz) / 2, y: ys - sz, width: sz, height: sz }); ys -= sz + 22; }
+    const sbH = t => { ys -= 8; k.page.drawText(t.toUpperCase(), { x: sx, y: ys - 9, size: 9.5, font: k.B, color: WHITE }); k.page.drawLine({ start: { x: sx, y: ys - 14 }, end: { x: sx + sw, y: ys - 14 }, thickness: .8, color: WHITE, opacity: .6 }); ys -= 24; };
+    const sbT = (t, bold) => k.wrap(t, bold ? k.B : k.F, 9, sw).forEach(ln => { if (ys < 40) return; k.page.drawText(ln, { x: sx, y: ys - 9, size: 9, font: bold ? k.B : k.F, color: WHITE }); ys -= 12.5; });
+    const contacts = [d.email, d.tel, d.cidade, d.link].filter(Boolean); if (contacts.length) { sbH('Contato'); contacts.forEach(c => { sbT(c); ys -= 3; }); }
+    const sk = splitList(d.skills); if (sk.length) { sbH('Habilidades'); sk.forEach(s => { sbT(s); ys -= 2; }); }
+    const lg = String(d.idiomas || '').split('\n').map(x => x.trim()).filter(Boolean); if (lg.length) { sbH('Idiomas'); lg.forEach(s => { sbT(s); ys -= 2; }); }
+    k.y = H - 44; k.text(d.nome, { x: x0, mw, size: 25, bold: true, color: k.INK, lh: 1.15 }); if (d.cargo) k.text(d.cargo, { x: x0, mw, size: 13, color: k.ac, lh: 1.4, gap: 4 });
+  } else {
+    k.rect(0, H, W, center ? 0 : 7, k.ac); k.y = H - M - 4; const tw = photo ? W - 2 * M - 86 : W - 2 * M; const top = k.y;
+    if (photo) k.page.drawImage(photo, { x: W - M - 74, y: top - 74, width: 74, height: 74 });
+    k.text(d.nome, { x: M, mw: tw, size: 26, bold: true, color: center ? k.INK : k.ac, lh: 1.15, align: center && !photo ? 'center' : 'left' });
+    if (d.cargo) k.text(d.cargo, { x: M, mw: tw, size: 13, color: k.GRAY, lh: 1.4, align: center && !photo ? 'center' : 'left' });
+    const ct = [d.email, d.tel, d.cidade, d.link].filter(Boolean).join('   |   '); if (ct) k.text(ct, { x: M, mw: tw, size: 9.5, color: k.GRAY, lh: 1.5, align: center && !photo ? 'center' : 'left' });
+    if (photo) k.y = Math.min(k.y, top - 80); k.y -= 4;
+  }
+  if (d.resumo.trim()) { head('Resumo'); k.text(d.resumo.trim(), { x: x0, mw, size: 10, lh: 1.5, align: 'justify', gap: 2 }); }
+  if (d.exp.length) { head('Experiência profissional'); d.exp.forEach(e => { row(e.cargo || e.empresa, e.periodo); if (e.cargo && e.empresa) sub(e.empresa); bullets(e.desc); k.y -= 7; }); }
+  if (d.edu.length) { head('Formação'); d.edu.forEach(e => { row(e.curso || e.inst, e.periodo); if (e.curso && e.inst) sub(e.inst); k.y -= 5; }); }
+  const cursos = String(d.cursos || '').split('\n').map(x => x.trim()).filter(Boolean); if (cursos.length) { head('Cursos e certificações'); bullets(cursos.join('\n')); }
+  if (!modern) {
+    const sk = splitList(d.skills); if (sk.length) { head('Habilidades'); k.text(sk.join('  •  '), { x: x0, mw, size: 9.8, lh: 1.5, gap: 2 }); }
+    const lg = String(d.idiomas || '').split('\n').map(x => x.trim()).filter(Boolean); if (lg.length) { head('Idiomas'); k.text(lg.join('  •  '), { x: x0, mw, size: 9.8, lh: 1.5 }); }
+  }
+  return { bytes: await k.finish() };
+}
+function mountCurriculo(root) {
+  if (!needLibs()) return;
+  let modelo = 'moderno', cor = '#1d4ed8', foto = store.get(CV_PHOTO, '');
+  const save = () => { store.set(CV_KEY, collect()); };
+  const mchips = h('div', { class: 'chips' }); const swatches = h('div', { class: 'swatches', style: 'flex:none' }, ['#1d4ed8', '#d92b26', '#0f766e', '#7c3aed', '#111827', '#b45309'].map(c => h('button', { type: 'button', class: 'sw', style: 'background:' + c, 'aria-label': 'Cor ' + c, onclick: () => { cor = c; save(); } })));
+  const f = {}; [['nome', 'Nome completo'], ['cargo', 'Cargo ou objetivo (ex.: Desenvolvedor Web)'], ['email', 'E-mail'], ['tel', 'Telefone / WhatsApp'], ['cidade', 'Cidade/UF'], ['link', 'LinkedIn ou site (opcional)']].forEach(([k2, ph]) => { f[k2] = tin({ placeholder: ph, inputmode: k2 === 'email' ? 'email' : k2 === 'tel' ? 'tel' : null }); });
+  const resumo = tarea({ rows: 4, placeholder: 'Resumo profissional em 2 ou 3 linhas' });
+  const exp = listEditor([{ k: 'cargo', ph: 'Cargo' }, { k: 'empresa', ph: 'Empresa' }, { k: 'periodo', ph: 'Período (ex.: Jan/2022 – Atual)' }, { k: 'desc', ph: 'O que você fez (uma conquista por linha)', area: true }], 'Adicionar experiência', () => save());
+  const edu = listEditor([{ k: 'curso', ph: 'Curso ou formação' }, { k: 'inst', ph: 'Instituição' }, { k: 'periodo', ph: 'Período (ex.: 2018 – 2022)' }], 'Adicionar formação', () => save());
+  const skills = tarea({ rows: 3, placeholder: 'Habilidades separadas por vírgula. Ex.: Excel, Atendimento, Vendas' }), idiomas = tarea({ rows: 2, placeholder: 'Um por linha. Ex.: Inglês – Intermediário' }), cursos = tarea({ rows: 3, placeholder: 'Um por linha. Ex.: Curso de Excel Avançado – 2023' });
+  const fileIn = h('input', { type: 'file', accept: 'image/*', hidden: true }); const prevImg = h('img', { alt: 'Foto', style: 'width:72px;height:72px;border-radius:50%;object-fit:cover;display:block;margin-top:8px', hidden: !foto, src: foto || '' });
+  const rmFoto = h('button', { class: 'btn sm ghost', type: 'button', hidden: !foto, onclick: () => { foto = ''; store.set(CV_PHOTO, ''); prevImg.hidden = true; rmFoto.hidden = true; } }, 'Remover');
+  fileIn.addEventListener('change', async () => {
+    const fl = fileIn.files[0]; if (!fl) return;
+    try {
+      const bmp = await createImageBitmap(fl); const s = Math.min(bmp.width, bmp.height); const c = document.createElement('canvas'); c.width = c.height = 360; const g = c.getContext('2d');
+      g.beginPath(); g.arc(180, 180, 180, 0, 7); g.clip(); g.drawImage(bmp, (bmp.width - s) / 2, (bmp.height - s) / 2, s, s, 0, 0, 360, 360);
+      foto = c.toDataURL('image/png'); store.set(CV_PHOTO, foto); prevImg.src = foto; prevImg.hidden = false; rmFoto.hidden = false;
+    } catch (e) { toast('Não consegui ler essa imagem.', 'err'); }
+  });
+  const btn = h('button', { class: 'btn big', type: 'button' }, 'Gerar currículo'); const res = resultBox(); const prev = h('div', {});
+  const fx2 = (l, el) => fxf(l, el);
+  function collect() { return { modelo, cor, nome: f.nome.value, cargo: f.cargo.value, email: f.email.value, tel: f.tel.value, cidade: f.cidade.value, link: f.link.value, resumo: resumo.value, exp: exp.get(), edu: edu.get(), skills: skills.value, idiomas: idiomas.value, cursos: cursos.value }; }
+  function tabs() { mchips.replaceChildren(...[['moderno', 'Moderno'], ['classico', 'Clássico'], ['minimo', 'Minimalista']].map(([k2, t]) => h('button', { type: 'button', class: 'chip' + (modelo === k2 ? ' on' : ''), onclick: () => { modelo = k2; tabs(); save(); res.hide(); prev.replaceChildren(); } }, t))); }
+  const saved = store.get(CV_KEY, null);
+  if (saved) { modelo = saved.modelo || modelo; cor = saved.cor || cor; Object.keys(f).forEach(k2 => { f[k2].value = saved[k2] || ''; }); resumo.value = saved.resumo || ''; skills.value = saved.skills || ''; idiomas.value = saved.idiomas || ''; cursos.value = saved.cursos || ''; }
+  exp.set(saved && saved.exp); edu.set(saved && saved.edu); tabs();
+  root.append(
+    h('div', { class: 'panel', style: 'margin-top:0' }, h('label', { class: 'fl', style: 'margin-top:0' }, 'Modelo'), mchips, h('label', { class: 'fl' }, 'Cor'), swatches, h('p', { class: 'hint2' }, 'O que você preenche fica salvo só neste aparelho, para continuar depois.')),
+    h('div', { class: 'panel' }, h('label', { class: 'fl', style: 'margin-top:0' }, 'Dados pessoais'), f.nome, ...['cargo', 'email', 'tel', 'cidade', 'link'].map(k2 => h('div', { style: 'margin-top:8px' }, f[k2])),
+      h('label', { class: 'fl' }, 'Foto (opcional)'), h('div', { class: 'bar' }, h('button', { class: 'btn sm ghost', type: 'button', onclick: () => fileIn.click() }, 'Escolher foto'), rmFoto), fileIn, prevImg),
+    h('div', { class: 'panel' }, h('label', { class: 'fl', style: 'margin-top:0' }, 'Resumo'), resumo),
+    h('div', { class: 'panel' }, h('label', { class: 'fl', style: 'margin-top:0' }, 'Experiência profissional'), exp.el),
+    h('div', { class: 'panel' }, h('label', { class: 'fl', style: 'margin-top:0' }, 'Formação'), edu.el),
+    h('div', { class: 'panel' }, h('label', { class: 'fl', style: 'margin-top:0' }, 'Habilidades'), skills, h('label', { class: 'fl' }, 'Idiomas'), idiomas, h('label', { class: 'fl' }, 'Cursos e certificações'), cursos),
+    h('div', { class: 'stack', style: 'margin-top:14px' }, btn), prev, res.box);
+  root.addEventListener('input', () => { save(); res.hide(); prev.replaceChildren(); });
+  btn.addEventListener('click', async () => {
+    const d = collect(); if (!d.nome.trim()) { toast('Informe seu nome.', 'err'); f.nome.focus(); return; }
+    btn.disabled = true; btn.textContent = 'Gerando…'; res.hide(); await tick();
+    try { const out = await buildCV(Object.assign(d, { foto })); await showDoc(prev, res, out.bytes, safeName('curriculo-' + d.nome, 'curriculo'), fmtSize(out.bytes.length), 'Currículo pronto'); }
+    catch (e) { console.error(e); toast(e.message || 'Erro ao gerar o currículo.', 'err'); }
+    finally { btn.disabled = false; btn.textContent = 'Gerar currículo'; }
+  });
+}
+
 /* ---------- catálogo e rotas ---------- */
 const TOOLS = {
   juntar: { title: 'Juntar PDF', desc: 'Una vários PDFs em um só. Arraste para definir a prioridade (ordem), salve e baixe o PDF único.', short: 'Combine PDFs na ordem de prioridade que você escolher, arrastando.', mount: mountMerge, star: true },
@@ -2186,6 +2290,7 @@ const TOOLS = {
   'pdf-para-word': { group: 'converter', ic: 'word', title: 'PDF para Word', desc: 'Converta o texto de um PDF em um documento do Word (.docx) editável.', short: 'Gere um arquivo .docx editável com o texto do PDF.', mount: r => mountConvertText(r, 'docx') },
   'pdf-para-excel': { group: 'converter', ic: 'excel', title: 'PDF para Excel', desc: 'Converta tabelas e textos de um PDF em uma planilha do Excel (.xlsx).', short: 'Transforme tabelas do PDF em uma planilha .xlsx.', mount: r => mountConvertText(r, 'xlsx') },
   orcamento: { group: 'docs', title: 'Orçamento e proposta', desc: 'Monte um orçamento ou uma proposta comercial profissional em PDF, com logo, itens, desconto e QR Code Pix.', short: 'Crie orçamentos e propostas em PDF com logo, itens e Pix.', mount: mountOrcamento },
+  curriculo: { group: 'docs', title: 'Currículo', desc: 'Monte um currículo profissional em PDF com foto, experiências, formação e habilidades. Escolha entre três modelos e cores.', short: 'Currículo em PDF com 3 modelos, foto e cores.', mount: mountCurriculo },
   recibo: { group: 'docs', title: 'Recibo', desc: 'Gere um recibo de pagamento em PDF com o valor por extenso, pronto para assinar e enviar.', short: 'Recibo em PDF com valor por extenso e assinatura.', mount: mountRecibo },
   contrato: { group: 'docs', title: 'Contrato de serviços', desc: 'Gere um contrato de prestação de serviços em PDF com cláusulas, valor, prazo, rescisão e foro.', short: 'Contrato de prestação de serviços pronto para assinar.', mount: mountContrato },
   comprimir: { title: 'Comprimir PDF', desc: 'Reduza o tamanho do arquivo para enviar por e-mail ou WhatsApp. Escolha o nível de compressão.', short: 'Diminua o tamanho do PDF com três níveis de compressão.', mount: mountCompress },
@@ -2197,7 +2302,7 @@ const TOOLS = {
 const grid = $('#tgrid'), grid2 = $('#tgrid2'), gridc = $('#tgridc'), gridf = $('#tgridf'), gridr = $('#tgridr'), gridd = $('#tgridd');
 const store = { get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 let favs = store.get('pf-fav', []).filter(k => TOOLS[k]), recs = store.get('pf-rec', []).filter(k => TOOLS[k]);
-const SYN = { orcamento: 'proposta preco cotacao cliente', recibo: 'comprovante pagamento quitacao', contrato: 'prestacao servicos acordo clausulas', juntar: 'unir mesclar combinar merge', dividir: 'separar cortar split extrair', comprimir: 'reduzir diminuir tamanho compactar', assinar: 'assinatura firmar rubrica', ocr: 'escaneado scanner reconhecer texto digitalizado', marca: 'agua carimbo confidencial', numerar: 'numeracao paginas', 'pdf-para-imagem': 'jpg png converter foto', imagens: 'foto jpg png converter', 'pdf-para-word': 'docx converter', 'pdf-para-excel': 'xlsx planilha tabela converter', qrcode: 'qr codigo', barras: 'codigo ean barcode', whatsapp: 'zap link wa.me', tanque: 'litros volume cilindro', girar: 'rotacionar virar', remover: 'excluir apagar paginas', organizar: 'reordenar ordem paginas' };
+const SYN = { curriculo: 'cv curriculum vitae emprego vaga trabalho perfil', orcamento: 'proposta preco cotacao cliente', recibo: 'comprovante pagamento quitacao', contrato: 'prestacao servicos acordo clausulas', juntar: 'unir mesclar combinar merge', dividir: 'separar cortar split extrair', comprimir: 'reduzir diminuir tamanho compactar', assinar: 'assinatura firmar rubrica', ocr: 'escaneado scanner reconhecer texto digitalizado', marca: 'agua carimbo confidencial', numerar: 'numeracao paginas', 'pdf-para-imagem': 'jpg png converter foto', imagens: 'foto jpg png converter', 'pdf-para-word': 'docx converter', 'pdf-para-excel': 'xlsx planilha tabela converter', qrcode: 'qr codigo', barras: 'codigo ean barcode', whatsapp: 'zap link wa.me', tanque: 'litros volume cilindro', girar: 'rotacionar virar', remover: 'excluir apagar paginas', organizar: 'reordenar ordem paginas' };
 const norm = x => (x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function card(k) {
   const t = TOOLS[k], on = favs.includes(k);
