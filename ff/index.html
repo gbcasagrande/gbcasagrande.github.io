@@ -711,8 +711,6 @@ body.busy .hero .go-btn,body.busy .hero h1 em,body.busy .eyebrow i,body.busy .re
       </div>
     </div>
 
-    <div class="armory glass"><h3 class="sec-h">Histórico de passes</h3><div id="passes"></div></div>
-
     <div class="explorer glass">
       <div class="dl-head">
         <div class="dl-file"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="14" y2="17"></line></svg></div>
@@ -871,42 +869,6 @@ function renderPics(id, itens){
   if(!box.children.length){ const e = document.createElement("span"); e.className = "empty"; e.textContent = "Sem imagens"; box.appendChild(e); }
 }
 
-// histórico de passes: mesmo UID, carregado à parte para não travar o perfil
-let pedidoPasses = 0;
-async function carregarPasses(uid, region){
-  const meu = ++pedidoPasses, box = $("passes");
-  const aviso = t => { const e = document.createElement("span"); e.className = "empty"; e.textContent = t; box.replaceChildren(e); };
-  aviso("Carregando...");
-  try{
-    const res = await fetch(`${API_URL}history-passe?${new URLSearchParams({uid, region})}`, {signal:AbortSignal.timeout(30000)});
-    const data = await res.json();
-    if(meu !== pedidoPasses) return;
-    // o Worker antigo ignora o caminho e devolve o perfil
-    if(!res.ok || data.success === false || data.result?.basicInfo) return aviso("Histórico indisponível no momento.");
-    box.replaceChildren(montar(data.result ?? data.data ?? data));
-  }catch(e){ if(meu === pedidoPasses) aviso("Histórico indisponível no momento."); }
-}
-// desenha qualquer formato de resposta: listas, campos e imagens
-function montar(v){
-  const novo = (tag, classe, texto) => { const e = document.createElement(tag); if(classe) e.className = classe; if(texto !== undefined) e.textContent = texto; return e; };
-  if(typeof v === "string" && /^https?:\/\//.test(v)){ const i = novo("img", "passe-img"); i.src = v; i.alt = "Imagem do passe"; i.loading = "lazy"; return i; }
-  if(v === null || typeof v !== "object") return novo("span", "v", typeof v === "boolean" ? (v ? "Sim" : "Não") : String(v ?? "-"));
-  if(Array.isArray(v)){
-    if(!v.length) return novo("span", "empty", "Nenhum passe encontrado.");
-    const g = novo("div", "passes-grid");
-    v.forEach(x => { const c = novo("div", "gear-box"); c.appendChild(montar(x)); g.appendChild(c); });
-    return g;
-  }
-  const d = novo("div", "pairs");
-  Object.entries(v).filter(([k]) => k !== "success").forEach(([k, x]) => {
-    const simples = x === null || typeof x !== "object" && !/^https?:\/\//.test(x);
-    const linha = novo("div", simples ? "pair" : "bloco");
-    if(!(typeof x === "string" && /^https?:\/\//.test(x))) linha.appendChild(novo("span", "k", k));
-    linha.appendChild(montar(x)); d.appendChild(linha);
-  });
-  return d;
-}
-
 async function executeAudit(uid){
   const clean = String(uid).replace(/\D/g, "");
   if(clean.length < 5){ displayError("UID inválido", "Digite um UID numérico válido."); return; }
@@ -929,7 +891,6 @@ async function executeAudit(uid){
     currentPlayerData = data;
     document.body.classList.add("has-result");
     renderFullProfile(data);
-    carregarPasses(clean, region);
     try{ const u = new URL(location.href); u.searchParams.set("uid", clean); history.replaceState({}, "", u); }catch(e){}
   }catch(err){
     $("features").classList.remove("hidden");
@@ -1123,10 +1084,6 @@ html body .tier{font-size:1.25rem}
 .pics.big{grid-template-columns:1fr}
 .pics.big img{width:100%}
 @media(min-width:640px){.pics.big img{max-width:520px}}
-.passes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.passe-img{display:block;max-width:100%;border-radius:8px}
-.bloco{display:flex;flex-direction:column;gap:6px;padding:8px 0}
-.bloco>.k{color:#8b949e;font-size:.85rem}
 </style>
 </body>
 </html>
