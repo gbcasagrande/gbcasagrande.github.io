@@ -597,6 +597,7 @@ body.busy .hero .go-btn,body.busy .hero h1 em,body.busy .eyebrow i,body.busy .re
   <section class="results hidden" id="results">
 
     <div class="profile glass">
+      <a class="banner hidden" id="banner" target="_blank" rel="noopener"><img id="banner-img" alt="Profile card"></a>
       <div class="id-block">
         <span class="lvl" id="level-badge">LV. 0</span>
         <h2 class="pname" id="player-name">Player</h2>
@@ -622,7 +623,7 @@ body.busy .hero .go-btn,body.busy .hero h1 em,body.busy .eyebrow i,body.busy .re
         <button class="mini-copy" onclick="copyBio()" aria-label="Copy bio"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div>
     </div>
 
-    <div class="armory glass"><h3 class="sec-h">Player Cards</h3><div class="pics big" id="pics-cards"></div></div>
+    <div class="armory glass"><h3 class="sec-h">Outfit Card</h3><div class="pics big" id="pics-cards"></div></div>
 
     <div class="cards">
       <div class="card glass c-br">
@@ -846,6 +847,16 @@ function adaptar(r, lider){
     all_fields:achatar(r, "", {})
   };
 }
+// imagem do perfil no topo; o nick e o level em texto só aparecem se ela falhar
+function mostrarBanner(url){
+  const a = $("banner"), img = $("banner-img"), bloco = a.nextElementSibling;
+  a.classList.add("hidden"); bloco.classList.remove("com-banner"); img.removeAttribute("src");
+  if(!/^https?:\/\//.test(url || "")) return;
+  img.onload = () => { a.classList.remove("hidden"); bloco.classList.add("com-banner"); };
+  img.onerror = () => { a.classList.add("hidden"); bloco.classList.remove("com-banner"); };
+  a.href = url; img.src = url;
+}
+
 function renderPics(id, itens){
   const box = $(id); box.innerHTML = "";
   itens.filter(([, u]) => /^https?:\/\//.test(u || "")).forEach(([nome, u]) => {
@@ -859,7 +870,7 @@ function renderPics(id, itens){
 async function executeAudit(uid){
   const clean = String(uid).replace(/\D/g, "");
   if(clean.length < 5){ displayError("Invalid UID", "Please enter a valid numeric Free Fire UID."); return; }
-  hideError(); $("features").classList.add("hidden"); $("results").classList.add("hidden"); $("loading").classList.remove("hidden");
+  hideError(); document.body.classList.remove("has-result"); $("features").classList.add("hidden"); $("results").classList.add("hidden"); $("loading").classList.remove("hidden");
   $("btn-search").disabled = true;
 
   const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), 70000);
@@ -876,6 +887,7 @@ async function executeAudit(uid){
     if(cap){ try{ const lr = await (await buscar(cap, region, ctrl.signal)).json(); lider = lr.result || null; }catch(e){} }
     data = adaptar(r, lider);
     currentPlayerData = data;
+    document.body.classList.add("has-result");
     renderFullProfile(data);
     try{ const u = new URL(location.href); u.searchParams.set("uid", clean); history.replaceState({}, "", u); }catch(e){}
   }catch(err){
@@ -957,7 +969,8 @@ function renderFullProfile(data){
     safeText("leader-name", "No leader info");
   }
 
-  renderPics("pics-cards", p.cards);
+  renderPics("pics-cards", p.cards.slice(1));
+  mostrarBanner(p.cards[0][1]);
   renderPics("pics-character", p.character);
   renderPics("pics-clothes", p.clothes);
   Object.keys(p.fids).forEach(k => safeText("fid-" + k, has(p.fids[k]) ? p.fids[k] : "-"));
@@ -1048,6 +1061,27 @@ html body .go-btn,html body .retry,html body .dl-btn{background:#238636;color:#f
 html body .lvl,html body .uid-line .mini-copy{background:#1f6feb;color:#fff;border:0;border-radius:6px;box-shadow:none}
 html body .bio{border-left:3px solid #2f81f7}
 html body .ring .fill{stroke:#2f81f7;filter:none}
+/* layout moderno */
+html body .glass{border-radius:14px}
+html body .stat,html body .gear-box,html body .vbox,html body .fid,html body .uid-input,html body .go-btn,html body .dl-btn,html body .act{border-radius:10px}
+html body.has-result .hero .eyebrow,html body.has-result .hero h1,html body.has-result .hero>p,html body.has-result .hero .strip{display:none}
+html body.has-result main{padding-top:16px}
+html body.has-result .results{margin-top:6px}
+html body .profile{padding:0;overflow:hidden}
+.banner{display:block;line-height:0;border-bottom:1px solid #30363d}
+.banner img{display:block;width:100%;height:auto}
+html body .profile .id-block{padding:16px;gap:10px}
+html body .profile .id-block.com-banner .lvl,html body .profile .id-block.com-banner .pname{display:none}
+html body .profile .id-block{flex-direction:column;align-items:center}
+html body .profile .stats{margin:0;max-width:none;gap:0;border-top:1px solid #30363d}
+html body .profile .stat{border:0;border-radius:0;background:none;padding:14px 8px;gap:2px}
+html body .profile .stat+.stat{border-left:1px solid #30363d}
+html body .profile .stat-ic{display:none}
+html body .sec-h,html body .card-h h3{font-size:1rem;font-weight:600}
+html body .tier{font-size:1.25rem}
+.pics.big{grid-template-columns:1fr}
+.pics.big img{width:100%}
+@media(min-width:640px){.pics.big img{max-width:520px}}
 </style>
 </body>
 </html>
